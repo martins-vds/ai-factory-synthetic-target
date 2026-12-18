@@ -127,3 +127,7 @@ Compare the pinned legacy behavior against the target, using the same inputs and
 - Startup seed: compare the H1 record's ID, sequence, member, ISBN, placement date, and null cancellation date.
 
 The check is requested only. The human approver must record its outcome; this report does not grant sign-off.
+
+### Human side-by-side check: recorded
+
+The operator (`martins-vds`) did the comparison listed above, legacy against target, and reported it passed on 2026-11-26. This PR records that result in HM-ACCEPT's return. The sign-off is an approver's approving review of this PR's head commit (ADR-0031), with nothing more claimed.

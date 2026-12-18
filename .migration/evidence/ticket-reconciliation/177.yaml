@@ -57,5 +57,16 @@ issues:
   disposition: completed
   pull_requests:
   - 206
+  - 212
   returns:
   - .migration/returns/HM-ACCEPT.afs-program-orchestrator.yaml
+- number: 207
+  disposition: superseded
+  replacement: 205
+  failure:
+    pull_request: 208
+    handoff: .migration/handoffs/HM-SIGNOFF.md
+  note: 'An agent session may write only its own return, so HM-SIGNOFF could not record
+    human_check in HM-ACCEPT''s return (finish check; handoff on #208). The operator''s
+    result is recorded in HM-ACCEPT''s return by a human-authored PR, approved by
+    a listed approver.'
