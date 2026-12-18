@@ -194,32 +194,32 @@
       ]
     },
     "event_types": {
-      "assistant.message": 98,
-      "assistant.turn_end": 68,
-      "assistant.turn_start": 68,
-      "external_tool.completed": 6,
-      "external_tool.requested": 6,
-      "hook.end": 208,
-      "hook.start": 209,
-      "permission.completed": 99,
-      "permission.requested": 99,
+      "assistant.message": 109,
+      "assistant.turn_end": 76,
+      "assistant.turn_start": 76,
+      "external_tool.completed": 7,
+      "external_tool.requested": 7,
+      "hook.end": 231,
+      "hook.start": 232,
+      "permission.completed": 108,
+      "permission.requested": 108,
       "session.resume": 2,
       "session.start": 1,
       "session.tool_baseline": 1,
       "session.usage_checkpoint": 2,
-      "session.usage_record": 68,
+      "session.usage_record": 76,
       "skill.context_delivered_ref": 3,
       "skill.invoked": 3,
       "subagent.selected": 1,
       "system.message": 2,
-      "tool.execution_complete": 106,
-      "tool.execution_start": 106,
-      "user.message": 7
+      "tool.execution_complete": 116,
+      "tool.execution_start": 116,
+      "user.message": 8
     },
-    "events": 1163,
+    "events": 1285,
     "usage_fields": []
   },
-  "ended_at": "2026-12-18T20:20:47.512Z",
+  "ended_at": "2026-12-18T20:21:35.255Z",
   "event": "agentStop",
   "harness_tools": [
     {
@@ -271,12 +271,12 @@
   "log": "/home/runner/.copilot/session-state/eae6883b-7258-4194-bbc4-ecf062538f0c/events.jsonl",
   "models": {
     "gpt-6-luna": {
-      "output": 17908,
-      "requests": 98
+      "output": 21363,
+      "requests": 109
     }
   },
   "prompt_head": null,
-  "recorded_at": "2026-12-18T20:20:55+00:00",
+  "recorded_at": "2026-12-18T20:21:43+00:00",
   "schema": "afs-cost/1",
   "session_id": "eae6883b-7258-4194-bbc4-ecf062538f0c",
   "shutdown_wait_s": "skipped: the coding agent writes session.shutdown after session hooks",
