@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "0858785e54c6f7e89da18854723957092af58924",
-  "installed_at": "2026-11-25T05:10:34Z",
+  "harness_commit": "01cfbd2e2e4063e173b513d020b7054ddb43b2be",
+  "installed_at": "2026-12-18T19:44:06Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -1047,7 +1047,7 @@
         ".migration/harness/tools/afs-cost-hook": "11d03088b545d9ad08f9236bd4fa078ef431f9d0754e1e5df84da79c44117edd",
         ".migration/harness/tools/afs-costs": "f3cc1d4b9de512fd18c8e35f6f9690070ba5060ca0284271e842257df786a9ab",
         ".migration/harness/tools/afs-drill": "ed8ba2f25075cf2644facf21a73fdb14bd5c8cb2df8b0df4d2d65e5f6b12186b",
-        ".migration/harness/tools/afs-finish-check": "648e59d99f1f8eebb558e8073bae2f4de592c9fdb7434752d1e98039c28e6141",
+        ".migration/harness/tools/afs-finish-check": "4e788dcf3e9c7397f2b596f6de349655f22c7090b8521f3f5953bbb571df1ff5",
         ".migration/harness/tools/afs-flaky": "0f5a1956a927c4c92539c8e344c305253e21c2d600fda1da9a8b88124c846251",
         ".migration/harness/tools/afs-merge": "4dfd42c27fdca9a5ce294e45653549e7cb0ebd46ffe0c08383274236de1a5f6f",
         ".migration/harness/tools/afs-mutation": "bf31f626fa0497d08eb6075b03c82cd26d72640550bfbc9c95a2c63a1f779e3f",
@@ -1070,7 +1070,7 @@
         ".migration/harness/tools/check_recordings.py": "580fd546d2907e7186c3bd19eea35b21f9af3491c5b6c4a03d02c88fc113c53e",
         ".migration/harness/tools/check_return_contract.py": "07136a85a816a2f17d5423a8028e474922384f5196cceba6f955ee06e14509de",
         ".migration/harness/tools/check_runtime.py": "ba09b4b13ba86cbb29586feb54824646abcefaf952b76b1e40e3c32276fda547",
-        ".migration/harness/tools/check_signoff.py": "fd056c86edfaaaec09b57f2a5e63f9a9f831a86b000dbf52f6fb2b352c8b1b9d",
+        ".migration/harness/tools/check_signoff.py": "56300288e119c384a1b47a7bb021ed76f3c13039d1376c614d0f66235130f55a",
         ".migration/harness/tools/check_slice_returns.py": "008236856d6aa2501fbc07f16bbab5e3b672338cb10f296076c18b8f455a360a",
         ".migration/harness/tools/check_stack_base.py": "8b7430f4241b0409581d82cca1ccc3505d1e998bff0b8d09ffe3ccb6bf92b66d",
         ".migration/harness/tools/check_ui.py": "371a52d1074550d4107d6ed793a01eaf2d58b4d895dccd02534b528de5fdf2aa",
