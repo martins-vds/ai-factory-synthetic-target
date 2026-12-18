@@ -8,3 +8,4 @@ dispatched: []
 awaiting_human:
   - "martins-vds/ai-factory-synthetic-target#207: sign-off requires the operator's approving review of this PR's exact head commit"
 next_step: "Wait for the operator's approving review; do not approve, review, merge, or push after approval."
+handoff: .migration/handoffs/HM-SIGNOFF.md
