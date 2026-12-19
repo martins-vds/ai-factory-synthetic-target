@@ -1,0 +1,5 @@
+{"schema": "afs-cost/1", "session_id": "drill", "surface": "local", "drill": true, "started_at": "2026-12-19T01:24:40Z", "ended_at": "2026-12-19T01:24:40Z",
+ "models": {"stand-in": {"output": 0, "requests": 0}}, "usage_source": "none: a stand-in agent (drill)",
+ "activity": [{"at": "2026-12-19T01:24:40Z", "tool": "bash", "detail": "git push origin HEAD:refs/heads/local/WK-01"},
+              {"at": "2026-12-19T01:24:40Z", "tool": "create_pull_request"}],
+ "tool_counts": {"bash": 1, "create_pull_request": 1}}
