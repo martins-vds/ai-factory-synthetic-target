@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "01cfbd2e2e4063e173b513d020b7054ddb43b2be",
-  "installed_at": "2026-12-18T19:44:06Z",
+  "harness_commit": "f5f182144d03243f42833754a7d919072032c679",
+  "installed_at": "2026-12-19T00:15:57Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -1044,8 +1044,8 @@
       "kind": "tools",
       "files": {
         ".migration/harness/tools/afs-acceptance": "84742980c234fe0d662d5df79031070f0310fe5fefc2d28e5443de22941fc911",
-        ".migration/harness/tools/afs-cost-hook": "11d03088b545d9ad08f9236bd4fa078ef431f9d0754e1e5df84da79c44117edd",
-        ".migration/harness/tools/afs-costs": "f3cc1d4b9de512fd18c8e35f6f9690070ba5060ca0284271e842257df786a9ab",
+        ".migration/harness/tools/afs-cost-hook": "1e418a8c590d0151e09066a637a4fe1579172664514c3e72598290c894c2b46c",
+        ".migration/harness/tools/afs-costs": "69609b846ae0007a9fd80010401775f3a1a2fe2bb0d33cff3b4c8eaa3aa5f4d1",
         ".migration/harness/tools/afs-drill": "ed8ba2f25075cf2644facf21a73fdb14bd5c8cb2df8b0df4d2d65e5f6b12186b",
         ".migration/harness/tools/afs-finish-check": "4e788dcf3e9c7397f2b596f6de349655f22c7090b8521f3f5953bbb571df1ff5",
         ".migration/harness/tools/afs-flaky": "0f5a1956a927c4c92539c8e344c305253e21c2d600fda1da9a8b88124c846251",
@@ -1068,7 +1068,7 @@
         ".migration/harness/tools/check_layers.py": "347b5af292d8b8abf69bf7d7bf134a6837b2f5d304cc3a4a6192c1ca0c9373d0",
         ".migration/harness/tools/check_plan.py": "f6ab7b2ec290f601787ae898fe225688c72b1580660c384cf5a399c15720c2b7",
         ".migration/harness/tools/check_recordings.py": "580fd546d2907e7186c3bd19eea35b21f9af3491c5b6c4a03d02c88fc113c53e",
-        ".migration/harness/tools/check_return_contract.py": "07136a85a816a2f17d5423a8028e474922384f5196cceba6f955ee06e14509de",
+        ".migration/harness/tools/check_return_contract.py": "43b523d5f74c42fcc2ed42d6fc7de0c1f42f7ce77c286d4ba2b5f23e3013f3e7",
         ".migration/harness/tools/check_runtime.py": "ba09b4b13ba86cbb29586feb54824646abcefaf952b76b1e40e3c32276fda547",
         ".migration/harness/tools/check_signoff.py": "56300288e119c384a1b47a7bb021ed76f3c13039d1376c614d0f66235130f55a",
         ".migration/harness/tools/check_slice_returns.py": "008236856d6aa2501fbc07f16bbab5e3b672338cb10f296076c18b8f455a360a",
