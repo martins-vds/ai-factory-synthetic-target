@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "2e612c2f878c4457d52e2d4260d246ae3cabb2e3",
-  "installed_at": "2026-12-19T02:57:16Z",
+  "harness_commit": "3f482a8881a838b00f915459512093a3146eab7a",
+  "installed_at": "2026-12-19T14:43:08Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -1053,7 +1053,8 @@
         ".migration/harness/tools/afs-mutation": "bf31f626fa0497d08eb6075b03c82cd26d72640550bfbc9c95a2c63a1f779e3f",
         ".migration/harness/tools/afs-refactor-ticket": "3b852894f7deb780301714044d8cae0d77c83a0eecea22c83bb66074da9a4952",
         ".migration/harness/tools/afs-run": "1859d286fa0dc25a39ab8655bb5ef7fb2673924c5de3e775bdab5dbf96fb0a75",
-        ".migration/harness/tools/afs-services": "9ba61468eef1d55329963d02ae05bee14d8ad3ed2afcb620208ca3e9c16f2669",
+        ".migration/harness/tools/afs-services": "ecc1baa64092a89533e99e1a7aa15c8cc0c3a6e39610f0a5ed89859943d73358",
+        ".migration/harness/tools/afs-session-setup": "bd000304771f1edde68bc924cb2defb70ad45dc36483d0e961c8faed48680163",
         ".migration/harness/tools/afs-spec": "88db94ceb267cabcf9f8ae9e3f46022bca0b658cca9be7b347e491a72f2bee19",
         ".migration/harness/tools/afs-test-health": "cf57249cfe79ad5926c05352a4319dce2f8a32fc5d6f214258f9e07bdad2649e",
         ".migration/harness/tools/afs_spec_django.py": "22606a1c7ab704a5c1830fd71501fca9099908bfc04e6067f4ed6b32ed141d4c",
@@ -1093,6 +1094,13 @@
         ".migration/harness/tools/ticket_guard.py": "f2bb9433b36fc737fc85a91713ea087e21c98dbe7e427b62a4da7dcae5c194cb",
         ".migration/harness/tools/understand.py": "6e8f4b43e15f323829c34f2e6932d8a1a306937f4b069a541e518d2f1c68e315",
         ".migration/harness/tools/validate.py": "fe6c77a0dd9c29459941e107ffbb2471be76fde4ae591c9f2b692e50ab430fbb"
+      }
+    },
+    {
+      "path": ".migration/harness/session-setup.json",
+      "kind": "pins",
+      "files": {
+        ".migration/harness/session-setup.json": "8815d7116ae86907957b48e7b9d2db34e04896899ce7216172ae3f48afde6c30"
       }
     },
     {

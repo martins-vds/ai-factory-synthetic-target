@@ -1,0 +1,24 @@
+{
+  "rtk": {
+    "repo": "rtk-ai/rtk",
+    "version": "1.1.0",
+    "asset": "rtk-oss-x86_64-unknown-linux-musl.tar.gz"
+  },
+  "python": "3.13",
+  "pip_packages": [
+    "jsonschema",
+    "pyyaml",
+    "lizard"
+  ],
+  "understand_anything": {
+    "repo": "Egonex-AI/Understand-Anything",
+    "commit": "4e6d3299017a7432da15957874992837a315c5b4",
+    "patches": [
+      "understand-anything/argument-hint.patch"
+    ]
+  },
+  "source_build_outputs": [
+    "target/"
+  ],
+  "in_repo_source": true
+}
