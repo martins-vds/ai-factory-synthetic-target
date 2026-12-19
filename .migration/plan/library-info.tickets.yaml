@@ -15,6 +15,19 @@ tickets:
       - .migration/returns/LL-04.afs-migrator.yaml
     capabilities: [about.page]
     blocked_by: [LL-03]
+  - id: LI-01
+    title: Write the customer spec for the About page
+    role: afs-characterizer
+    specialty: null
+    files:
+      - .migration/characterization/source/characterize.py
+      - .migration/characterization/source/goldens/about-edges.json
+      - .migration/spec/library-info/
+      - .migration/ledger/about.page.yaml
+      - .migration/evidence/runs/LI-01.md
+      - .migration/returns/LI-01.afs-characterizer.yaml
+    capabilities: [about.page]
+    blocked_by: []
 cross_slice:
   - file: config/urls.py
     slices: [loan-catalog, loan-circulation, fees-payments, library-info]
