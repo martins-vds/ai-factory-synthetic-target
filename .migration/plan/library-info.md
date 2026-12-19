@@ -20,6 +20,13 @@ The characterized `/about` response remains unchanged, including its opening hou
 - `LL-04` (`afs-migrator`): modernize the public library-information page.
 - Blocked by: `LL-03` (shared route composition).
 
+## Spec (amendment)
+
+- `LI-01` (`afs-characterizer`): write the customer spec for `about.page` (`.migration/spec/library-info/`). The page
+  has none yet, so its error paths and edge cases aren't defined at the end-to-end level. Record any exchange not
+  already recorded into the new `about-edges.json`, then replay every exchange as a spec case.
+- Blocked by: nothing (`LL-04` is done).
+
 ## Shared files
 
 `config/urls.py` extends the route composition introduced by earlier slices.
