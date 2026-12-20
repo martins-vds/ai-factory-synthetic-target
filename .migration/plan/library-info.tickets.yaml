@@ -63,6 +63,31 @@ tickets:
       - .migration/returns/LI-04.afs-planner.yaml
     capabilities: []
     blocked_by: [LI-03]
+  - id: LI-05
+    title: Record the About page's HEAD and GET response headers
+    role: afs-characterizer
+    specialty: null
+    files:
+      - .migration/characterization/source/characterize.py
+      - .migration/characterization/source/goldens/about-edges.json
+      - .migration/spec/library-info/about.page.yaml
+      - .migration/ledger/about.page.yaml
+      - .migration/evidence/runs/LI-05.md
+      - .migration/returns/LI-05.afs-characterizer.yaml
+    capabilities: [about.page]
+    blocked_by: [LI-04]
+  - id: LI-06
+    title: Make the About page's response headers match its spec
+    role: afs-migrator
+    specialty: null
+    files:
+      - src/library_info/
+      - tests/library_info/
+      - .migration/ledger/about.page.yaml
+      - .migration/evidence/runs/LI-06.md
+      - .migration/returns/LI-06.afs-migrator.yaml
+    capabilities: [about.page]
+    blocked_by: [LI-05]
 cross_slice:
   - file: config/urls.py
     slices: [loan-catalog, loan-circulation, fees-payments, library-info]
