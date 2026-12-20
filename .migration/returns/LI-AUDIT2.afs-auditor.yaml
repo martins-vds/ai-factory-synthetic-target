@@ -1,0 +1,11 @@
+role: afs-auditor
+ticket: LI-AUDIT2
+issue: martins-vds/ai-factory-synthetic-target#243
+scope: library-info
+report: null
+capabilities_checked: null
+gaps: null
+graph_inconsistencies: null
+verdict: null
+acceptance_run: null
+handoff: .migration/handoffs/LI-AUDIT2.md
