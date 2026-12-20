@@ -128,6 +128,11 @@
       "at": "2026-12-20T17:52:16.588Z",
       "detail": "rtk bypass bash -c 'set -e; git add .migration/evidence/runs/LI-AUDIT2.md; git commit -m \"Record handoff publication in \u2026",
       "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T17:52:58.486Z",
+      "detail": "rtk bypass bash -c 'set -e; git add .migration/costs/668aef4c-66e2-457a-86ed-937ef9f5cd9b.json .migration/evidence/finis\u2026",
+      "tool": "bash"
     }
   ],
   "activity_truncated": 0,
@@ -308,11 +313,11 @@
       ]
     },
     "event_types": {
-      "assistant.message": 27,
-      "assistant.turn_end": 23,
-      "assistant.turn_start": 23,
-      "hook.end": 22,
-      "hook.start": 23,
+      "assistant.message": 29,
+      "assistant.turn_end": 25,
+      "assistant.turn_start": 25,
+      "hook.end": 25,
+      "hook.start": 26,
       "instruction.update": 2,
       "session.auto_mode_resolved": 1,
       "session.context_changed": 1,
@@ -321,20 +326,20 @@
       "session.permission_grants_recorded": 1,
       "session.start": 1,
       "session.tool_baseline": 1,
-      "session.usage_record": 23,
+      "session.usage_record": 25,
       "skill.context_delivered_ref": 4,
       "skill.invoked": 4,
       "subagent.selected": 1,
       "system.message": 1,
-      "tool.execution_complete": 27,
-      "tool.execution_start": 27,
-      "user.message": 2
+      "tool.execution_complete": 28,
+      "tool.execution_start": 28,
+      "user.message": 3
     },
-    "events": 216,
+    "events": 233,
     "usage_fields": []
   },
-  "ended_at": "2026-12-20T17:52:22.159Z",
-  "event": "agentStop",
+  "ended_at": "2026-12-20T17:53:35.367Z",
+  "event": "sessionEnd",
   "harness_tools": [
     {
       "count": 1,
@@ -400,12 +405,12 @@
   "log": "/home/vinima/.copilot/session-state/668aef4c-66e2-457a-86ed-937ef9f5cd9b/events.jsonl",
   "models": {
     "gpt-6.1-terra": {
-      "output": 5035,
-      "requests": 27
+      "output": 5215,
+      "requests": 29
     }
   },
   "prompt_head": null,
-  "recorded_at": "2026-12-20T17:52:35+00:00",
+  "recorded_at": "2026-12-20T17:53:35+00:00",
   "schema": "afs-cost/1",
   "session_id": "668aef4c-66e2-457a-86ed-937ef9f5cd9b",
   "shutdown_wait_s": null,
@@ -431,11 +436,24 @@
   "surface": "local",
   "tool_counts": {
     "apply_patch": 2,
-    "bash": 10,
+    "bash": 11,
     "glob": 2,
     "rg": 1,
     "skill": 4,
     "view": 8
   },
-  "usage_source": "assistant.message (output only, partial)"
+  "usage_source": "assistant.message (output only, partial)",
+  "copilot_summary": {
+    "source": "Copilot CLI exit summary (rounded, undocumented)",
+    "verified": false,
+    "ai_credits": 7.73,
+    "duration": "4m 45s",
+    "tokens": {
+      "input": 890900,
+      "cached": 857800,
+      "written": 33100,
+      "output": 5200,
+      "reasoning": 1600
+    }
+  }
 }
