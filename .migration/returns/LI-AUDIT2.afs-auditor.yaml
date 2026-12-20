@@ -1,6 +1,7 @@
 role: afs-auditor
 ticket: LI-AUDIT2
 issue: martins-vds/ai-factory-synthetic-target#243
+pr: martins-vds/ai-factory-synthetic-target#248
 scope: library-info
 report: .migration/evidence/library-info/report.md
 capabilities_checked: 1
