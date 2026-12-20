@@ -6,4 +6,9 @@ data_paths:
 entry_points:
   target:
     - endpoint=GET /about
+    - endpoint=GET /about/
+    - endpoint=HEAD /about
+    - endpoint=HEAD /about/
+    - endpoint=OPTIONS /about
+    - endpoint=OPTIONS /about/
     - endpoint=GET /ui/about/
