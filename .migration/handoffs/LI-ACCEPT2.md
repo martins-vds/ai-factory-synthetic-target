@@ -1,6 +1,6 @@
 ## Handoff — afs-program-orchestrator · 2026-12-20T21:26:00Z
 
-**State:** blocked  ·  **Branch / PR:** local/LI-ACCEPT2 / pending  ·  **Last commit:** 432e8418801c7963cb8633a7ccfb1ca1917ba01a
+**State:** blocked  ·  **Branch / PR:** local/LI-ACCEPT2 / martins-vds/ai-factory-synthetic-target#259  ·  **Last commit:** 92f5579
 
 ### Done
 - Setup validation and runtime checks passed; see `.migration/evidence/runs/LI-ACCEPT2.md`.

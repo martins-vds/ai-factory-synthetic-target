@@ -28,3 +28,5 @@ Written by `afs-run`, one row per gate run. Raw logs are not committed; the SHA-
 | 2026-12-20T21:26:35+00:00 | inspect-verification-prs | 0 | 2.05 | `bash -c 'for n in 105 115; do gh pr view "$n" --repo martins-vds/ai-factory-synthetic-target --json number,state,mergedAt,title; done'` | `cd15c0487544c7a5` |  |  |
 | 2026-12-20T21:27:06+00:00 | handoff-validation | 0 | 6.15 | `python .migration/harness/tools/validate.py .migration` | `e0c1ff7dddadfbc5` |  |  |
 | 2026-12-20T21:27:17+00:00 | handoff-preflight | 0 | 11.17 | `python .migration/harness/tools/afs-preflight --skip graph-source,graph-target` | `e4717eefff44424f` | AFS-RESULT check=preflight base=origin/main failed=0 | check=preflight base=origin/main failed=0 |
+| 2026-12-20T21:27:46+00:00 | final-validation | 0 | 5.5 | `python .migration/harness/tools/validate.py .migration` | `e0c1ff7dddadfbc5` |  |  |
+| 2026-12-20T21:27:56+00:00 | final-preflight | 0 | 10.19 | `python .migration/harness/tools/afs-preflight --skip graph-source,graph-target` | `e4717eefff44424f` | AFS-RESULT check=preflight base=origin/main failed=0 | check=preflight base=origin/main failed=0 |
