@@ -19,7 +19,10 @@ def about(request):
         del response['Content-Type']
         return response
     if request.method == 'HEAD':
-        return HttpResponse(content_type='text/html')
+        body = render_to_string('library_info/legacy_about.html')
+        response = HttpResponse(content_type='text/html')
+        response['Content-Length'] = str(len(body.encode(response.charset)))
+        return response
     return HttpResponse(
         render_to_string('library_info/legacy_about.html'),
         content_type='text/html',

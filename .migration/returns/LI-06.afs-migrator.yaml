@@ -1,0 +1,23 @@
+role: afs-migrator
+ticket: LI-06
+issue: martins-vds/ai-factory-synthetic-target#251
+pr: https://github.com/martins-vds/ai-factory-synthetic-target/pull/253
+gates:
+  build: 0
+  behavior: 0
+  spec: 0
+  idiom: 0
+  crap: 0
+  mutation_changed: 1.000
+  regression: 0
+evidence_logs:
+  - .migration/evidence/runs/LI-06.md
+ledger_updated:
+  - about.page
+quirk_tickets: []
+new_tickets: []
+rules: []
+no_rules:
+  about.page: All capability rules describe the static HTTP interface; no use case enforces a business rule.
+mutant_killed_by: tests/library_info/test_about_page.py::test_about_head_view_returns_no_body_before_http_protocol_handling
+handoff: none
