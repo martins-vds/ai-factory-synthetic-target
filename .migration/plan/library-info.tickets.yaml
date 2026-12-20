@@ -28,6 +28,31 @@ tickets:
       - .migration/returns/LI-01.afs-characterizer.yaml
     capabilities: [about.page]
     blocked_by: []
+  - id: LI-02
+    title: Mask the run-generated address in the About page's OPTIONS case
+    role: afs-characterizer
+    specialty: null
+    files:
+      - .migration/spec/library-info/about.page.yaml
+      - .migration/ledger/about.page.yaml
+      - .migration/evidence/runs/LI-02.md
+      - .migration/returns/LI-02.afs-characterizer.yaml
+    capabilities: [about.page]
+    blocked_by: [LI-01]
+  - id: LI-03
+    title: Make the About page give the legacy answers its spec records
+    role: afs-migrator
+    specialty: null
+    files:
+      - config/urls.py
+      - src/library_info/
+      - tests/library_info/
+      - templates/library_info/
+      - .migration/ledger/about.page.yaml
+      - .migration/evidence/runs/LI-03.md
+      - .migration/returns/LI-03.afs-migrator.yaml
+    capabilities: [about.page]
+    blocked_by: [LI-02]
 cross_slice:
   - file: config/urls.py
     slices: [loan-catalog, loan-circulation, fees-payments, library-info]
