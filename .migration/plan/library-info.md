@@ -43,3 +43,18 @@ branch, and LI-01's PR merges to `main` once both are in.
 `config/urls.py` extends the route composition introduced by earlier slices.
 - `LI-04` (`afs-planner`): the acceptance gates for `LI-ACCEPT2` (run 50637317358) found five endpoints LI-03
   added, owned by no slice. List them in the slice's `entry_points.target`. Blocked by: `LI-03`.
+
+## Response headers (amendment)
+
+LI-AUDIT2 (#243, PR #248) found a surviving mutant on the About page's HEAD branch that no test can kill: tests
+and spec cases compare status, media type and body, not the response headers (#247). These two tickets close
+that gap. They are stacked like LI-02 and LI-03: LI-06 opens its PR against `local/LI-05`, and LI-05's PR merges
+to `main` once LI-06 is in.
+
+- `LI-05` (`afs-characterizer`): record the pinned legacy service's response headers for HEAD and GET on
+  `/about` and `/about/`, and add the observable ones to the spec cases. Add new recorded exchanges; don't
+  rewrite existing ones (ADR-0077). Blocked by: `LI-04`.
+- `LI-06` (`afs-migrator`): make the target pass every case in `about.page.yaml`, with a test that fails on the
+  surviving HEAD-branch mutant, without changing the spec or the recordings. Blocked by: `LI-05` (stacked on its
+  branch).
+
