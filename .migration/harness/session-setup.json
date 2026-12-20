@@ -14,6 +14,7 @@
     "pyyaml",
     "lizard"
   ],
+  "copilot_sdk": "1.0.28",
   "understand_anything": {
     "repo": "Egonex-AI/Understand-Anything",
     "commit": "4e6d3299017a7432da15957874992837a315c5b4",
