@@ -231,6 +231,13 @@ def write_or_compare(name, observation, record):
     else:
         actual = observation
         baseline = expected
+    if name == 'about-edges':
+        header_names = {
+            f'{method} {path} response headers'
+            for method in ('GET', 'HEAD')
+            for path in ('/about', '/about/')
+        }
+        baseline = {key: value for key, value in baseline.items() if key not in header_names}
     if actual != baseline:
         before = json.dumps(baseline, indent=2, sort_keys=True).splitlines()
         after = json.dumps(actual, indent=2, sort_keys=True).splitlines()
@@ -353,6 +360,37 @@ def exercise_about_edges(base_url):
                 },
             }
     return observations
+
+
+def exercise_about_headers(base_url):
+    observations = {}
+    for method in ('GET', 'HEAD'):
+        for path in ('/about', '/about/'):
+            name = f'{method} {path} response headers'
+            req = request.Request(f'{base_url}{path}', method=method)
+            with request.urlopen(req, timeout=10) as response:
+                observations[name] = {
+                    'request': {'method': method, 'path': path, 'headers': {}},
+                    'response': {
+                        'status': response.status,
+                        'content_type': response.headers.get('Content-Type'),
+                        'headers': dict(response.headers.items()),
+                        'body': response.read().decode('utf-8'),
+                    },
+                }
+    return observations
+
+
+def append_about_headers(observations):
+    path = GOLDENS / 'about-edges.json'
+    original = path.read_text(encoding='utf-8')
+    existing = json.loads(original)
+    if existing.keys() & observations.keys():
+        raise ValueError('About header exchanges already recorded; refusing to overwrite')
+    if not original.endswith('\n}\n') or not existing:
+        raise ValueError('unexpected About recording format')
+    additions = json.dumps(observations, indent=2, ensure_ascii=True)[2:-2]
+    path.write_text(original[:-3] + ',\n' + additions + '\n}\n', encoding='utf-8')
 
 
 def hold_listing_seed():
@@ -592,7 +630,24 @@ def main():
     parser.add_argument(
         '--about-edges', action='store_true', help='characterize About-page edge exchanges only'
     )
+    parser.add_argument(
+        '--about-headers', action='store_true', help='characterize About-page response headers only'
+    )
     args = parser.parse_args()
+    if args.about_headers:
+        with tempfile.TemporaryDirectory() as workdir:
+            source_dir = Path(workdir) / 'legacy'
+            subprocess.run(
+                ['python', str(ROOT / '.migration/harness/tools/afs-source-copy'), str(source_dir)],
+                check=True,
+                cwd=ROOT,
+            )
+            observations = run_source(source_dir, {}, exercise_about_headers, port=get_port())
+        if args.record:
+            append_about_headers(observations)
+        for name, exchange in observations.items():
+            print(f"{name}: {exchange['response']}")
+        return
     if args.about_edges:
         with tempfile.TemporaryDirectory() as workdir:
             source_dir = Path(workdir) / 'legacy'
