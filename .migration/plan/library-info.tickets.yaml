@@ -53,10 +53,6 @@ tickets:
       - .migration/returns/LI-03.afs-migrator.yaml
     capabilities: [about.page]
     blocked_by: [LI-02]
-cross_slice:
-  - file: config/urls.py
-    slices: [loan-catalog, loan-circulation, fees-payments, library-info]
-    note: This slice extends root route composition after the preceding web slices.
   - id: LI-04
     title: Own the About page's added routes in the library-info slice
     role: afs-planner
@@ -65,5 +61,9 @@ cross_slice:
       - .migration/slices/library-info.yaml
       - .migration/evidence/runs/LI-04.md
       - .migration/returns/LI-04.afs-planner.yaml
-    capabilities: [about.page]
+    capabilities: []
     blocked_by: [LI-03]
+cross_slice:
+  - file: config/urls.py
+    slices: [loan-catalog, loan-circulation, fees-payments, library-info]
+    note: This slice extends root route composition after the preceding web slices.
