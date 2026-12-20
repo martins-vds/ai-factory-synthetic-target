@@ -41,3 +41,5 @@ branch, and LI-01's PR merges to `main` once both are in.
 ## Shared files
 
 `config/urls.py` extends the route composition introduced by earlier slices.
+- `LI-04` (`afs-planner`): the acceptance gates for `LI-ACCEPT2` (run 50637317358) found five endpoints LI-03
+  added, owned by no slice. List them in the slice's `entry_points.target`. Blocked by: `LI-03`.
