@@ -22,6 +22,8 @@ LI-AUDIT2 (#243, PR #248) reported `gaps-remain`: #247 identified missing respon
 
 The sole slice capability, [`about.page`](../../ledger/about.page.yaml), remains **migrated**, verified by tier-A differential characterization, target tests, the verified run and LI-AUDIT3. The prior LI-AUDIT (#122) also returned `complete` for the earlier acceptance.
 
+The [ticket reconciliation](../ticket-reconciliation/64.yaml) covers all 14 epic descendants, including #256 as completed by this PR if merged. The return's ticket counts use that same projected merge; human acceptance is still outstanding.
+
 ## Human check
 
 **Requested, not passed.** Compare legacy against target side by side:

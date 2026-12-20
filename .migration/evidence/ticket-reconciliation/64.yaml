@@ -80,7 +80,7 @@ issues:
   returns:
   - .migration/returns/LI-AUDIT3.afs-auditor.yaml
 - number: 256
-  disposition: retained-open
-  outstanding: ''
-  blocker: ''
-  needs_review: 'open issue: write the work still outstanding and what blocks it'
+  disposition: completed
+  pull_requests: [267]
+  returns:
+  - .migration/returns/LI-ACCEPT2.afs-program-orchestrator.yaml

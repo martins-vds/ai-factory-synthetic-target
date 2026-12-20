@@ -1,19 +1,19 @@
 role: afs-program-orchestrator
 ticket: LI-ACCEPT2
 issue: martins-vds/ai-factory-synthetic-target#256
-pr: null
+pr: martins-vds/ai-factory-synthetic-target#267
 phase: 6
 decisions: []
 dispatched: []
 awaiting_human:
   - "martins-vds/ai-factory-synthetic-target#256: compare legacy and target as specified in the acceptance report"
-next_step: "Complete the spec-mutation report and reconciliation, then request the human side-by-side check."
+next_step: "A human compares legacy and target as specified in the acceptance report; do not mark sign-off passed."
 acceptance:
   slice: library-info
   tickets:
     total: 14
-    merged: 13
-    open: 1
+    merged: 14
+    open: 0
     blocked: []
   report: .migration/evidence/library-info/acceptance.md
   gates: all-green
