@@ -1,0 +1,126 @@
+{
+  "DELETE /about": {
+    "request": {
+      "headers": {},
+      "method": "DELETE",
+      "path": "/about"
+    },
+    "response": {
+      "body": "",
+      "content_type": null,
+      "status": 405
+    }
+  },
+  "GET /about accepts HTML": {
+    "request": {
+      "headers": {
+        "Accept": "text/html"
+      },
+      "method": "GET",
+      "path": "/about"
+    },
+    "response": {
+      "body": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>About the Lending Library</title></head>\n<body>\n  <h1>About the Lending Library</h1>\n  <p>Open Monday to Saturday, 9:00 to 18:00. Books are lent for 14 days.</p>\n  <p>Contact: desk@lending-library.invalid</p>\n</body>\n</html>\n",
+      "content_type": "text/html",
+      "status": 200
+    }
+  },
+  "GET /about rejects plain text": {
+    "request": {
+      "headers": {
+        "Accept": "text/plain"
+      },
+      "method": "GET",
+      "path": "/about"
+    },
+    "response": {
+      "body": "",
+      "content_type": null,
+      "status": 406
+    }
+  },
+  "GET /about trailing slash": {
+    "request": {
+      "headers": {},
+      "method": "GET",
+      "path": "/about/"
+    },
+    "response": {
+      "body": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>About the Lending Library</title></head>\n<body>\n  <h1>About the Lending Library</h1>\n  <p>Open Monday to Saturday, 9:00 to 18:00. Books are lent for 14 days.</p>\n  <p>Contact: desk@lending-library.invalid</p>\n</body>\n</html>\n",
+      "content_type": "text/html",
+      "status": 200
+    }
+  },
+  "GET /about with query": {
+    "request": {
+      "headers": {},
+      "method": "GET",
+      "path": "/about?source=library&empty="
+    },
+    "response": {
+      "body": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>About the Lending Library</title></head>\n<body>\n  <h1>About the Lending Library</h1>\n  <p>Open Monday to Saturday, 9:00 to 18:00. Books are lent for 14 days.</p>\n  <p>Contact: desk@lending-library.invalid</p>\n</body>\n</html>\n",
+      "content_type": "text/html",
+      "status": 200
+    }
+  },
+  "HEAD /about": {
+    "request": {
+      "headers": {},
+      "method": "HEAD",
+      "path": "/about"
+    },
+    "response": {
+      "body": "",
+      "content_type": "text/html",
+      "status": 200
+    }
+  },
+  "OPTIONS /about": {
+    "request": {
+      "headers": {},
+      "method": "OPTIONS",
+      "path": "/about"
+    },
+    "response": {
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<application xmlns=\"http://wadl.dev.java.net/2009/02\">\n    <doc xmlns:jersey=\"http://jersey.java.net/\" jersey:generatedBy=\"Jersey: 3.1.5 2023-12-12 11:02:56\"/>\n    <grammars/>\n    <resources base=\"http://127.0.0.1:45617/\">\n        <resource path=\"about\">\n            <method id=\"page\" name=\"GET\">\n                <response>\n                    <representation mediaType=\"text/html\"/>\n                </response>\n            </method>\n        </resource>\n    </resources>\n</application>\n",
+      "content_type": "application/vnd.sun.wadl+xml",
+      "status": 200
+    }
+  },
+  "PATCH /about": {
+    "request": {
+      "headers": {},
+      "method": "PATCH",
+      "path": "/about"
+    },
+    "response": {
+      "body": "",
+      "content_type": null,
+      "status": 405
+    }
+  },
+  "POST /about": {
+    "request": {
+      "headers": {},
+      "method": "POST",
+      "path": "/about"
+    },
+    "response": {
+      "body": "",
+      "content_type": null,
+      "status": 405
+    }
+  },
+  "PUT /about": {
+    "request": {
+      "headers": {},
+      "method": "PUT",
+      "path": "/about"
+    },
+    "response": {
+      "body": "",
+      "content_type": null,
+      "status": 405
+    }
+  }
+}

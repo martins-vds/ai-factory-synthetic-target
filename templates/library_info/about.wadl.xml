@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<application xmlns="http://wadl.dev.java.net/2009/02">
+    <doc xmlns:jersey="http://jersey.java.net/" jersey:generatedBy="Jersey: 3.1.5 2023-12-12 11:02:56"/>
+    <grammars/>
+    <resources base="{{ base_url }}">
+        <resource path="about">
+            <method id="page" name="GET">
+                <response>
+                    <representation mediaType="text/html"/>
+                </response>
+            </method>
+        </resource>
+    </resources>
+</application>

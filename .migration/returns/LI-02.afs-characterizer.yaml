@@ -1,0 +1,18 @@
+role: afs-characterizer
+ticket: LI-02
+issue: martins-vds/ai-factory-synthetic-target#229
+pr: https://github.com/martins-vds/ai-factory-synthetic-target/pull/231
+tier_used: {A: 1, B: 0, C: 0}
+suite:
+  path: null
+  cases: 0
+  passing: "n/a: spec-only change; target replay suite not run"
+  run_log: .migration/evidence/runs/LI-02.md
+predicted_vs_observed: null
+ledger_updated: [about.page]
+quirk_tickets: []
+review_only_requests: []
+spec:
+  files: [.migration/spec/library-info/about.page.yaml]
+  cases: 11
+  rules_proved: 7

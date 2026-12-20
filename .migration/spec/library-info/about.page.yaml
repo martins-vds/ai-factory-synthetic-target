@@ -1,0 +1,59 @@
+capability: about.page
+title: The public About page
+# browser.json also records /about with status 200 and heading "About the Lending Library";
+# its underlying HTTP exchange is the first replay below.
+cases:
+  - title: The About page shows the library information
+    rule: about-html
+    when: {replay: {recording: .migration/characterization/source/goldens/http.json, exchange: "GET /about"}}
+    then: {replay: {body: exact}}
+
+  - title: Query parameters leave the About page unchanged
+    rule: [about-html, query-ignored]
+    when: {replay: {recording: .migration/characterization/source/goldens/about-edges.json, exchange: "GET /about with query"}}
+    then: {replay: {body: exact}}
+
+  - title: The About page is available with a trailing slash
+    rule: [about-html, trailing-slash]
+    when: {replay: {recording: .migration/characterization/source/goldens/about-edges.json, exchange: "GET /about trailing slash"}}
+    then: {replay: {body: exact}}
+
+  - title: A request accepting HTML receives the About page
+    rule: [about-html, accept-html]
+    when: {replay: {recording: .migration/characterization/source/goldens/about-edges.json, exchange: "GET /about accepts HTML"}}
+    then: {replay: {body: exact}}
+
+  - title: A request accepting only plain text is not acceptable
+    rule: accept-html
+    when: {replay: {recording: .migration/characterization/source/goldens/about-edges.json, exchange: "GET /about rejects plain text"}}
+    then: {replay: {body: exact}}
+
+  - title: A HEAD request returns no body
+    rule: head
+    when: {replay: {recording: .migration/characterization/source/goldens/about-edges.json, exchange: "HEAD /about"}}
+    then: {replay: {body: exact}}
+
+  - title: An OPTIONS request describes the About resource (its WADL base host and port are run-generated)
+    rule: options
+    when: {replay: {recording: .migration/characterization/source/goldens/about-edges.json, exchange: "OPTIONS /about"}}
+    then: {replay: {body: exact, mask: ['(?<=<resources base="http://)[^/]+(?=/)']}}
+
+  - title: Posting to the About page is not allowed
+    rule: unsupported-method
+    when: {replay: {recording: .migration/characterization/source/goldens/about-edges.json, exchange: "POST /about"}}
+    then: {replay: {body: exact}}
+
+  - title: Replacing the About page is not allowed
+    rule: unsupported-method
+    when: {replay: {recording: .migration/characterization/source/goldens/about-edges.json, exchange: "PUT /about"}}
+    then: {replay: {body: exact}}
+
+  - title: Patching the About page is not allowed
+    rule: unsupported-method
+    when: {replay: {recording: .migration/characterization/source/goldens/about-edges.json, exchange: "PATCH /about"}}
+    then: {replay: {body: exact}}
+
+  - title: Deleting the About page is not allowed
+    rule: unsupported-method
+    when: {replay: {recording: .migration/characterization/source/goldens/about-edges.json, exchange: "DELETE /about"}}
+    then: {replay: {body: exact}}

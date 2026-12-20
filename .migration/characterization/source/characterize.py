@@ -318,6 +318,43 @@ def observe(method, path, form, base_url):
     }
 
 
+def exercise_about_edges(base_url):
+    class NoRedirect(request.HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers, newurl):
+            return None
+
+    opener = request.build_opener(NoRedirect)
+    cases = (
+        ('GET /about with query', 'GET', '/about?source=library&empty=', {}),
+        ('GET /about trailing slash', 'GET', '/about/', {}),
+        ('GET /about accepts HTML', 'GET', '/about', {'Accept': 'text/html'}),
+        ('GET /about rejects plain text', 'GET', '/about', {'Accept': 'text/plain'}),
+        ('HEAD /about', 'HEAD', '/about', {}),
+        ('OPTIONS /about', 'OPTIONS', '/about', {}),
+        ('POST /about', 'POST', '/about', {}),
+        ('PUT /about', 'PUT', '/about', {}),
+        ('PATCH /about', 'PATCH', '/about', {}),
+        ('DELETE /about', 'DELETE', '/about', {}),
+    )
+    observations = {}
+    for name, method, path, headers in cases:
+        req = request.Request(f'{base_url}{path}', headers=headers, method=method)
+        try:
+            response = opener.open(req, timeout=10)
+        except error.HTTPError as exc:
+            response = exc
+        with response:
+            observations[name] = {
+                'request': {'method': method, 'path': path, 'headers': headers},
+                'response': {
+                    'status': response.status,
+                    'content_type': response.headers.get('Content-Type'),
+                    'body': response.read().decode('utf-8'),
+                },
+            }
+    return observations
+
+
 def hold_listing_seed():
     today = date.today()
     return hold_seed_for_date(30) + (
@@ -552,7 +589,23 @@ def main():
     parser.add_argument(
         '--hold-precedence', action='store_true', help='characterize hold refusal precedence only'
     )
+    parser.add_argument(
+        '--about-edges', action='store_true', help='characterize About-page edge exchanges only'
+    )
     args = parser.parse_args()
+    if args.about_edges:
+        with tempfile.TemporaryDirectory() as workdir:
+            source_dir = Path(workdir) / 'legacy'
+            subprocess.run(
+                ['python', str(ROOT / '.migration/harness/tools/afs-source-copy'), str(source_dir)],
+                check=True,
+                cwd=ROOT,
+            )
+            observations = run_source(source_dir, {}, exercise_about_edges, port=get_port())
+        write_or_compare('about-edges', observations, args.record)
+        for name, exchange in observations.items():
+            print(f"{name}: {exchange['response']['status']}")
+        return
     if args.hold_precedence:
         with tempfile.TemporaryDirectory() as workdir:
             source_dir = Path(workdir) / 'legacy'
