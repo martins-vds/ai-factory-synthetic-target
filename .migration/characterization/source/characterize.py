@@ -61,6 +61,17 @@ EDGE_CASES = (
     ('POST /holds/cancel expired seed', 'POST', '/holds/H1/cancel', None),
     ('POST /holds/cancel expired seed again', 'POST', '/holds/H1/cancel', None),
 )
+ABOUT_EDGE_CASES = (
+    ('GET /about trailing slash', 'GET', '/about/', None),
+    ('GET /about query', 'GET', '/about?source=library', None),
+    ('GET /about trailing slash and query', 'GET', '/about/?source=library', None),
+    ('POST /about', 'POST', '/about', None),
+    ('PUT /about', 'PUT', '/about', None),
+    ('PATCH /about', 'PATCH', '/about', None),
+    ('DELETE /about', 'DELETE', '/about', None),
+    ('HEAD /about', 'HEAD', '/about', None),
+    ('OPTIONS /about', 'OPTIONS', '/about', None),
+)
 
 
 def verify_graph_coverage():
@@ -552,7 +563,31 @@ def main():
     parser.add_argument(
         '--hold-precedence', action='store_true', help='characterize hold refusal precedence only'
     )
+    parser.add_argument(
+        '--about-edges', action='store_true', help='characterize About route variants only'
+    )
     args = parser.parse_args()
+    if args.about_edges:
+        with tempfile.TemporaryDirectory() as workdir:
+            source_dir = Path(workdir) / 'legacy'
+            shutil.copytree(ROOT / '.source/legacy', source_dir, ignore=shutil.ignore_patterns('target', '.git'))
+            for directory, _, _ in os.walk(source_dir):
+                os.chmod(directory, os.stat(directory).st_mode | 0o700)
+            observations = run_source(
+                source_dir,
+                {},
+                lambda base_url: {
+                    name: {
+                        'request': {'method': method, 'path': path, 'form': form},
+                        'response': get_response(method, path, form, base_url),
+                    }
+                    for name, method, path, form in ABOUT_EDGE_CASES
+                },
+                port=get_port(),
+            )
+        write_or_compare('about-edges', observations, args.record)
+        print(f'{"recorded" if args.record else "verified"} {len(observations)} About exchanges')
+        return
     if args.hold_precedence:
         with tempfile.TemporaryDirectory() as workdir:
             source_dir = Path(workdir) / 'legacy'

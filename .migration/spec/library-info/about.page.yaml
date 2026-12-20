@@ -1,0 +1,65 @@
+capability: about.page
+title: About the Lending Library
+cases:
+  - title: The About page serves the recorded library information
+    rule: about-content
+    when:
+      replay:
+        recording: .migration/characterization/source/goldens/http.json
+        exchange: GET /about
+    then:
+      replay: {body: exact}
+
+  - title: The About page displays the recorded heading
+    rule: about-content
+    oracle: .migration/characterization/source/goldens/browser.json
+    when:
+      replay:
+        recording: .migration/characterization/source/goldens/http.json
+        exchange: GET /about
+    then:
+      replay: {body: exact}
+      text: [About the Lending Library]
+
+  - title: The About page accepts a trailing slash
+    rule: about-route-variants
+    when:
+      replay:
+        recording: .migration/characterization/source/goldens/about-edges.json
+        exchange: GET /about trailing slash
+    then:
+      replay: {body: exact}
+
+  - title: The About page accepts a query string
+    rule: about-route-variants
+    when:
+      replay:
+        recording: .migration/characterization/source/goldens/about-edges.json
+        exchange: GET /about query
+    then:
+      replay: {body: exact}
+
+  - title: The About page accepts a trailing slash and query string
+    rule: about-route-variants
+    when:
+      replay:
+        recording: .migration/characterization/source/goldens/about-edges.json
+        exchange: GET /about trailing slash and query
+    then:
+      replay: {body: exact}
+
+  - title: The About page rejects unsupported methods
+    rule: about-unsupported-methods
+    when:
+      replay:
+        recording: .migration/characterization/source/goldens/about-edges.json
+        exchange: "{exchange}"
+    then:
+      replay: {body: exact}
+    examples:
+      columns: [exchange]
+      rows:
+        - [POST /about]
+        - [PUT /about]
+        - [PATCH /about]
+        - [DELETE /about]

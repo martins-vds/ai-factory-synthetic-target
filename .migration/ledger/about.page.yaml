@@ -8,7 +8,7 @@ source:
   location: legacy/src/main/resources/static/about.html:1-9
   risk: {crap: 1, complexity: 1, coverage: 1.0}
 boundary: "GET /about remains byte-for-byte characterized static HTML; GET /ui/about/ serves the reading-room library description, opening hours, 14-day lending period, and mailto contact."
-tickets: [martins-vds/ai-factory-synthetic-target#35, martins-vds/ai-factory-synthetic-target#65]
+tickets: [martins-vds/ai-factory-synthetic-target#35, martins-vds/ai-factory-synthetic-target#65, martins-vds/ai-factory-synthetic-target#219]
 target:
   components:
     - config.urls.urlpatterns
@@ -25,6 +25,26 @@ evidence:
   - .migration/evidence/runs/SY-05.md
   - .migration/characterization/source/goldens/http.json
   - .migration/characterization/source/goldens/browser.json
+  - .migration/characterization/source/goldens/about-edges.json
+  - .migration/evidence/runs/LI-01.md
   - .migration/evidence/runs/LL-04.md
   - tests/library_info/test_about_page.py::test_about_endpoint_matches_characterized_response
   - tests/library_info/test_about_page.py::test_modern_about_page_shows_library_information_in_browser
+rules:
+  - id: about-content
+    rule: The About page serves the recorded library information and heading.
+    source: .migration/characterization/source/goldens/http.json
+  - id: about-route-variants
+    rule: A trailing slash or query string leaves the About response unchanged.
+    source: .migration/characterization/source/goldens/about-edges.json
+  - id: about-unsupported-methods
+    rule: POST, PUT, PATCH and DELETE are rejected with the recorded empty response.
+    source: .migration/characterization/source/goldens/about-edges.json
+  - id: about-head
+    rule: HEAD returns the About response status and content type with an empty body.
+    source: .migration/characterization/source/goldens/about-edges.json
+    no_spec: "LI-01: the replay tool does not support HEAD; needs a harness change."
+  - id: about-options
+    rule: OPTIONS returns the recorded WADL description.
+    source: .migration/characterization/source/goldens/about-edges.json
+    no_spec: "LI-01: the replay tool does not support OPTIONS; the response includes the recording server's port."
