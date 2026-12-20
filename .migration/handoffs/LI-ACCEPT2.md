@@ -1,6 +1,6 @@
 ## Handoff — afs-program-orchestrator · 2026-12-20T22:52:00Z
 
-**State:** blocked  ·  **Branch / PR:** `local/LI-ACCEPT2` / pending  ·  **Last commit:** `9b84716`
+**State:** blocked  ·  **Branch / PR:** `local/LI-ACCEPT2` / #264  ·  **Last commit:** `2261919`
 
 ### Done
 
