@@ -1,6 +1,7 @@
 role: afs-planner
 ticket: LI-04
 issue: martins-vds/ai-factory-synthetic-target#240
+pr: martins-vds/ai-factory-synthetic-target#241
 plan: .migration/plan/library-info.tickets.yaml
 slices:
   - name: library-info
