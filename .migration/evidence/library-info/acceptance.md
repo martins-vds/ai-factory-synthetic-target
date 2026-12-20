@@ -2,7 +2,7 @@
 
 - Epic #64; acceptance ticket LI-ACCEPT2 (#256).
 - [Acceptance run 50674972891, attempt 1](https://github.com/martins-vds/ai-factory-synthetic-target/actions/runs/50674972891/attempts/1), commit `5a9c5d4132325c02af3286ec14074e00cb21367d`; [archived result](../acceptance-runs/50674972891-1.json).
-- The successful workflow-dispatch run on `main` and its published evidence were independently verified at the executed commit; the archive matches the fetched result. See the [journal](../runs/LI-ACCEPT2.md). The acceptance gates and full mutation were not rerun here.
+- The successful workflow-dispatch run on `main` and its published evidence were independently verified at the executed commit before reconciliation was committed; the archive matches the fetched result. After the required reconciliation YAML was committed, verification rejected it as a changed execution input. See the [journal](../runs/LI-ACCEPT2.md) and [blocking handoff](../../handoffs/LI-ACCEPT2.md). The acceptance gates and full mutation were not rerun here.
 - Artifact `afs-acceptance-5a9c5d4132325c02af3286ec14074e00cb21367d-50674972891-1` expires 2027-01-19 20:35:24 UTC; the fetched evidence is retained locally for review.
 
 ## Acceptance results

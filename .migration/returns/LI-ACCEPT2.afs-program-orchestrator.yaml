@@ -7,16 +7,19 @@ decisions: []
 dispatched: []
 awaiting_human:
   - "martins-vds/ai-factory-synthetic-target#256: compare legacy and target as specified in the acceptance report"
-next_step: "A human compares legacy and target as specified in the acceptance report; do not mark sign-off passed."
+  - "martins-vds/ai-factory-synthetic-target#256: resolve the acceptance verifier treating reconciliation evidence as an execution input"
+next_step: "Resolve the acceptance-evidence verifier blocker in the handoff; do not mark sign-off passed."
+handoff: .migration/handoffs/LI-ACCEPT2.md
 acceptance:
   slice: library-info
   tickets:
     total: 14
     merged: 14
     open: 0
-    blocked: []
+    blocked:
+      - "martins-vds/ai-factory-synthetic-target#256: acceptance evidence verification rejects the required reconciliation YAML"
   report: .migration/evidence/library-info/acceptance.md
-  gates: all-green
+  gates: "blocked: acceptance-evidence verification rejects reconciliation YAML"
   mutation_score: 0.925
   coverage_gaps: 0
   human_check: requested
