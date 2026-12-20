@@ -15,3 +15,4 @@ Written by `afs-run`, one row per gate run. Raw logs are not committed; the SHA-
 | 2026-12-20T20:51:26+00:00 | issue-256 | 0 | 0.95 | `gh issue view 256 --repo martins-vds/ai-factory-synthetic-target --json body,title,state,url` | `b61e22640833a049` |  |  |
 | 2026-12-20T20:51:31+00:00 | inspect-235 | 0 | 0.77 | `gh issue view 235 --repo martins-vds/ai-factory-synthetic-target --json number,title,state,url` | `ee569e242f21d61b` |  |  |
 | 2026-12-20T20:52:08+00:00 | handoff-validation | 0 | 4.15 | `python .migration/harness/tools/validate.py .migration` | `e0c1ff7dddadfbc5` |  |  |
+| 2026-12-20T20:52:20+00:00 | preflight | 0 | 8.03 | `python .migration/harness/tools/afs-preflight --base origin/main --skip graph-source,graph-target` | `84973bd6ef55ac4f` | AFS-RESULT check=preflight base=origin/main failed=0 | check=preflight base=origin/main failed=0 |
