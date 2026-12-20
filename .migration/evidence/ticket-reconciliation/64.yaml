@@ -1,28 +1,83 @@
 epic: 64
 scope: slice-epic-descendants
+generated_by: reconcile_epic.py (ADR-0049)
 issues:
-  - number: 65
-    disposition: completed
-    pull_requests: [103]
-    returns:
-      - .migration/returns/LL-04.afs-migrator.yaml
-  - number: 104
-    disposition: completed
-    pull_requests: [105, 115]
-    returns:
-      - .migration/returns/LL-04.afs-verifier.yaml
-  - number: 113
-    disposition: completed
-    pull_requests: [115]
-    returns:
-      - .migration/returns/LL-04.afs-verifier.yaml
-  - number: 122
-    disposition: completed
-    pull_requests: [125]
-    returns:
-      - .migration/returns/LI-AUDIT.afs-auditor.yaml
-  - number: 127
-    disposition: completed
-    pull_requests: [128]
-    returns:
-      - .migration/returns/LI-ACCEPT.afs-slice-coordinator.yaml
+- number: 65
+  disposition: completed
+  pull_requests:
+  - 103
+  returns:
+  - .migration/returns/LL-04.afs-migrator.yaml
+- number: 104
+  disposition: completed
+  pull_requests: [105, 115]
+  returns:
+  - .migration/returns/LL-04.afs-verifier.yaml
+- number: 113
+  disposition: completed
+  pull_requests:
+  - 115
+  returns:
+  - .migration/returns/LL-04.afs-verifier.yaml
+- number: 122
+  disposition: completed
+  pull_requests:
+  - 125
+  returns:
+  - .migration/returns/LI-AUDIT.afs-auditor.yaml
+- number: 127
+  disposition: completed
+  pull_requests:
+  - 128
+  returns:
+  - .migration/returns/LI-ACCEPT.afs-slice-coordinator.yaml
+- number: 219
+  disposition: completed
+  pull_requests: []
+  returns: []
+  needs_review: Characterizer return does not show all characterization cases passing
+- number: 229
+  disposition: completed
+  pull_requests: []
+  returns: []
+  needs_review: Characterizer return does not show all characterization cases passing
+- number: 230
+  disposition: completed
+  pull_requests:
+  - 232
+  returns:
+  - .migration/returns/LI-03.afs-migrator.yaml
+- number: 240
+  disposition: completed
+  pull_requests:
+  - 241
+  returns:
+  - .migration/returns/LI-04.afs-planner.yaml
+- number: 243
+  disposition: superseded
+  replacement: 254
+  failure:
+    pull_request: 248
+    return: .migration/returns/LI-AUDIT2.afs-auditor.yaml
+- number: 250
+  disposition: completed
+  pull_requests:
+  - 252
+  returns:
+  - .migration/returns/LI-05.afs-characterizer.yaml
+- number: 251
+  disposition: completed
+  pull_requests:
+  - 253
+  returns:
+  - .migration/returns/LI-06.afs-migrator.yaml
+- number: 254
+  disposition: completed
+  pull_requests:
+  - 255
+  returns:
+  - .migration/returns/LI-AUDIT3.afs-auditor.yaml
+- number: 256
+  disposition: retained-open
+  outstanding: Complete slice acceptance and its ticket reconciliation.
+  blocker: Closed characterizer issues 219 and 229 lack passing role outcomes required by the reconciliation guard.

@@ -1,0 +1,30 @@
+# Run journal: LI-ACCEPT2
+
+Written by `afs-run`, one row per gate run. Raw logs are not committed; the SHA-256 identifies the exact log. Result is the gate tool's own `AFS-RESULT` line.
+
+| UTC | Gate | Exit | Seconds | Command | Log SHA-256 | First highlight | Result |
+|---|---|---|---|---|---|---|---|
+| 2026-12-20T21:19:08+00:00 | setup-validation | 0 | 5.89 | `python .migration/harness/tools/validate.py .migration` | `00ee6346a1cef635` |  |  |
+| 2026-12-20T21:19:08+00:00 | setup-runtime | 0 | 0.09 | `python .migration/harness/tools/check_runtime.py` | `de2e2fcdecc0bb2e` |  |  |
+| 2026-12-20T21:19:08+00:00 | setup-probe | 0 | 0.0 | `true` | `e3b0c44298fc1c14` |  |  |
+| 2026-12-20T21:19:12+00:00 | setup-inputs | 0 | 0.02 | `python .migration/harness/tools/check_inputs.py --help` | `b8092be3e72cd5ad` |  |  |
+| 2026-12-20T21:19:16+00:00 | setup-input-check | 0 | 0.89 | `bash -c 'gh issue view 256 --repo martins-vds/ai-factory-synthetic-target --json body -q .body \| python .migration/harness/tools/check_inputs.py --ignore .migration/returns/LI-ACCEPT2.afs-program-orchestrator.yaml --ignore .migration/evidence/runs/LI-ACCEPT2.md --ignore .migration/evidence/mutants/LI-ACCEPT2.spec.md'` | `3dd65ddf90892d6b` |  |  |
+| 2026-12-20T21:19:26+00:00 | acceptance-fetch | 0 | 0.52 | `python .migration/harness/tools/afs-acceptance fetch --run-id 50674972891 --attempt 1 --dest .migration/runs/acceptance-50674972891-1` | `55bf7e2c045cad9f` |  |  |
+| 2026-12-20T21:19:27+00:00 | acceptance-verify | 2 | 0.1 | `python .migration/harness/tools/afs-acceptance verify .migration/runs/acceptance-50674972891-1 --commit 5a9c5d4132325c02af3286ec14074e00cb21367d --run-id 50674972891 --attempt 1` | `1d432f27f2d34ce2` |  |  |
+| 2026-12-20T21:19:34+00:00 | preflight-help | 0 | 0.07 | `python .migration/harness/tools/afs-preflight --help` | `e5db3ad0451e0be5` | is 1 when any failed. The PR gates themselves (build, tests, mutation…) are 'afs-gates'. |  |
+| 2026-12-20T21:19:41+00:00 | acceptance-provenance | 0 | 0.02 | `bash -c 'cmp .migration/evidence/acceptance-runs/50674972891-1.json .migration/runs/acceptance-50674972891-1/result.json && git merge-base --is-ancestor 5a9c5d4132325c02af3286ec14074e00cb21367d HEAD && echo "archived result matches published run; audited commit is an ancestor"'` | `4cf8eceb74c67c88` |  |  |
+| 2026-12-20T21:19:56+00:00 | workflow-identity | 0 | 1.08 | `gh api repos/martins-vds/ai-factory-synthetic-target/actions/runs/50674972891 --jq '{path,head_branch,head_sha,event,status,conclusion,run_attempt}'` | `fd602575d32fe21d` |  |  |
+| 2026-12-20T21:20:07+00:00 | actions-metadata | 0 | 1.16 | `gh run view 50674972891 --repo martins-vds/ai-factory-synthetic-target --attempt 1 --json databaseId,attempt,headSha,headBranch,workflowName,event,status,conclusion,url,createdAt,updatedAt,workflowDatabaseId` | `4ce3d3ac3aeec853` |  |  |
+| 2026-12-20T21:20:21+00:00 | inspect-progress | 0 | 0.05 | `bash -c 'ls -lt .migration/runs/LI-ACCEPT2/*spec-mutation* .migration/runs/LI-ACCEPT2/*reconciliation*; tail -n 8 .migration/runs/LI-ACCEPT2/*spec-mutation*.log; tail -n 8 .migration/runs/LI-ACCEPT2/*reconciliation*.log'` | `86560297e886de9d` |  |  |
+| 2026-12-20T21:20:26+00:00 | reconciliation-help | 0 | 0.06 | `python .migration/harness/tools/reconcile_epic.py --help` | `96e62ff5daad64cf` |  |  |
+| 2026-12-20T21:20:29+00:00 | process-check | 0 | 0.03 | `bash -c 'ps -eo pid,ppid,etime,args \| grep -E "[a]fs-mutation\|[r]econcile_epic\|[m]utmut\|[a]fs-spec" \| head -20'` | `64bf147aa5279c3e` |  |  |
+| 2026-12-20T21:20:35+00:00 | inspect-workflow | 0 | 0.86 | `gh api repos/martins-vds/ai-factory-synthetic-target/actions/runs/50674972891/artifacts --jq '.artifacts[] \| {name,expires_at,expired}'` | `59d88ac032fe0c8f` |  |  |
+| 2026-12-20T21:21:52+00:00 | inspect-reconciliation | 0 | 0.05 | `bash -c 'ps -eo pid,ppid,etime,args \| grep -E "[r]econcile_epic\|[g]h api" \| cut -c1-220'` | `3be4ccced091de60` |  |  |
+| 2026-12-20T21:21:56+00:00 | inspect-spec-progress | 0 | 0.05 | `bash -c 'ps -eo pid,ppid,etime,args \| grep -E "[m]utmut run\|[a]fs-spec run" \| cut -c1-240 \| head -15'` | `a0d4ad56bd0ad2c7` |  |  |
+| 2026-12-20T21:23:35+00:00 | inspect-current-work | 0 | 0.03 | `bash -c 'ps -eo pid,ppid,etime,args \| awk '"'"'$2 == 3615894 \|\| $2 == 3615892 { print substr($0,1,250) }'"'"''` | `3dba54d65b608345` |  |  |
+| 2026-12-20T21:24:47+00:00 | reconciliation | 1 | 320.76 | `python .migration/harness/tools/reconcile_epic.py --repo martins-vds/ai-factory-synthetic-target --epic 64` | `6dcc12e982a4bbfc` |  | gate=reconcile-epic epic=64 issues=14 needs_review=5 |
+| 2026-12-20T21:25:32+00:00 | reconciliation-prs | 0 | 21.15 | `bash -c 'for n in 104 105 115 219 224 227 229 231 243 248; do gh api repos/martins-vds/ai-factory-synthetic-target/issues/$n --jq "{number,title,state,state_reason,body}"; done'` | `d0af51c453cfdaef` | {"body":"LL-04 preserves the characterized '/about' response while adding a separate reading-room page at '/ui/about/'.  |  |
+| 2026-12-20T21:25:35+00:00 | inspect-characterizer-landings | 0 | 5.26 | `bash -c 'for n in 224 227 231; do echo "PR $n"; gh pr view "$n" --repo martins-vds/ai-factory-synthetic-target --json number,title,state,mergedAt,body,files --jq "{number,title,state,mergedAt,body,returns:[.files[].path\|select(startswith(\".migration/returns/\"))]}"; done'` | `3f5b12088109a534` |  |  |
+| 2026-12-20T21:26:35+00:00 | inspect-verification-prs | 0 | 2.05 | `bash -c 'for n in 105 115; do gh pr view "$n" --repo martins-vds/ai-factory-synthetic-target --json number,state,mergedAt,title; done'` | `cd15c0487544c7a5` |  |  |
+| 2026-12-20T21:27:06+00:00 | handoff-validation | 0 | 6.15 | `python .migration/harness/tools/validate.py .migration` | `e0c1ff7dddadfbc5` |  |  |
+| 2026-12-20T21:27:17+00:00 | handoff-preflight | 0 | 11.17 | `python .migration/harness/tools/afs-preflight --skip graph-source,graph-target` | `e4717eefff44424f` | AFS-RESULT check=preflight base=origin/main failed=0 | check=preflight base=origin/main failed=0 |

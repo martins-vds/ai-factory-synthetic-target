@@ -1,40 +1,36 @@
-# Slice library-info — acceptance
+# Slice library-info — incomplete acceptance evidence
 
-- Tickets: LL-04 (#65), verifier issues #104 and #113, LI-AUDIT (#122), LI-ACCEPT (#127)
-- Acceptance run: [42938753426, attempt 1](https://github.com/martins-vds/ai-factory-synthetic-target/actions/runs/42938753426)
-- Commit: `7d4b249e342a94e7176ebf3e1d370f81d7156b16`
-- Archived result: `.migration/evidence/acceptance-runs/42938753426-1.json`
-- Acceptance date: 2026-11-11
+**Blocked:** reconciliation is incomplete; the spec-only mutation report was interrupted and human sign-off has not occurred. This is not slice acceptance.
 
-The archived result is for the specified commit and run attempt. GitHub reports the `graph / understand`, `acceptance`, and `publish` jobs successful. This coordinator did not rerun gates or mutation.
+- Slice epic #64; LL-04 (#65), LI-01 (#219), LI-02 (#229), LI-03 (#230), LI-04 (#240), LI-05 (#250), LI-06 (#251).
+- Acceptance run: [50674972891, attempt 1](https://github.com/martins-vds/ai-factory-synthetic-target/actions/runs/50674972891/attempts/1), commit `5a9c5d4132325c02af3286ec14074e00cb21367d`.
+- Source pin: `96d50b85a9a456d9c0a58f080414b3badb501e59`.
+- [Archived result](../acceptance-runs/50674972891-1.json); [auditor's journal](../runs/LI-AUDIT3.md); [this session's journal](../runs/LI-ACCEPT2.md).
+- Artifact `afs-acceptance-5a9c5d4132325c02af3286ec14074e00cb21367d-50674972891-1` expires 2027-01-19 20:35:24 UTC.
+
+GitHub identifies the completed, successful run as the `AFS acceptance gates` workflow dispatched on `main` at the stated commit and attempt. LI-AUDIT3 independently verified its downloaded evidence against that checkout; this session fetched the published result and confirmed it matches the committed archive. This checkout has since re-pinned the harness, so verification against the current execution inputs reports a mismatch; the original verification is recorded in the auditor's journal. Acceptance gates and full mutation were not rerun here.
 
 ## Acceptance results
 
-| Check | Result | Evidence |
-|---|---|---|
-| Source graph | Pass | Acceptance archive; 8 entry points, 6 reaching data |
-| Target graph | Pass | Acceptance archive; 27 entry points, 18 reaching data |
-| Build | Pass | Acceptance archive |
-| Idiom | Pass | Acceptance archive |
-| Tests | Pass | Acceptance archive; `pytest -q` |
-| CRAP | Pass; maximum 7.0 (threshold 30) | Acceptance archive |
-| Full mutation | Pass; score 0.976 (threshold 0.8), 244 killed and 6 survived | Acceptance archive |
+| Check | Result |
+|---|---|
+| Source graph | Pass; 11 entry points, 9 reaching data |
+| Target graph and ownership | Pass; 35 entry points, 21 reaching data, 0 unowned |
+| Build, idiom, tests | Pass |
+| Customer spec | 71 cases, 0 failed, 0 pending |
+| CRAP | Maximum 7.0; threshold 30 |
+| Full mutation | 0.925; threshold 0.8; 429 killed, 35 survived, no survivors in `src/library_info/` |
 
-The two About routes are static information routes and have no data path. The Auditor's report documents the six full-run survivors; none touches library-info.
+## Audits and capability coverage
 
-## Verification and audit
+LI-AUDIT2 (#243, PR #248) reported `gaps-remain`: #247 identified missing characterization and boundary assertions for GET and HEAD response headers. LI-05 (#250, PR #252) recorded GET and HEAD on both paths from the legacy service and added spec assertions. LI-06 (#251, PR #253) made the target headers match, including `Content-Length: 293` for HEAD with an empty body. LI-AUDIT3 (#254, PR #255) returned `complete` with no gaps or graph inconsistencies; its [report](report.md) explains the header evidence and the HEAD mutant's boundary equivalence. The new client header assertions close #247.
 
-- LL-04 was first verified as blocked in issue #104 / PR #105 because of the unrelated loan-browser suite failure and mutation collection failure. Re-verification in issue #113 / PR #115 passed build, behavior, idiom, CRAP (7.0), changed-code mutation (1.000), and regression.
-- LI-AUDIT in issue #122 / PR #125 returned `complete`: one capability checked, no gaps, and no graph inconsistencies. See `.migration/evidence/library-info/report.md` and `.migration/returns/LI-AUDIT.afs-auditor.yaml`.
+The only slice ledger entry, [`about.page`](../../ledger/about.page.yaml), remains **migrated**, with tier-A differential verification and the target routes, templates, HTTP and browser tests, and characterization evidence recorded there.
 
-## Ledger
+## Customer-spec mutation report
 
-| Capability | Status | Verification | Characterization |
-|---|---|---|---|
-| `about.page` | `migrated` | `differential` | Tier A |
-
-`.migration/ledger/about.page.yaml` is the only library-info ledger entry. Its status remains `migrated`, supported by the differential HTTP golden comparison and executable HTTP/browser tests. The review-only drill in PR #119 was closed without merging and does not change the `differential` verification on `main`.
+The requested spec-only mutation run was interrupted when reconciliation exposed a stop-rule blocker; it produced no score or survivor report. A fresh session must rerun it after the blocker is resolved.
 
 ## Human check
 
-Human check is **requested**, not passed. Compare legacy and target side by side: the legacy `/about` page against the target `/about` page for the About text and library details, and against the target `/ui/about/` page to confirm those details remain present. Compare the modernized `/ui/about/` layout with the plan's `reading-room` decision and the approved Tailwind/daisyUI/htmx direction (decision map #38 and prototype #50).
+**Requested, not passed.** Compare legacy and target side by side: the About page at both `/about` and `/about/`, including its text and library details; HEAD on both paths, including `Content-Length` and the absence of a body; and the modernized `/ui/about/` against the plan's separate `/ui/` and reading-room decisions (#38 and #50).

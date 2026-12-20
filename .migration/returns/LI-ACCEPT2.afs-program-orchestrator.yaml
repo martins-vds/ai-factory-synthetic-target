@@ -1,0 +1,26 @@
+role: afs-program-orchestrator
+ticket: LI-ACCEPT2
+issue: martins-vds/ai-factory-synthetic-target#256
+pr: null
+phase: 6
+decisions: []
+dispatched: []
+awaiting_human:
+  - "martins-vds/ai-factory-synthetic-target#256: resolve the reconciliation guard mismatch for #219 and #229"
+  - "martins-vds/ai-factory-synthetic-target#256: compare legacy and target /about and /about/ text and library details, HEAD Content-Length and empty body, and /ui/about/ against the plan's UI decisions"
+next_step: Resolve the reconciliation blocker before completing slice acceptance.
+handoff: .migration/handoffs/LI-ACCEPT2.md
+acceptance:
+  slice: library-info
+  tickets:
+    total: 14
+    merged: 13
+    open: 1
+    blocked:
+      - "martins-vds/ai-factory-synthetic-target#256: reconciliation cannot prove passing characterizer returns for #219 and #229"
+  report: .migration/evidence/library-info/acceptance.md
+  gates: "blocked: ticket reconciliation incomplete"
+  mutation_score: "n/a: see verified acceptance archive"
+  coverage_gaps: 0
+  human_check: requested
+  quirk_tickets: []
