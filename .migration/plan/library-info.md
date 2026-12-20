@@ -27,6 +27,17 @@ The characterized `/about` response remains unchanged, including its opening hou
   already recorded into the new `about-edges.json`, then replay every exchange as a spec case.
 - Blocked by: nothing (`LL-04` is done).
 
+## Spec follow-ups (amendment)
+
+LI-01's spec (draft PR #227, branch `local/LI-01`) records four answers the built target doesn't give yet, so
+its gates can't pass on its own. The follow-ups are stacked on `local/LI-01`: each opens its PR against that
+branch, and LI-01's PR merges to `main` once both are in.
+
+- `LI-02` (`afs-characterizer`): mask the run-generated address in the OPTIONS replay case (ADR-0091), and
+  change nothing else in the spec. Blocked by: `LI-01` (stacked on its branch).
+- `LI-03` (`afs-migrator`): make the target pass every case in `about.page.yaml`, without changing the spec or
+  the recordings. Blocked by: `LI-02` (dispatched once LI-02 is merged into `local/LI-01`).
+
 ## Shared files
 
 `config/urls.py` extends the route composition introduced by earlier slices.
