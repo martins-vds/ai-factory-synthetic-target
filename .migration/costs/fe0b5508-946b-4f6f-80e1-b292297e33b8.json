@@ -452,6 +452,91 @@
     {
       "at": "2026-12-20T20:03:17.912Z",
       "tool": "update_todo"
+    },
+    {
+      "at": "2026-12-20T20:04:16.749Z",
+      "detail": ".migration/harness/tools/afs-run --ticket LI-06 --name final-build-0 -- python -m compileall -q src && .migration/harnes\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T20:04:16.750Z",
+      "detail": ".migration/harness/tools/afs-run --ticket LI-06 --name final-idiom-0 -- ruff check src config manage.py tests && .migrat\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T20:04:21.312Z",
+      "detail": ".migration/harness/tools/afs-run --ticket LI-06 --name final-spec -- python .migration/harness/tools/afs-spec run",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T20:04:26.788Z",
+      "detail": ".migration/harness/tools/afs-run --ticket LI-06 --name final-crap-0 -- pytest -q --cov=src --cov-report=lcov:.migration/\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T20:04:50.361Z",
+      "detail": "AFS_BASE=origin/local/LI-05 .migration/harness/tools/afs-run --ticket LI-06 --name final-mutation_changed -- python .mig\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T20:06:25.478Z",
+      "detail": "rtk python .migration/harness/tools/validate.py .migration",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T20:06:25.479Z",
+      "detail": "rtk git status --short && rtk git diff --stat && rtk git diff -- .migration/returns/LI-06.afs-migrator.yaml",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T20:06:39.372Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-06-20261220T195306/.migration/evidence/finish-check/fe\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T20:06:39.372Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-06-20261220T195306/.migration/costs/fe0b5508-946b-4f6f\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T20:06:39.372Z",
+      "detail": "rtk find .migration/harness/tools -maxdepth 1 -type f | rtk rg 'finish|stop'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T20:06:45.569Z",
+      "detail": "rtk python .migration/harness/tools/afs-finish-check --help",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T20:06:50.226Z",
+      "detail": "rtk python .migration/harness/tools/afs-finish-check --ticket LI-06 --role afs-migrator",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T20:07:16.472Z",
+      "detail": "rtk git add .migration/evidence/runs/LI-06.md && rtk git commit -m \"LI-06: refresh gate evidence\" -m \"Co-authored-by: Co\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T20:07:18.027Z",
+      "detail": "rtk python .migration/harness/tools/afs-finish-check --ticket LI-06 --role afs-migrator",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T20:07:40.630Z",
+      "detail": "rtk git push && rtk python .migration/harness/tools/afs-finish-check --ticket LI-06 --role afs-migrator",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T20:08:04.157Z",
+      "detail": "rtk git status --short && rtk git add .migration/costs/fe0b5508-946b-4f6f-80e1-b292297e33b8.json .migration/evidence/fin\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T20:08:08.775Z",
+      "detail": "rtk git status --short --branch && rtk git log -3 --oneline",
+      "tool": "bash"
     }
   ],
   "activity_truncated": 0,
@@ -490,6 +575,7 @@
       "hook.end": [
         "hookInvocationId",
         "hookType",
+        "output",
         "success"
       ],
       "hook.start": [
@@ -632,11 +718,11 @@
       ]
     },
     "event_types": {
-      "assistant.message": 98,
-      "assistant.turn_end": 53,
-      "assistant.turn_start": 53,
-      "hook.end": 52,
-      "hook.start": 53,
+      "assistant.message": 123,
+      "assistant.turn_end": 67,
+      "assistant.turn_start": 67,
+      "hook.end": 67,
+      "hook.start": 68,
       "instruction.update": 2,
       "session.auto_mode_resolved": 1,
       "session.context_changed": 1,
@@ -645,20 +731,20 @@
       "session.permission_grants_recorded": 1,
       "session.start": 1,
       "session.tool_baseline": 1,
-      "session.usage_record": 53,
+      "session.usage_record": 67,
       "skill.context_delivered_ref": 7,
       "skill.invoked": 7,
       "subagent.selected": 1,
       "system.message": 1,
-      "tool.execution_complete": 94,
-      "tool.execution_start": 94,
-      "user.message": 1
+      "tool.execution_complete": 111,
+      "tool.execution_start": 111,
+      "user.message": 2
     },
-    "events": 576,
+    "events": 708,
     "usage_fields": []
   },
-  "ended_at": "2026-12-20T20:03:21.377Z",
-  "event": "agentStop",
+  "ended_at": "2026-12-20T20:08:50.279Z",
+  "event": "sessionEnd",
   "harness_tools": [
     {
       "count": 1,
@@ -666,12 +752,22 @@
       "tool": "afs-acceptance"
     },
     {
+      "count": 2,
+      "exit": 0,
+      "tool": "afs-finish-check"
+    },
+    {
+      "count": 2,
+      "exit": 1,
+      "tool": "afs-finish-check"
+    },
+    {
       "count": 3,
       "exit": 0,
       "tool": "afs-gates"
     },
     {
-      "count": 6,
+      "count": 7,
       "exit": 0,
       "tool": "afs-mutation"
     },
@@ -686,7 +782,7 @@
       "tool": "afs-preflight"
     },
     {
-      "count": 37,
+      "count": 48,
       "exit": 0,
       "tool": "afs-run"
     },
@@ -726,12 +822,12 @@
       "tool": "check_inputs.py"
     },
     {
-      "count": 3,
+      "count": 4,
       "exit": 0,
       "tool": "check_layers.py"
     },
     {
-      "count": 8,
+      "count": 9,
       "exit": 0,
       "tool": "check_plan.py"
     },
@@ -751,7 +847,7 @@
       "tool": "check_runtime.py"
     },
     {
-      "count": 2,
+      "count": 3,
       "exit": 0,
       "tool": "check_ui.py"
     },
@@ -761,7 +857,7 @@
       "tool": "check_verified_merge.py"
     },
     {
-      "count": 6,
+      "count": 7,
       "exit": 0,
       "tool": "validate.py"
     },
@@ -779,12 +875,12 @@
   "log": "/home/vinima/.copilot/session-state/fe0b5508-946b-4f6f-80e1-b292297e33b8/events.jsonl",
   "models": {
     "gpt-6-luna": {
-      "output": 35307,
-      "requests": 98
+      "output": 44049,
+      "requests": 123
     }
   },
   "prompt_head": null,
-  "recorded_at": "2026-12-20T20:03:43+00:00",
+  "recorded_at": "2026-12-20T20:08:50+00:00",
   "schema": "afs-cost/1",
   "session_id": "fe0b5508-946b-4f6f-80e1-b292297e33b8",
   "shutdown_wait_s": null,
@@ -822,11 +918,24 @@
   "surface": "local",
   "tool_counts": {
     "apply_patch": 7,
-    "bash": 62,
+    "bash": 77,
     "glob": 2,
     "skill": 7,
     "update_todo": 3,
-    "view": 13
+    "view": 15
   },
-  "usage_source": "assistant.message (output only, partial)"
+  "usage_source": "assistant.message (output only, partial)",
+  "copilot_summary": {
+    "source": "Copilot CLI exit summary (rounded, undocumented)",
+    "verified": false,
+    "ai_credits": 6.17,
+    "duration": "15m 49s",
+    "tokens": {
+      "input": 5300000,
+      "cached": 5100000,
+      "written": 117000,
+      "output": 44000,
+      "reasoning": 33400
+    }
+  }
 }
