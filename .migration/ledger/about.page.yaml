@@ -8,7 +8,7 @@ source:
   location: legacy/src/main/resources/static/about.html:1-9
   risk: {crap: 1, complexity: 1, coverage: 1.0}
 boundary: "GET /about remains byte-for-byte characterized static HTML; GET /ui/about/ serves the reading-room library description, opening hours, 14-day lending period, and mailto contact."
-tickets: [martins-vds/ai-factory-synthetic-target#35, martins-vds/ai-factory-synthetic-target#65, martins-vds/ai-factory-synthetic-target#229]
+tickets: [martins-vds/ai-factory-synthetic-target#35, martins-vds/ai-factory-synthetic-target#65, martins-vds/ai-factory-synthetic-target#229, martins-vds/ai-factory-synthetic-target#230]
 target:
   components:
     - config.urls.urlpatterns
@@ -16,6 +16,7 @@ target:
     - src.library_info.views.about
     - src.library_info.views.about_page
     - templates/library_info/legacy_about.html
+    - templates/library_info/about.wadl.xml
     - templates/library_info/about.html
 status: migrated
 verification: differential
@@ -30,26 +31,36 @@ evidence:
   - .migration/evidence/runs/LI-02.md
   - .migration/evidence/runs/LL-04.md
   - tests/library_info/test_about_page.py::test_about_endpoint_matches_characterized_response
+  - tests/library_info/test_about_page.py::test_about_edge_responses_match_characterization
+  - tests/library_info/test_about_page.py::test_about_options_describes_resource
+  - .migration/evidence/runs/LI-03.md
   - tests/library_info/test_about_page.py::test_modern_about_page_shows_library_information_in_browser
 rules:
   - id: about-html
     rule: The About page returns the recorded library information as HTML.
     source: legacy/src/main/java/lib/AboutPage.java:13-19
+    kind: interface
   - id: query-ignored
     rule: Query parameters do not change the About page.
     source: .migration/characterization/source/goldens/about-edges.json
+    kind: interface
   - id: trailing-slash
     rule: The About page is also available with a trailing slash.
     source: .migration/characterization/source/goldens/about-edges.json
+    kind: interface
   - id: accept-html
     rule: The About page accepts HTML and rejects a request accepting only plain text.
     source: legacy/src/main/java/lib/AboutPage.java:15-16
+    kind: interface
   - id: head
     rule: A HEAD request succeeds without a response body.
     source: .migration/characterization/source/goldens/about-edges.json
+    kind: interface
   - id: options
     rule: An OPTIONS request returns the recorded description of the About resource.
     source: .migration/characterization/source/goldens/about-edges.json
+    kind: interface
   - id: unsupported-method
     rule: POST, PUT, PATCH and DELETE are not allowed on the About page.
     source: .migration/characterization/source/goldens/about-edges.json
+    kind: interface

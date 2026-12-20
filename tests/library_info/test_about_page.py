@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -12,6 +13,12 @@ HTTP_GOLDENS = json.loads(
     (HTTP_GOLDEN_PATH if HTTP_GOLDEN_PATH.exists() else HTTP_FIXTURE_PATH).read_text(
         encoding='utf-8'
     )
+)
+ABOUT_EDGE_GOLDENS = json.loads(
+    (
+        Path(__file__).resolve().parents[2]
+        / '.migration/characterization/source/goldens/about-edges.json'
+    ).read_text(encoding='utf-8')
 )
 
 
@@ -27,6 +34,38 @@ def test_about_endpoint_matches_characterized_response(client):
 def test_about_routes_reject_non_get_requests(client):
     assert client.post('/about').status_code == 405
     assert client.post('/ui/about/').status_code == 405
+
+
+@pytest.mark.parametrize(
+    ('method', 'path', 'headers', 'exchange'),
+    [
+        ('get', '/about/', {}, 'GET /about trailing slash'),
+        ('get', '/about', {'HTTP_ACCEPT': 'text/html'}, 'GET /about accepts HTML'),
+        ('get', '/about', {'HTTP_ACCEPT': 'text/plain'}, 'GET /about rejects plain text'),
+        ('head', '/about', {}, 'HEAD /about'),
+    ],
+)
+def test_about_edge_responses_match_characterization(client, method, path, headers, exchange):
+    response = getattr(client, method)(path, **headers)
+    expected = ABOUT_EDGE_GOLDENS[exchange]['response']
+
+    assert response.status_code == expected['status']
+    if expected['content_type'] is not None:
+        assert response['Content-Type'] == expected['content_type']
+    else:
+        assert 'Content-Type' not in response
+    assert response.content.decode() == expected['body']
+
+
+def test_about_options_describes_resource(client):
+    response = client.options('/about')
+    expected = ABOUT_EDGE_GOLDENS['OPTIONS /about']['response']
+
+    assert response.status_code == expected['status']
+    assert response['Content-Type'] == expected['content_type']
+    assert response.content.decode() == re.sub(
+        r'(?<=<resources base="http://)[^/]+', 'testserver', expected['body']
+    )
 
 
 @pytest.mark.django_db
