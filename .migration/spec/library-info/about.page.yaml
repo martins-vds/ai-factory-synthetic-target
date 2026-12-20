@@ -33,10 +33,10 @@ cases:
     when: {replay: {recording: .migration/characterization/source/goldens/about-edges.json, exchange: "HEAD /about"}}
     then: {replay: {body: exact}}
 
-  - title: An OPTIONS request describes the About resource
+  - title: An OPTIONS request describes the About resource (its WADL base host and port are run-generated)
     rule: options
     when: {replay: {recording: .migration/characterization/source/goldens/about-edges.json, exchange: "OPTIONS /about"}}
-    then: {replay: {body: exact}}
+    then: {replay: {body: exact, mask: ['(?<=<resources base="http://)[^/]+(?=/)']}}
 
   - title: Posting to the About page is not allowed
     rule: unsupported-method
