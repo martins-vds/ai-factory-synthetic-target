@@ -25,6 +25,30 @@ evidence:
   - .migration/evidence/runs/SY-05.md
   - .migration/characterization/source/goldens/http.json
   - .migration/characterization/source/goldens/browser.json
+  - .migration/characterization/source/goldens/about-edges.json
+  - .migration/evidence/runs/LI-01.md
   - .migration/evidence/runs/LL-04.md
   - tests/library_info/test_about_page.py::test_about_endpoint_matches_characterized_response
   - tests/library_info/test_about_page.py::test_modern_about_page_shows_library_information_in_browser
+rules:
+  - id: about-html
+    rule: The About page returns the recorded library information as HTML.
+    source: legacy/src/main/java/lib/AboutPage.java:13-19
+  - id: query-ignored
+    rule: Query parameters do not change the About page.
+    source: .migration/characterization/source/goldens/about-edges.json
+  - id: trailing-slash
+    rule: The About page is also available with a trailing slash.
+    source: .migration/characterization/source/goldens/about-edges.json
+  - id: accept-html
+    rule: The About page accepts HTML and rejects a request accepting only plain text.
+    source: legacy/src/main/java/lib/AboutPage.java:15-16
+  - id: head
+    rule: A HEAD request succeeds without a response body.
+    source: .migration/characterization/source/goldens/about-edges.json
+  - id: options
+    rule: An OPTIONS request returns the recorded description of the About resource.
+    source: .migration/characterization/source/goldens/about-edges.json
+  - id: unsupported-method
+    rule: POST, PUT, PATCH and DELETE are not allowed on the About page.
+    source: .migration/characterization/source/goldens/about-edges.json
