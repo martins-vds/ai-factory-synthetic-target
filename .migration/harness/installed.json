@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "a659fcf16d0c8ce48b52eed617f99cc3c9a28cba",
-  "installed_at": "2026-12-20T17:46:11Z",
+  "harness_commit": "7974414064ed6dbb93e698372d9760d65680ff78",
+  "installed_at": "2026-12-20T18:18:57Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -1047,7 +1047,7 @@
         ".migration/harness/tools/afs-cost-hook": "1e418a8c590d0151e09066a637a4fe1579172664514c3e72598290c894c2b46c",
         ".migration/harness/tools/afs-costs": "a721b6154f5895fce485a6f6d86f550abbd73321dc11cc18c081920f77d77a9b",
         ".migration/harness/tools/afs-drill": "ed8ba2f25075cf2644facf21a73fdb14bd5c8cb2df8b0df4d2d65e5f6b12186b",
-        ".migration/harness/tools/afs-finish-check": "bc6d55666173d3e6e7f4d896b73d3468f0cdd1dc8f3d4151d93db95c75f590c0",
+        ".migration/harness/tools/afs-finish-check": "66af9101b23d2e7ad07459268a1f92e82d47e0e32ac9c6bb0a5abdd668c3e866",
         ".migration/harness/tools/afs-flaky": "0f5a1956a927c4c92539c8e344c305253e21c2d600fda1da9a8b88124c846251",
         ".migration/harness/tools/afs-gates": "b1e7d1f0210175732f82dd558d2ea4d422524c7ddee85e4ea636b1c8f50866c0",
         ".migration/harness/tools/afs-merge": "4dfd42c27fdca9a5ce294e45653549e7cb0ebd46ffe0c08383274236de1a5f6f",
@@ -1067,7 +1067,7 @@
         ".migration/harness/tools/afs_trace.py": "68e27fa4ffc01cd1f423f0120935c342d91479db3ccfd7b6f0cc4da4276110bf",
         ".migration/harness/tools/check_dispatch_paths.py": "6bcd83a896825f9f81c9418577050b03f0a083466b82e8b81c59f8848822b43f",
         ".migration/harness/tools/check_domain_coverage.py": "728fc0b3cf3c74ee3a05a1deb6b8261416ddd4496ca4eecb8ca882ac66f11188",
-        ".migration/harness/tools/check_entry_points.py": "4fb8ad4f01b1748fd3cb5f78741209a72c0a2d3c28e244debf28279f15bc2f47",
+        ".migration/harness/tools/check_entry_points.py": "143a88115eb9744fe60f7dca6f5df9e0c0a1e3c92865bc822158265702dc0606",
         ".migration/harness/tools/check_graph.py": "7f50c51db2306797b2d11739938b37373fa8b41815175e8dabd14cd6bc048343",
         ".migration/harness/tools/check_graph_fresh.py": "2e1e08815f7685c3b726046be2c050b84be025aff26f7ea64fcf20b01b7d33a5",
         ".migration/harness/tools/check_inputs.py": "259980ead972d51fa2dbc8946e6079a5391e461f0060be4ee056747fecf77540",
