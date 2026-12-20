@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "9ab3ed06c7e1aeb85cb22fb49a67a718c000f6fa",
-  "installed_at": "2026-12-20T04:51:34Z",
+  "harness_commit": "c1e2b0dd227d8dc1d0da48229cc2c1cda14fdc2e",
+  "installed_at": "2026-12-20T14:19:43Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -1045,7 +1045,7 @@
       "files": {
         ".migration/harness/tools/afs-acceptance": "84742980c234fe0d662d5df79031070f0310fe5fefc2d28e5443de22941fc911",
         ".migration/harness/tools/afs-cost-hook": "1e418a8c590d0151e09066a637a4fe1579172664514c3e72598290c894c2b46c",
-        ".migration/harness/tools/afs-costs": "69609b846ae0007a9fd80010401775f3a1a2fe2bb0d33cff3b4c8eaa3aa5f4d1",
+        ".migration/harness/tools/afs-costs": "a721b6154f5895fce485a6f6d86f550abbd73321dc11cc18c081920f77d77a9b",
         ".migration/harness/tools/afs-drill": "ed8ba2f25075cf2644facf21a73fdb14bd5c8cb2df8b0df4d2d65e5f6b12186b",
         ".migration/harness/tools/afs-finish-check": "79490b5f8954dfafed2d16cb6195a511b91c14404645ff5404b970f6e33ef80f",
         ".migration/harness/tools/afs-flaky": "0f5a1956a927c4c92539c8e344c305253e21c2d600fda1da9a8b88124c846251",
