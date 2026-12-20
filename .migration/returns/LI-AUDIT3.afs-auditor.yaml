@@ -1,0 +1,11 @@
+role: afs-auditor
+ticket: LI-AUDIT3
+issue: martins-vds/ai-factory-synthetic-target#254
+pr: null
+scope: library-info
+report: .migration/evidence/library-info/report.md
+capabilities_checked: 1
+gaps: []
+graph_inconsistencies: []
+verdict: complete
+acceptance_run: .migration/evidence/acceptance-runs/50674972891-1.json
