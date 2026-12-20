@@ -1,40 +1,31 @@
-# Slice library-info — acceptance
+# Library information — acceptance evidence
 
-- Tickets: LL-04 (#65), verifier issues #104 and #113, LI-AUDIT (#122), LI-ACCEPT (#127)
-- Acceptance run: [42938753426, attempt 1](https://github.com/martins-vds/ai-factory-synthetic-target/actions/runs/42938753426)
-- Commit: `7d4b249e342a94e7176ebf3e1d370f81d7156b16`
-- Archived result: `.migration/evidence/acceptance-runs/42938753426-1.json`
-- Acceptance date: 2026-11-11
-
-The archived result is for the specified commit and run attempt. GitHub reports the `graph / understand`, `acceptance`, and `publish` jobs successful. This coordinator did not rerun gates or mutation.
+- Epic #64; acceptance ticket LI-ACCEPT2 (#256).
+- [Acceptance run 50674972891, attempt 1](https://github.com/martins-vds/ai-factory-synthetic-target/actions/runs/50674972891/attempts/1), commit `5a9c5d4132325c02af3286ec14074e00cb21367d`; [archived result](../acceptance-runs/50674972891-1.json).
+- The successful workflow-dispatch run on `main` and its published evidence were independently verified at the executed commit; the archive matches the fetched result. See the [journal](../runs/LI-ACCEPT2.md). The acceptance gates and full mutation were not rerun here.
+- Artifact `afs-acceptance-5a9c5d4132325c02af3286ec14074e00cb21367d-50674972891-1` expires 2027-01-19 20:35:24 UTC; the fetched evidence is retained locally for review.
 
 ## Acceptance results
 
-| Check | Result | Evidence |
-|---|---|---|
-| Source graph | Pass | Acceptance archive; 8 entry points, 6 reaching data |
-| Target graph | Pass | Acceptance archive; 27 entry points, 18 reaching data |
-| Build | Pass | Acceptance archive |
-| Idiom | Pass | Acceptance archive |
-| Tests | Pass | Acceptance archive; `pytest -q` |
-| CRAP | Pass; maximum 7.0 (threshold 30) | Acceptance archive |
-| Full mutation | Pass; score 0.976 (threshold 0.8), 244 killed and 6 survived | Acceptance archive |
+| Check | Result |
+|---|---|
+| Source graph | Passed: 11 entry points, 9 reach data |
+| Target graph and ownership | Passed: 35 entry points, 21 reach data, none unowned |
+| Build, idiom, tests | Passed |
+| Customer spec | 71 cases, 0 failed, 0 pending |
+| CRAP | Maximum 7.0; threshold 30 |
+| Full mutation | 0.925; threshold 0.8; 429 killed, 35 survived; none in `src/library_info/` |
 
-The two About routes are static information routes and have no data path. The Auditor's report documents the six full-run survivors; none touches library-info.
+## Audits and ledger
 
-## Verification and audit
+LI-AUDIT2 (#243, PR #248) reported `gaps-remain`: #247 identified missing response-header coverage for `about.page`. LI-05 (#250, PR #252) recorded GET and HEAD for both legacy paths; LI-06 (#251, PR #253) implemented and tested the recorded headers. All four responses have `Content-Type: text/html` and `Content-Length: 293`; HEAD has no body. LI-AUDIT3 (#254, PR #255) verified the recordings, tests and acceptance run and returned `complete`, with no gaps or graph inconsistencies. Its [report](report.md) details the internal HEAD mutant and client boundary.
 
-- LL-04 was first verified as blocked in issue #104 / PR #105 because of the unrelated loan-browser suite failure and mutation collection failure. Re-verification in issue #113 / PR #115 passed build, behavior, idiom, CRAP (7.0), changed-code mutation (1.000), and regression.
-- LI-AUDIT in issue #122 / PR #125 returned `complete`: one capability checked, no gaps, and no graph inconsistencies. See `.migration/evidence/library-info/report.md` and `.migration/returns/LI-AUDIT.afs-auditor.yaml`.
-
-## Ledger
-
-| Capability | Status | Verification | Characterization |
-|---|---|---|---|
-| `about.page` | `migrated` | `differential` | Tier A |
-
-`.migration/ledger/about.page.yaml` is the only library-info ledger entry. Its status remains `migrated`, supported by the differential HTTP golden comparison and executable HTTP/browser tests. The review-only drill in PR #119 was closed without merging and does not change the `differential` verification on `main`.
+The sole slice capability, [`about.page`](../../ledger/about.page.yaml), remains **migrated**, verified by tier-A differential characterization, target tests, the verified run and LI-AUDIT3. The prior LI-AUDIT (#122) also returned `complete` for the earlier acceptance.
 
 ## Human check
 
-Human check is **requested**, not passed. Compare legacy and target side by side: the legacy `/about` page against the target `/about` page for the About text and library details, and against the target `/ui/about/` page to confirm those details remain present. Compare the modernized `/ui/about/` layout with the plan's `reading-room` decision and the approved Tailwind/daisyUI/htmx direction (decision map #38 and prototype #50).
+**Requested, not passed.** Compare legacy against target side by side:
+
+1. `/about` and `/about/`: the page text and library details.
+2. HEAD on both paths: `Content-Length` and the absence of a response body.
+3. Target `/ui/about/`: compare its content with the legacy page and its modernized layout with the plan's reading-room and Tailwind/daisyUI/htmx decisions (#38 and #50).
