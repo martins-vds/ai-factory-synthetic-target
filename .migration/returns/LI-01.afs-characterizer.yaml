@@ -1,7 +1,7 @@
 role: afs-characterizer
 ticket: LI-01
 issue: martins-vds/ai-factory-synthetic-target#219
-pr: null
+pr: https://github.com/martins-vds/ai-factory-synthetic-target/pull/227
 tier_used: {A: 1, B: 0, C: 0}
 suite:
   path: .migration/characterization/source/characterize.py
