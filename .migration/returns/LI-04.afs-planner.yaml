@@ -1,0 +1,17 @@
+role: afs-planner
+ticket: LI-04
+issue: martins-vds/ai-factory-synthetic-target#240
+pr: martins-vds/ai-factory-synthetic-target#241
+plan: .migration/plan/library-info.tickets.yaml
+slices:
+  - name: library-info
+    anchor: GET /about
+    tickets: 4
+    blocked_by: []
+design_tickets: []
+data_slices: []
+unmapped_capabilities: []
+open_questions: []
+evidence_logs:
+  - .migration/evidence/runs/LI-04.md
+target_graph: "Not run: local graph builder lacks the Copilot SDK, pinned Understand Anything plugin, and GITHUB_TOKEN. The five ownership failures remain unverified."
