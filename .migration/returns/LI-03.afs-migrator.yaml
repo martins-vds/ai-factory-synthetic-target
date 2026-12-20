@@ -1,7 +1,7 @@
 role: afs-migrator
 ticket: LI-03
 issue: martins-vds/ai-factory-synthetic-target#230
-pr: null
+pr: martins-vds/ai-factory-synthetic-target#232
 gates:
   build: 0
   behavior: 0
