@@ -1,0 +1,713 @@
+{
+  "format": 1,
+  "ticket": "LI-ACCEPT2",
+  "status": "passed",
+  "started_at": "2026-12-20T20:26:04+00:00",
+  "commit": "5a9c5d4132325c02af3286ec14074e00cb21367d",
+  "input_tree_sha256": "b83babf99698ae42ff70f5787b53ce482d8288e078eb2183aa577e1717387ab6",
+  "harness_commit": "7974414064ed6dbb93e698372d9760d65680ff78",
+  "inputs": {
+    ".migration/profile.yaml": "874d7dfe30e5e572b272b75bc29fc30b03d60e16ef5411fb3166f6ea868c5555",
+    ".migration/source.lock": "baca2ad8ad4dd5531b7702df4ed008717cad83fe599ca335af7a003c8454b638",
+    ".migration/harness/installed.json": "8c83678be4fc3c6e1fbb2f54bf0f4bde03ac560207ad93a76e46e3630ab4e2e4"
+  },
+  "workflow": {
+    "GITHUB_SERVER_URL": "https://github.com",
+    "GITHUB_REPOSITORY": "martins-vds/ai-factory-synthetic-target",
+    "GITHUB_RUN_ID": "50674972891",
+    "GITHUB_RUN_ATTEMPT": "1"
+  },
+  "plan": [
+    {
+      "name": "runtime",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+        "/home/runner/work/ai-factory-synthetic-target/ai-factory-synthetic-target/.migration/harness/tools/check_runtime.py"
+      ]
+    },
+    {
+      "name": "harness-integrity",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+        "/home/runner/work/ai-factory-synthetic-target/ai-factory-synthetic-target/.migration/harness/tools/check_installed.py"
+      ]
+    },
+    {
+      "name": "services",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+        "/home/runner/work/ai-factory-synthetic-target/ai-factory-synthetic-target/.migration/harness/tools/afs-services",
+        "check"
+      ]
+    },
+    {
+      "name": "graph-freshness",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+        "/home/runner/work/ai-factory-synthetic-target/ai-factory-synthetic-target/.migration/harness/tools/check_graph_fresh.py",
+        "--require",
+        "source,target"
+      ]
+    },
+    {
+      "name": "graph-source",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+        "/home/runner/work/ai-factory-synthetic-target/ai-factory-synthetic-target/.migration/harness/tools/graph_gate.py",
+        "--side",
+        "source",
+        "--require-graph"
+      ]
+    },
+    {
+      "name": "graph-target",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+        "/home/runner/work/ai-factory-synthetic-target/ai-factory-synthetic-target/.migration/harness/tools/graph_gate.py",
+        "--side",
+        "target",
+        "--require-graph",
+        "--enforce-ownership"
+      ]
+    },
+    {
+      "name": "build-0",
+      "command": [
+        "bash",
+        "-c",
+        "python -m compileall -q src"
+      ]
+    },
+    {
+      "name": "build-1",
+      "command": [
+        "bash",
+        "-c",
+        "python manage.py check"
+      ]
+    },
+    {
+      "name": "idiom-0",
+      "command": [
+        "bash",
+        "-c",
+        "ruff check src config manage.py tests"
+      ]
+    },
+    {
+      "name": "idiom-1",
+      "command": [
+        "bash",
+        "-c",
+        "ruff format --check src config manage.py tests"
+      ]
+    },
+    {
+      "name": "idiom-2",
+      "command": [
+        "bash",
+        "-c",
+        "python .migration/harness/tools/check_layers.py"
+      ]
+    },
+    {
+      "name": "idiom-3",
+      "command": [
+        "bash",
+        "-c",
+        "python .migration/harness/tools/check_ui.py"
+      ]
+    },
+    {
+      "name": "tests-0",
+      "command": [
+        "bash",
+        "-c",
+        "pytest -q"
+      ]
+    },
+    {
+      "name": "spec-0",
+      "command": [
+        "bash",
+        "-c",
+        "python .migration/harness/tools/afs-spec run"
+      ]
+    },
+    {
+      "name": "crap-0",
+      "command": [
+        "bash",
+        "-c",
+        "pytest -q --cov=src --cov-report=lcov:.migration/runs/crap.lcov"
+      ]
+    },
+    {
+      "name": "crap-1",
+      "command": [
+        "bash",
+        "-c",
+        "lizard --csv src > .migration/runs/lizard.csv"
+      ]
+    },
+    {
+      "name": "crap-2",
+      "command": [
+        "bash",
+        "-c",
+        "python .migration/harness/tools/crap.py .migration/runs/lizard.csv --lcov .migration/runs/crap.lcov --max 30"
+      ]
+    },
+    {
+      "name": "mutation_full-0",
+      "command": [
+        "bash",
+        "-c",
+        "python .migration/harness/tools/afs-mutation --all"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "name": "runtime",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+        "/home/runner/work/ai-factory-synthetic-target/ai-factory-synthetic-target/.migration/harness/tools/check_runtime.py"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-20T20:26:04+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-20T20:26:04+00:00",
+      "record": {
+        "ts": "2026-12-20T20:26:04+00:00",
+        "ticket": "LI-ACCEPT2",
+        "name": "runtime",
+        "command": "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python /home/runner/work/ai-factory-synthetic-target/ai-factory-synthetic-target/.migration/harness/tools/check_runtime.py",
+        "exit": 0,
+        "seconds": 0.11,
+        "log": ".migration/runs/acceptance-50674972891-1/logs/LI-ACCEPT2/20261220T202604258401Z-runtime.log",
+        "lines": 2,
+        "bytes": 86
+      },
+      "result": {},
+      "log": "logs/LI-ACCEPT2/20261220T202604258401Z-runtime.log"
+    },
+    {
+      "name": "harness-integrity",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+        "/home/runner/work/ai-factory-synthetic-target/ai-factory-synthetic-target/.migration/harness/tools/check_installed.py"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-20T20:26:04+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-20T20:26:04+00:00",
+      "record": {
+        "ts": "2026-12-20T20:26:04+00:00",
+        "ticket": "LI-ACCEPT2",
+        "name": "harness-integrity",
+        "command": "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python /home/runner/work/ai-factory-synthetic-target/ai-factory-synthetic-target/.migration/harness/tools/check_installed.py",
+        "exit": 0,
+        "seconds": 0.08,
+        "log": ".migration/runs/acceptance-50674972891-1/logs/LI-ACCEPT2/20261220T202604468417Z-harness-integrity.log",
+        "lines": 2,
+        "bytes": 96
+      },
+      "result": {},
+      "log": "logs/LI-ACCEPT2/20261220T202604468417Z-harness-integrity.log"
+    },
+    {
+      "name": "services",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+        "/home/runner/work/ai-factory-synthetic-target/ai-factory-synthetic-target/.migration/harness/tools/afs-services",
+        "check"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-20T20:26:04+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-20T20:26:04+00:00",
+      "record": {
+        "ts": "2026-12-20T20:26:04+00:00",
+        "ticket": "LI-ACCEPT2",
+        "name": "services",
+        "command": "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python /home/runner/work/ai-factory-synthetic-target/ai-factory-synthetic-target/.migration/harness/tools/afs-services check",
+        "exit": 0,
+        "seconds": 0.15,
+        "log": ".migration/runs/acceptance-50674972891-1/logs/LI-ACCEPT2/20261220T202604641572Z-services.log",
+        "lines": 2,
+        "bytes": 45
+      },
+      "result": {},
+      "log": "logs/LI-ACCEPT2/20261220T202604641572Z-services.log"
+    },
+    {
+      "name": "graph-freshness",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+        "/home/runner/work/ai-factory-synthetic-target/ai-factory-synthetic-target/.migration/harness/tools/check_graph_fresh.py",
+        "--require",
+        "source,target"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-20T20:26:04+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-20T20:26:05+00:00",
+      "record": {
+        "ts": "2026-12-20T20:26:05+00:00",
+        "ticket": "LI-ACCEPT2",
+        "name": "graph-freshness",
+        "command": "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python /home/runner/work/ai-factory-synthetic-target/ai-factory-synthetic-target/.migration/harness/tools/check_graph_fresh.py --require source,target",
+        "exit": 0,
+        "seconds": 0.08,
+        "log": ".migration/runs/acceptance-50674972891-1/logs/LI-ACCEPT2/20261220T202604886654Z-graph-freshness.log",
+        "lines": 2,
+        "bytes": 220
+      },
+      "result": {},
+      "log": "logs/LI-ACCEPT2/20261220T202604886654Z-graph-freshness.log"
+    },
+    {
+      "name": "graph-source",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+        "/home/runner/work/ai-factory-synthetic-target/ai-factory-synthetic-target/.migration/harness/tools/graph_gate.py",
+        "--side",
+        "source",
+        "--require-graph"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-20T20:26:05+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-20T20:26:05+00:00",
+      "record": {
+        "ts": "2026-12-20T20:26:05+00:00",
+        "ticket": "LI-ACCEPT2",
+        "name": "graph-source",
+        "command": "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python /home/runner/work/ai-factory-synthetic-target/ai-factory-synthetic-target/.migration/harness/tools/graph_gate.py --side source --require-graph",
+        "exit": 0,
+        "seconds": 0.17,
+        "log": ".migration/runs/acceptance-50674972891-1/logs/LI-ACCEPT2/20261220T202605059817Z-graph-source.log",
+        "lines": 39,
+        "bytes": 2033
+      },
+      "result": {
+        "gate": "graph",
+        "side": "source",
+        "verdict": "pass",
+        "failures": "0",
+        "entry_points": "11",
+        "reaching_data": "9",
+        "enriched_edges": "125"
+      },
+      "log": "logs/LI-ACCEPT2/20261220T202605059817Z-graph-source.log"
+    },
+    {
+      "name": "graph-target",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python",
+        "/home/runner/work/ai-factory-synthetic-target/ai-factory-synthetic-target/.migration/harness/tools/graph_gate.py",
+        "--side",
+        "target",
+        "--require-graph",
+        "--enforce-ownership"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-20T20:26:05+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-20T20:26:05+00:00",
+      "record": {
+        "ts": "2026-12-20T20:26:05+00:00",
+        "ticket": "LI-ACCEPT2",
+        "name": "graph-target",
+        "command": "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python /home/runner/work/ai-factory-synthetic-target/ai-factory-synthetic-target/.migration/harness/tools/graph_gate.py --side target --require-graph --enforce-ownership",
+        "exit": 0,
+        "seconds": 0.26,
+        "log": ".migration/runs/acceptance-50674972891-1/logs/LI-ACCEPT2/20261220T202605326472Z-graph-target.log",
+        "lines": 61,
+        "bytes": 4912
+      },
+      "result": {
+        "gate": "graph",
+        "side": "target",
+        "verdict": "pass",
+        "failures": "0",
+        "entry_points": "35",
+        "reaching_data": "21",
+        "enriched_edges": "321"
+      },
+      "log": "logs/LI-ACCEPT2/20261220T202605326472Z-graph-target.log"
+    },
+    {
+      "name": "build-0",
+      "command": [
+        "bash",
+        "-c",
+        "python -m compileall -q src"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-20T20:26:05+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-20T20:26:05+00:00",
+      "record": {
+        "ts": "2026-12-20T20:26:05+00:00",
+        "ticket": "LI-ACCEPT2",
+        "name": "build-0",
+        "command": "bash -c 'python -m compileall -q src'",
+        "exit": 0,
+        "seconds": 0.06,
+        "log": ".migration/runs/acceptance-50674972891-1/logs/LI-ACCEPT2/20261220T202605681065Z-build-0.log",
+        "lines": 0,
+        "bytes": 0
+      },
+      "result": {},
+      "log": "logs/LI-ACCEPT2/20261220T202605681065Z-build-0.log"
+    },
+    {
+      "name": "build-1",
+      "command": [
+        "bash",
+        "-c",
+        "python manage.py check"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-20T20:26:05+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-20T20:26:06+00:00",
+      "record": {
+        "ts": "2026-12-20T20:26:06+00:00",
+        "ticket": "LI-ACCEPT2",
+        "name": "build-1",
+        "command": "bash -c 'python manage.py check'",
+        "exit": 0,
+        "seconds": 0.65,
+        "log": ".migration/runs/acceptance-50674972891-1/logs/LI-ACCEPT2/20261220T202605834401Z-build-1.log",
+        "lines": 1,
+        "bytes": 48
+      },
+      "result": {},
+      "log": "logs/LI-ACCEPT2/20261220T202605834401Z-build-1.log"
+    },
+    {
+      "name": "idiom-0",
+      "command": [
+        "bash",
+        "-c",
+        "ruff check src config manage.py tests"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-20T20:26:06+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-20T20:26:06+00:00",
+      "record": {
+        "ts": "2026-12-20T20:26:06+00:00",
+        "ticket": "LI-ACCEPT2",
+        "name": "idiom-0",
+        "command": "bash -c 'ruff check src config manage.py tests'",
+        "exit": 0,
+        "seconds": 0.01,
+        "log": ".migration/runs/acceptance-50674972891-1/logs/LI-ACCEPT2/20261220T202606574043Z-idiom-0.log",
+        "lines": 1,
+        "bytes": 19
+      },
+      "result": {},
+      "log": "logs/LI-ACCEPT2/20261220T202606574043Z-idiom-0.log"
+    },
+    {
+      "name": "idiom-1",
+      "command": [
+        "bash",
+        "-c",
+        "ruff format --check src config manage.py tests"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-20T20:26:06+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-20T20:26:06+00:00",
+      "record": {
+        "ts": "2026-12-20T20:26:06+00:00",
+        "ticket": "LI-ACCEPT2",
+        "name": "idiom-1",
+        "command": "bash -c 'ruff format --check src config manage.py tests'",
+        "exit": 0,
+        "seconds": 0.01,
+        "log": ".migration/runs/acceptance-50674972891-1/logs/LI-ACCEPT2/20261220T202606684108Z-idiom-1.log",
+        "lines": 1,
+        "bytes": 27
+      },
+      "result": {},
+      "log": "logs/LI-ACCEPT2/20261220T202606684108Z-idiom-1.log"
+    },
+    {
+      "name": "idiom-2",
+      "command": [
+        "bash",
+        "-c",
+        "python .migration/harness/tools/check_layers.py"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-20T20:26:06+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-20T20:26:06+00:00",
+      "record": {
+        "ts": "2026-12-20T20:26:06+00:00",
+        "ticket": "LI-ACCEPT2",
+        "name": "idiom-2",
+        "command": "bash -c 'python .migration/harness/tools/check_layers.py'",
+        "exit": 0,
+        "seconds": 0.11,
+        "log": ".migration/runs/acceptance-50674972891-1/logs/LI-ACCEPT2/20261220T202606793998Z-idiom-2.log",
+        "lines": 3,
+        "bytes": 524
+      },
+      "result": {
+        "gate": "layering",
+        "contracts": "3",
+        "violations": "0",
+        "known": "1"
+      },
+      "log": "logs/LI-ACCEPT2/20261220T202606793998Z-idiom-2.log"
+    },
+    {
+      "name": "idiom-3",
+      "command": [
+        "bash",
+        "-c",
+        "python .migration/harness/tools/check_ui.py"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-20T20:26:06+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-20T20:26:07+00:00",
+      "record": {
+        "ts": "2026-12-20T20:26:07+00:00",
+        "ticket": "LI-ACCEPT2",
+        "name": "idiom-3",
+        "command": "bash -c 'python .migration/harness/tools/check_ui.py'",
+        "exit": 0,
+        "seconds": 0.23,
+        "log": ".migration/runs/acceptance-50674972891-1/logs/LI-ACCEPT2/20261220T202607003690Z-idiom-3.log",
+        "lines": 2,
+        "bytes": 114
+      },
+      "result": {
+        "gate": "ui",
+        "scope": "\"templates",
+        "templates": "0",
+        "findings": "0"
+      },
+      "log": "logs/LI-ACCEPT2/20261220T202607003690Z-idiom-3.log"
+    },
+    {
+      "name": "tests-0",
+      "command": [
+        "bash",
+        "-c",
+        "pytest -q"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-20T20:26:07+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-20T20:26:25+00:00",
+      "record": {
+        "ts": "2026-12-20T20:26:25+00:00",
+        "ticket": "LI-ACCEPT2",
+        "name": "tests-0",
+        "command": "bash -c 'pytest -q'",
+        "exit": 0,
+        "seconds": 17.93,
+        "log": ".migration/runs/acceptance-50674972891-1/logs/LI-ACCEPT2/20261220T202607331932Z-tests-0.log",
+        "lines": 3,
+        "bytes": 181
+      },
+      "result": {},
+      "log": "logs/LI-ACCEPT2/20261220T202607331932Z-tests-0.log"
+    },
+    {
+      "name": "spec-0",
+      "command": [
+        "bash",
+        "-c",
+        "python .migration/harness/tools/afs-spec run"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-20T20:26:25+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-20T20:26:29+00:00",
+      "record": {
+        "ts": "2026-12-20T20:26:29+00:00",
+        "ticket": "LI-ACCEPT2",
+        "name": "spec-0",
+        "command": "bash -c 'python .migration/harness/tools/afs-spec run'",
+        "exit": 0,
+        "seconds": 3.78,
+        "log": ".migration/runs/acceptance-50674972891-1/logs/LI-ACCEPT2/20261220T202625361828Z-spec-0.log",
+        "lines": 75,
+        "bytes": 10356
+      },
+      "result": {
+        "gate": "spec",
+        "cases": "71",
+        "failed": "0",
+        "pending": "0"
+      },
+      "log": "logs/LI-ACCEPT2/20261220T202625361828Z-spec-0.log"
+    },
+    {
+      "name": "crap-0",
+      "command": [
+        "bash",
+        "-c",
+        "pytest -q --cov=src --cov-report=lcov:.migration/runs/crap.lcov"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-20T20:26:29+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-20T20:26:48+00:00",
+      "record": {
+        "ts": "2026-12-20T20:26:48+00:00",
+        "ticket": "LI-ACCEPT2",
+        "name": "crap-0",
+        "command": "bash -c 'pytest -q --cov=src --cov-report=lcov:.migration/runs/crap.lcov'",
+        "exit": 0,
+        "seconds": 19.1,
+        "log": ".migration/runs/acceptance-50674972891-1/logs/LI-ACCEPT2/20261220T202629237425Z-crap-0.log",
+        "lines": 7,
+        "bytes": 400
+      },
+      "result": {},
+      "log": "logs/LI-ACCEPT2/20261220T202629237425Z-crap-0.log"
+    },
+    {
+      "name": "crap-1",
+      "command": [
+        "bash",
+        "-c",
+        "lizard --csv src > .migration/runs/lizard.csv"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-20T20:26:48+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-20T20:26:48+00:00",
+      "record": {
+        "ts": "2026-12-20T20:26:48+00:00",
+        "ticket": "LI-ACCEPT2",
+        "name": "crap-1",
+        "command": "bash -c 'lizard --csv src > .migration/runs/lizard.csv'",
+        "exit": 0,
+        "seconds": 0.1,
+        "log": ".migration/runs/acceptance-50674972891-1/logs/LI-ACCEPT2/20261220T202648426983Z-crap-1.log",
+        "lines": 0,
+        "bytes": 0
+      },
+      "result": {},
+      "log": "logs/LI-ACCEPT2/20261220T202648426983Z-crap-1.log"
+    },
+    {
+      "name": "crap-2",
+      "command": [
+        "bash",
+        "-c",
+        "python .migration/harness/tools/crap.py .migration/runs/lizard.csv --lcov .migration/runs/crap.lcov --max 30"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-20T20:26:48+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-20T20:26:48+00:00",
+      "record": {
+        "ts": "2026-12-20T20:26:48+00:00",
+        "ticket": "LI-ACCEPT2",
+        "name": "crap-2",
+        "command": "bash -c 'python .migration/harness/tools/crap.py .migration/runs/lizard.csv --lcov .migration/runs/crap.lcov --max 30'",
+        "exit": 0,
+        "seconds": 0.06,
+        "log": ".migration/runs/acceptance-50674972891-1/logs/LI-ACCEPT2/20261220T202648617786Z-crap-2.log",
+        "lines": 32,
+        "bytes": 1978
+      },
+      "result": {
+        "gate": "crap",
+        "max": "7.0",
+        "threshold": "30",
+        "over": "0",
+        "methods": "72"
+      },
+      "log": "logs/LI-ACCEPT2/20261220T202648617786Z-crap-2.log"
+    },
+    {
+      "name": "mutation_full-0",
+      "command": [
+        "bash",
+        "-c",
+        "python .migration/harness/tools/afs-mutation --all"
+      ],
+      "status": "passed",
+      "started_at": "2026-12-20T20:26:48+00:00",
+      "exit": 0,
+      "finished_at": "2026-12-20T20:35:24+00:00",
+      "record": {
+        "ts": "2026-12-20T20:35:24+00:00",
+        "ticket": "LI-ACCEPT2",
+        "name": "mutation_full-0",
+        "command": "bash -c 'python .migration/harness/tools/afs-mutation --all'",
+        "exit": 0,
+        "seconds": 515.35,
+        "log": ".migration/runs/acceptance-50674972891-1/logs/LI-ACCEPT2/20261220T202648773945Z-mutation_full-0.log",
+        "lines": 34,
+        "bytes": 1879
+      },
+      "result": {
+        "gate": "mutation",
+        "score": "0.925",
+        "threshold": "0.8",
+        "killed": "429",
+        "survived": "35",
+        "files": "29",
+        "base": "all"
+      },
+      "log": "logs/LI-ACCEPT2/20261220T202648773945Z-mutation_full-0.log"
+    }
+  ],
+  "target_graph": {
+    "dir": "graph/target/full",
+    "commit": "5a9c5d4132325c02af3286ec14074e00cb21367d",
+    "trees": {
+      "src": "a28dcf44903201ec9bd42ba84701dedaee3727ce",
+      "templates": "c09b0f1ed02368da9e3bcd5b5e7932e1fe38baf0"
+    },
+    "run": "https://github.com/martins-vds/ai-factory-synthetic-target/actions/runs/50674972891"
+  },
+  "files": {
+    "graph/target/full/SNAPSHOT.txt": "854cfd5cc50a7c94dfffdef023fdc41a6a59f37838fa712d16a8b73d6322a841",
+    "graph/target/full/domain-graph.json": "14a7a4af718796b9df82c8b8243ed0f2bc9602909e3400ed46c85114e4a10981",
+    "graph/target/full/graph-check.md": "6b85ad8c8955f3ec33a5a4319007452d294f850ffdd1e54af049896857326ce8",
+    "graph/target/full/knowledge-graph.json": "003741423a5018e15d64afa056dbdca09194ba588f6516451f1ef4120440f091",
+    "graph/target/full/run.md": "126ec9f0ad302e56d6a99114166a2c5d86b92f9f2e59ab19e22496d05a308c8e",
+    "inputs/installed.json": "8c83678be4fc3c6e1fbb2f54bf0f4bde03ac560207ad93a76e46e3630ab4e2e4",
+    "inputs/profile.yaml": "874d7dfe30e5e572b272b75bc29fc30b03d60e16ef5411fb3166f6ea868c5555",
+    "inputs/source.lock": "baca2ad8ad4dd5531b7702df4ed008717cad83fe599ca335af7a003c8454b638",
+    "journals/LI-ACCEPT2.md": "537f7f9f043abe0b142260634afd7c38e842ade0134a47c596c6ab35a5b731c6",
+    "logs/LI-ACCEPT2/20261220T202604258401Z-runtime.log": "77b96d1bfd7ea7959b66280fbf0ff9c0849d87f066cb2809bb2d4ba9a619a9fe",
+    "logs/LI-ACCEPT2/20261220T202604468417Z-harness-integrity.log": "9f93137932bb7dfb8165014a7996ad17b47b1a9c4bbea047fd37ae35f109fdda",
+    "logs/LI-ACCEPT2/20261220T202604641572Z-services.log": "274667623a15642621d774e6e3ee9ac622ab1d605fb23f90cff77d18f467b64a",
+    "logs/LI-ACCEPT2/20261220T202604886654Z-graph-freshness.log": "01ce2a625cbeb5bf3459f5249df4c5ef3c8fef6fede9b7f49e22dc63065dec77",
+    "logs/LI-ACCEPT2/20261220T202605059817Z-graph-source.log": "a9487981d5092c93cc08f60aa2dde63fd2fcee35ed702d3e57fac6785f4abd63",
+    "logs/LI-ACCEPT2/20261220T202605326472Z-graph-target.log": "c2de7050b2fef03b76683272a3eac87c05aff3e16faa0fafa48b69f177f322cd",
+    "logs/LI-ACCEPT2/20261220T202605681065Z-build-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/LI-ACCEPT2/20261220T202605834401Z-build-1.log": "1e3e63f221bde88816c4a4ef7367691607b20cc1d194028a02ec9ae0586cf9b1",
+    "logs/LI-ACCEPT2/20261220T202606574043Z-idiom-0.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "logs/LI-ACCEPT2/20261220T202606684108Z-idiom-1.log": "60b1abe1dfdcd741df7a1fc710e64e44c702e4ab4e4529c9c4a0ff7a0063f067",
+    "logs/LI-ACCEPT2/20261220T202606793998Z-idiom-2.log": "d970c18c2dcfe59c349524580ef4b316c4ba98354cb3b17d4d72fef60f1cd7f1",
+    "logs/LI-ACCEPT2/20261220T202607003690Z-idiom-3.log": "b9ae03306fe277bbb501b5c25b3b12164c0ba1834fa1e5f4a2650c6a47c1e5d6",
+    "logs/LI-ACCEPT2/20261220T202607331932Z-tests-0.log": "277a58ab07ab53007f6346156dc441722b00578232e2c8561458caf78d839110",
+    "logs/LI-ACCEPT2/20261220T202625361828Z-spec-0.log": "8e1f8cc75de290fb46f142dda530a4b9b6226c8c4536c89578e63966fe7bcb56",
+    "logs/LI-ACCEPT2/20261220T202629237425Z-crap-0.log": "e164228479c7d86ddb67f5e4d99156d66f21389aaac59ddebc486b1cac3ac055",
+    "logs/LI-ACCEPT2/20261220T202648426983Z-crap-1.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/LI-ACCEPT2/20261220T202648617786Z-crap-2.log": "e14179222a8b1bee7853224f76d2591f95b857e785a82220bbe1a347daa19ff8",
+    "logs/LI-ACCEPT2/20261220T202648773945Z-mutation_full-0.log": "cd6f4013b5a36635f83291e15331b1436e2e7984d1c2f1641d60716e8171125f",
+    "logs/LI-ACCEPT2/runs.jsonl": "5984ed0bf443e612a83b68abc90fff3da5ee23ad840862a6cd6f6bbe5e355757",
+    "mutants.md": "48ac241ee6078b68bd19b291ef687b24a29230abf1530b5520c32b5959ef6628"
+  },
+  "finished_at": "2026-12-20T20:35:24+00:00",
+  "exit": 0
+}
