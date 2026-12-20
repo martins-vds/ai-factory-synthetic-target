@@ -1,0 +1,639 @@
+{
+  "activity": [
+    {
+      "at": "2026-12-20T01:22:44.489Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-20T01:22:45.754Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-20T01:22:51.801Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name setup-preflight -- bash -c 'echo \"=== source ===\"; if \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:23:07.525Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/runs/LI-01/20261220T0122\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:07.526Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name setup-inputs -- python .migration/harness/tools/check_\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:23:07.527Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name setup-probe -- true",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:23:11.473Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name setup-inputs-verified -- python .migration/harness/too\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:23:17.718Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-20T01:23:17.718Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-20T01:23:17.719Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.github/skills/afs-migration-contra\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:17.719Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.github/skills/afs-migration-contra\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:17.719Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/plan/library-info.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:17.719Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/ledger/about.page.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:17.720Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name context-probe -- bash -c 'git status --short --branch;\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:23:24.006Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/characterization/source/\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:24.006Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/characterization/source/\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:24.006Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/characterization/source/\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:24.006Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/profile.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:24.006Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/references/characterizat\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:24.006Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/plan/library-info.ticket\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:24.006Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name discovery -- bash -c 'ls -la .migration/graph/source; \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:23:30.979Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name graph-inspection -- bash -c 'ls -la .migration/graph/s\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:23:30.979Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/spec/hold-management/hol\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:30.979Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/harness/schemas/spec.sch\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:30.979Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/capabilities.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:37.186Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/runs/LI-01/20261220T0123\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:37.187Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/characterization/source/\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:37.189Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/characterization/source/\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:37.190Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/harness/tools/afs-spec",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:37.190Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name graph-locate -- bash -c 'ls -la .migration/graph* .und\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:23:45.057Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/graphs/source/full/knowl\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:45.057Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/harness/tools/afs-spec",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:45.057Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/characterization/source/\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:45.058Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name source-routing -- bash -c 'ls -ld legacy .source/legac\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:23:51.930Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-20T01:23:55.960Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.github/skills/working-effectively-\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:55.960Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.source/legacy/src/main/java/lib/Ab\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:55.960Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/harness/tools/afs-spec",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:23:55.961Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/runs/LI-01/20261220T0123\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:24:04.310Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-20T01:24:11.345Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name characterize-about-edges -- python .migration/characte\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:24:35.129Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-20T01:24:36.833Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name characterize-about-edges -- python .migration/characte\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:24:45.737Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name java-runtime-diagnosis -- bash -c 'java -version 2>&1;\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:24:55.235Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name characterize-about-edges-java17 -- env JAVA_HOME=/usr/\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:25:10.171Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name characterize-about-edges-java17 -- env JAVA_HOME=/usr/\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:25:47.416Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/characterization/source/\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:26:03.003Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-20T01:26:06.053Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name spec-check -- python .migration/harness/tools/afs-spec\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:26:08.185Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name spec -- python .migration/harness/tools/afs-spec run",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:26:14.033Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-20T01:26:19.570Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/harness/schemas/return.s\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:26:19.570Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/returns/SY-08.afs-charac\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:26:19.571Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/evidence/runs/LI-01.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:26:19.571Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name handoff-context -- bash -c 'git status --short; git re\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:26:24.653Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name handoff-schema -- bash -c 'rg -n -C 6 \"tier_used|predi\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:26:27.070Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/runs/LI-01/20261220T0126\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:26:29.242Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/harness/schemas/return.s\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:26:45.878Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-20T01:26:48.161Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name validate-handoff -- python .migration/harness/tools/va\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:27:02.557Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name handoff-final-diff -- bash -c 'git diff --stat; git st\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:27:09.004Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --help",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:27:12.296Z",
+      "detail": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-01-20261220T012217/.migration/harness/tools/afs-run",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-20T01:27:14.303Z",
+      "detail": "journal-dir|JOURNAL|journal_dir",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-20T01:27:22.133Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name publish-handoff --journal-dir off -- bash -c 'git add \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-20T01:27:32.310Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket LI-01 --name verify-published --journal-dir off -- bash -c 'git sta\u2026",
+      "tool": "bash"
+    }
+  ],
+  "activity_truncated": 0,
+  "agent": "afs-characterizer",
+  "branch": "local/LI-01",
+  "diagnostics": {
+    "data_keys": {
+      "assistant.message": [
+        "apiCallId",
+        "chunkCount",
+        "chunkIndex",
+        "content",
+        "interactionId",
+        "messageId",
+        "model",
+        "originatingMessageId",
+        "outputTokens",
+        "phase",
+        "providerId",
+        "reasoningBlocks",
+        "reasoningOpaque",
+        "reasoningText",
+        "rte",
+        "serverTools",
+        "toolRequests",
+        "turnId"
+      ],
+      "assistant.turn_end": [
+        "turnId"
+      ],
+      "assistant.turn_start": [
+        "agentMode",
+        "interactionId",
+        "turnId"
+      ],
+      "hook.end": [
+        "hookInvocationId",
+        "hookType",
+        "success"
+      ],
+      "hook.start": [
+        "hookInvocationId",
+        "hookType",
+        "input"
+      ],
+      "instruction.update": [
+        "authority",
+        "boundary",
+        "content",
+        "fallback",
+        "lifetime",
+        "name"
+      ],
+      "session.auto_mode_resolved": [
+        "autoTier",
+        "availableModels",
+        "candidateModels",
+        "categoryScores",
+        "chosenModel",
+        "endToEndLatencyMs",
+        "fallback",
+        "hasImage",
+        "routingMethod",
+        "selectionReason"
+      ],
+      "session.context_changed": [
+        "branch",
+        "cwd",
+        "gitRoot",
+        "headCommit",
+        "hostType",
+        "repository",
+        "repositoryHost"
+      ],
+      "session.info": [
+        "infoType",
+        "message"
+      ],
+      "session.model_change": [
+        "contextTier",
+        "managedModelControls",
+        "newModel",
+        "previousModel",
+        "providerRouting",
+        "reasoningEffort",
+        "source"
+      ],
+      "session.permission_grants_recorded": [
+        "urlsRevoked"
+      ],
+      "session.start": [
+        "alreadyInUse",
+        "autoTier",
+        "context",
+        "contextTier",
+        "copilotVersion",
+        "managedModelControls",
+        "producer",
+        "providerRouting",
+        "remoteSteerable",
+        "selectedModel",
+        "sessionId",
+        "startTime",
+        "version"
+      ],
+      "session.tool_baseline": [
+        "model",
+        "surface",
+        "tools"
+      ],
+      "session.usage_record": [
+        "apiCallIdFromUsageId",
+        "usage"
+      ],
+      "skill.context_delivered_ref": [
+        "contentId",
+        "interactionId",
+        "prefix",
+        "source",
+        "suffix"
+      ],
+      "skill.invoked": [
+        "allowedTools",
+        "content",
+        "description",
+        "invokedAtTurn",
+        "model",
+        "name",
+        "path",
+        "source",
+        "trigger"
+      ],
+      "subagent.selected": [
+        "agentDisplayName",
+        "agentName",
+        "tools"
+      ],
+      "system.message": [
+        "content",
+        "interactionId",
+        "metadata",
+        "role"
+      ],
+      "system.notification": [
+        "content",
+        "kind"
+      ],
+      "tool.execution_complete": [
+        "error",
+        "fileEdits",
+        "interactionId",
+        "model",
+        "result",
+        "rte",
+        "sandboxEnforcement",
+        "shellExecution",
+        "success",
+        "toolCallId",
+        "toolTelemetry",
+        "turnId"
+      ],
+      "tool.execution_start": [
+        "arguments",
+        "model",
+        "shellToolInfo",
+        "toolCallId",
+        "toolName",
+        "toolTitle",
+        "turnId"
+      ],
+      "user.message": [
+        "content",
+        "delivery",
+        "hasSubmittedTask",
+        "interactionId",
+        "messageId",
+        "parentAgentTaskId",
+        "responsesReasoning",
+        "supportedNativeDocumentMimeTypes",
+        "transformedContent",
+        "turnId"
+      ]
+    },
+    "event_types": {
+      "assistant.message": 42,
+      "assistant.turn_end": 37,
+      "assistant.turn_start": 37,
+      "hook.end": 37,
+      "hook.start": 38,
+      "instruction.update": 2,
+      "session.auto_mode_resolved": 1,
+      "session.context_changed": 1,
+      "session.info": 1,
+      "session.model_change": 1,
+      "session.permission_grants_recorded": 1,
+      "session.start": 1,
+      "session.tool_baseline": 1,
+      "session.usage_record": 37,
+      "skill.context_delivered_ref": 6,
+      "skill.invoked": 6,
+      "subagent.selected": 1,
+      "system.message": 1,
+      "system.notification": 1,
+      "tool.execution_complete": 66,
+      "tool.execution_start": 66,
+      "user.message": 1
+    },
+    "events": 385,
+    "usage_fields": []
+  },
+  "ended_at": "2026-12-20T01:28:07.064Z",
+  "event": "sessionEnd",
+  "harness_tools": [
+    {
+      "count": 17,
+      "exit": 0,
+      "tool": "afs-run"
+    },
+    {
+      "count": 3,
+      "exit": 1,
+      "tool": "afs-run"
+    },
+    {
+      "count": 2,
+      "exit": 2,
+      "tool": "afs-run"
+    },
+    {
+      "count": 1,
+      "exit": 127,
+      "tool": "afs-run"
+    },
+    {
+      "count": 3,
+      "exit": 0,
+      "tool": "afs-services"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-spec"
+    },
+    {
+      "count": 4,
+      "exit": 0,
+      "tool": "check_inputs.py"
+    },
+    {
+      "count": 3,
+      "exit": 0,
+      "tool": "check_plan.py"
+    },
+    {
+      "count": 3,
+      "exit": 0,
+      "tool": "check_runtime.py"
+    },
+    {
+      "count": 3,
+      "exit": 0,
+      "tool": "validate.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-cost-hook"
+    }
+  ],
+  "log": "/home/vinima/.copilot/session-state/ae72be80-3cc2-4f30-af43-886ed5b970cd/events.jsonl",
+  "models": {
+    "gpt-6.1-terra": {
+      "output": 10868,
+      "requests": 42
+    }
+  },
+  "prompt_head": null,
+  "recorded_at": "2026-12-20T01:28:07+00:00",
+  "schema": "afs-cost/1",
+  "session_id": "ae72be80-3cc2-4f30-af43-886ed5b970cd",
+  "shutdown_wait_s": null,
+  "skills_invoked": [
+    {
+      "count": 1,
+      "skill": "afs-evidence"
+    },
+    {
+      "count": 1,
+      "skill": "afs-handoff"
+    },
+    {
+      "count": 1,
+      "skill": "afs-ledger"
+    },
+    {
+      "count": 1,
+      "skill": "afs-migration-contract"
+    },
+    {
+      "count": 1,
+      "skill": "afs-setup-check"
+    },
+    {
+      "count": 1,
+      "skill": "working-effectively-with-legacy-code"
+    }
+  ],
+  "started_at": "2026-12-20T01:22:38.776Z",
+  "surface": "local",
+  "tool_counts": {
+    "apply_patch": 4,
+    "bash": 23,
+    "rg": 1,
+    "skill": 6,
+    "view": 32
+  },
+  "usage_source": "assistant.message (output only, partial)"
+}
