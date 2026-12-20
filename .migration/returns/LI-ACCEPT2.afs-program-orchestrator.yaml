@@ -6,11 +6,13 @@ phase: 6
 decisions: []
 dispatched: []
 awaiting_human:
+  - "martins-vds/ai-factory-synthetic-target#219: arrange a reviewed fix for stacked-spec reconciliation attribution."
   - "martins-vds/ai-factory-synthetic-target#256: compare legacy and target /about and /about/ text and library details, HEAD Content-Length and empty body, and /ui/about/ against the plan's modernized UI decisions."
-next_step: Complete the spec mutation report and request human side-by-side review.
+next_step: Resolve the reconciliation checker blocker before restarting acceptance.
+handoff: .migration/handoffs/LI-ACCEPT2.md
 acceptance:
   slice: library-info
-  tickets: {total: 14, merged: 13, open: 1, blocked: []}
+  tickets: {total: 14, merged: 13, open: 1, blocked: ["martins-vds/ai-factory-synthetic-target#219: stacked-spec reconciliation checker rejects LI-03 evidence"]}
   report: .migration/evidence/library-info/acceptance.md
   gates: all-green
   mutation_score: 0.925
