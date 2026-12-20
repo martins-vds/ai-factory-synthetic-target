@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "d1f11c421c7b8d38fcf93e4c0ae357b31ac0bd5b",
-  "installed_at": "2026-12-20T22:04:21Z",
+  "harness_commit": "6ad573dfd2e6f7924685ac6a7647a19011bf8983",
+  "installed_at": "2026-12-20T22:41:36Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -129,7 +129,7 @@
       "origin": "menu",
       "install": "harness",
       "files": {
-        ".github/skills/afs-slice-acceptance/SKILL.md": "5fee1c6dbde61a74a55634738ce30b75a6a64772979ef67c240842fa3599fa18"
+        ".github/skills/afs-slice-acceptance/SKILL.md": "eb574de5716344dc9f17f1ae8919405032c597b0e2b3cbedc83517d059d36d16"
       }
     },
     {
@@ -1043,7 +1043,7 @@
       "path": ".migration/harness/tools",
       "kind": "tools",
       "files": {
-        ".migration/harness/tools/afs-acceptance": "84742980c234fe0d662d5df79031070f0310fe5fefc2d28e5443de22941fc911",
+        ".migration/harness/tools/afs-acceptance": "e4a3f424842ce37d54ff6193edc2b62ede4fa9d21da1c4eabcc34a710ec60312",
         ".migration/harness/tools/afs-cost-hook": "1e418a8c590d0151e09066a637a4fe1579172664514c3e72598290c894c2b46c",
         ".migration/harness/tools/afs-costs": "90b4576475142bf9138134278a4375dde306babde552008bfd77c860d04b8852",
         ".migration/harness/tools/afs-drill": "ed8ba2f25075cf2644facf21a73fdb14bd5c8cb2df8b0df4d2d65e5f6b12186b",
