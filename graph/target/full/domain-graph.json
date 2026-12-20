@@ -1,0 +1,1079 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "analyze",
+    "languages": [
+      "python",
+      "html"
+    ],
+    "frameworks": [
+      "Django",
+      "htmx"
+    ],
+    "description": "Library management system covering book lending, reservations (holds), late fees and payments, and monthly member reporting.",
+    "analyzedAt": "2026-12-20T15:00:00.000Z",
+    "gitCommitHash": "258f530e49d99765f8460e1c6bda08e04f7f2a96",
+    "analyzedCommit": "204286de86b41bafbc0a55a074d491a20b2da589"
+  },
+  "nodes": [
+    {
+      "id": "domain:loan-management",
+      "type": "domain",
+      "name": "Loan Management",
+      "summary": "Lends books to members and records their return. Loans have a fixed 14-day loan period and are exposed as plain-text endpoints and htmx-driven HTML pages.",
+      "tags": [
+        "loans",
+        "lending",
+        "core"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entities": [
+          "Loan",
+          "Member",
+          "ISBN"
+        ],
+        "businessRules": [
+          "Due date is lent date plus 14 days",
+          "Member and ISBN must be non-blank",
+          "A loan cannot be returned twice (409)",
+          "Returns lock the loan row to prevent double returns"
+        ],
+        "crossDomainInteractions": [
+          "Holds checks loan state to decide if a book is on loan",
+          "Fees computes late fees from loan due/return dates",
+          "Reports aggregates loans started per month"
+        ]
+      }
+    },
+    {
+      "id": "domain:hold-management",
+      "type": "domain",
+      "name": "Hold Management",
+      "summary": "Lets members reserve books that are currently on loan and cancel those reservations. Enforces eligibility rules and serializes placement to keep hold sequence numbers consistent.",
+      "tags": [
+        "holds",
+        "reservations"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entities": [
+          "Hold",
+          "Member",
+          "ISBN",
+          "HoldFailure"
+        ],
+        "businessRules": [
+          "Holds expire 30 days after placement",
+          "Only books currently on loan can be held",
+          "Borrower cannot hold their own loaned book",
+          "No duplicate active hold per member and ISBN",
+          "Member hold limit enforced",
+          "Cancelled holds cannot be cancelled again"
+        ],
+        "crossDomainInteractions": [
+          "Queries Loan Management for the active loan of an ISBN"
+        ]
+      }
+    },
+    {
+      "id": "domain:late-fees-and-payments",
+      "type": "domain",
+      "name": "Late Fees & Payments",
+      "summary": "Computes late fees for overdue loans and charges them through an external payment gateway. Gateway failures are mapped to explicit HTTP statuses.",
+      "tags": [
+        "fees",
+        "payments",
+        "billing"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entities": [
+          "Fee",
+          "Loan",
+          "GatewayResponse"
+        ],
+        "businessRules": [
+          "No fee for up to 2 days late (grace period)",
+          "25 cents per day late, capped at $10.00",
+          "Unreturned loans accrue fees up to today",
+          "Gateway redirects are refused",
+          "Unreachable gateway yields 502; unknown loan yields 404"
+        ],
+        "crossDomainInteractions": [
+          "Reads loans from Loan Management",
+          "Provides fee calculation to Monthly Reporting"
+        ]
+      }
+    },
+    {
+      "id": "domain:monthly-reporting",
+      "type": "domain",
+      "name": "Monthly Reporting",
+      "summary": "Produces a per-member summary of the previous month's lending activity, including late returns and late fees owed. Run as a CLI management command emitting CSV.",
+      "tags": [
+        "reports",
+        "analytics",
+        "cli"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entities": [
+          "MemberMonthlyReport",
+          "Loan"
+        ],
+        "businessRules": [
+          "Covers the full previous calendar month",
+          "A return after due date counts as late",
+          "Sorted by total late fees descending then member id"
+        ],
+        "crossDomainInteractions": [
+          "Reads loans started in the period from Loan Management",
+          "Uses Late Fees & Payments for fee amounts"
+        ]
+      }
+    },
+    {
+      "id": "domain:library-information",
+      "type": "domain",
+      "name": "Library Information",
+      "summary": "Serves static information about the library such as opening hours, loan period and contact details, with HTTP content negotiation.",
+      "tags": [
+        "info",
+        "content-negotiation"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entities": [
+          "About page"
+        ],
+        "businessRules": [
+          "OPTIONS returns a WADL description",
+          "Non-HTML Accept yields 406"
+        ],
+        "crossDomainInteractions": []
+      }
+    },
+    {
+      "id": "flow:lend-book",
+      "type": "flow",
+      "name": "Lend Book",
+      "summary": "A member borrows a book; the loan is created with a generated id and today's date.",
+      "tags": [
+        "loans",
+        "lend"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "POST /loans, /ui/loans/new/",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "flow:return-book",
+      "type": "flow",
+      "name": "Return Book",
+      "summary": "A borrowed book is marked returned, rejecting unknown or already-returned loans.",
+      "tags": [
+        "loans",
+        "return"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "POST /loans/<id>/return, /ui/loans/<id>/return/",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "flow:browse-loans",
+      "type": "flow",
+      "name": "Browse Loans",
+      "summary": "List all loans or view a single loan as text or HTML.",
+      "tags": [
+        "loans",
+        "query"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entryPoint": "GET /loans, /loans/<id>, /ui/loans/",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "flow:place-hold",
+      "type": "flow",
+      "name": "Place Hold",
+      "summary": "A member reserves a book that is on loan, subject to eligibility checks executed under a placement lock.",
+      "tags": [
+        "holds",
+        "place"
+      ],
+      "complexity": "complex",
+      "domainMeta": {
+        "entryPoint": "POST /holds",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "flow:cancel-hold",
+      "type": "flow",
+      "name": "Cancel Hold",
+      "summary": "A member cancels an existing active hold.",
+      "tags": [
+        "holds",
+        "cancel"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entryPoint": "POST /holds/<id>/cancel",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "flow:calculate-late-fee",
+      "type": "flow",
+      "name": "Calculate Late Fee",
+      "summary": "Computes days late and fee amount for a loan and displays it.",
+      "tags": [
+        "fees",
+        "calculation"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "GET /fees/<id>, /ui/fees/<id>/",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "flow:pay-late-fee",
+      "type": "flow",
+      "name": "Pay Late Fee",
+      "summary": "Charges a loan's late fee through the external payment gateway and reports the outcome.",
+      "tags": [
+        "payments",
+        "gateway"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "POST /payments/<id>, /ui/payments/<id>/",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "flow:generate-monthly-report",
+      "type": "flow",
+      "name": "Generate Monthly Report",
+      "summary": "Aggregates the previous month's loans per member and prints a CSV report.",
+      "tags": [
+        "reports",
+        "csv"
+      ],
+      "complexity": "moderate",
+      "domainMeta": {
+        "entryPoint": "manage.py monthly_report",
+        "entryType": "cli"
+      }
+    },
+    {
+      "id": "flow:view-about",
+      "type": "flow",
+      "name": "View About Information",
+      "summary": "Returns library information with content negotiation or a rendered page.",
+      "tags": [
+        "info"
+      ],
+      "complexity": "simple",
+      "domainMeta": {
+        "entryPoint": "GET /about, /ui/about/",
+        "entryType": "http"
+      }
+    },
+    {
+      "id": "step:lend-book:validate-form",
+      "type": "step",
+      "name": "Validate Loan Form",
+      "summary": "Rejects blank or whitespace-only member and ISBN values.",
+      "tags": [
+        "validation"
+      ],
+      "complexity": "simple",
+      "filePath": "src/loans/forms.py",
+      "lineRange": [
+        6,
+        24
+      ]
+    },
+    {
+      "id": "step:lend-book:generate-loan-id",
+      "type": "step",
+      "name": "Generate Loan Id",
+      "summary": "Allocates the next loan identifier via the repository.",
+      "tags": [
+        "identity"
+      ],
+      "complexity": "simple",
+      "filePath": "src/loans/services.py",
+      "lineRange": [
+        41,
+        66
+      ]
+    },
+    {
+      "id": "step:lend-book:persist-loan",
+      "type": "step",
+      "name": "Persist Loan",
+      "summary": "Creates the loan with today's date through the Django repository.",
+      "tags": [
+        "persistence"
+      ],
+      "complexity": "simple",
+      "filePath": "src/loans/repository.py",
+      "lineRange": [
+        6,
+        31
+      ]
+    },
+    {
+      "id": "step:lend-book:respond",
+      "type": "step",
+      "name": "Respond With Loan",
+      "summary": "Returns 201 with the CSV loan line, or an htmx partial/redirect for the UI.",
+      "tags": [
+        "response"
+      ],
+      "complexity": "simple",
+      "filePath": "src/loans/views.py",
+      "lineRange": [
+        27,
+        52
+      ]
+    },
+    {
+      "id": "step:return-book:find-loan",
+      "type": "step",
+      "name": "Find Loan",
+      "summary": "Looks up the loan, returning 404 when unknown.",
+      "tags": [
+        "lookup"
+      ],
+      "complexity": "simple",
+      "filePath": "src/loans/views.py",
+      "lineRange": [
+        63,
+        69
+      ]
+    },
+    {
+      "id": "step:return-book:mark-returned",
+      "type": "step",
+      "name": "Mark Returned",
+      "summary": "Locks the row and sets the returned date, refusing a second return.",
+      "tags": [
+        "concurrency",
+        "persistence"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/loans/repository.py",
+      "lineRange": [
+        6,
+        31
+      ]
+    },
+    {
+      "id": "step:return-book:report-outcome",
+      "type": "step",
+      "name": "Report Outcome",
+      "summary": "Responds with the loan line, 409 if already returned, or an htmx status partial.",
+      "tags": [
+        "response"
+      ],
+      "complexity": "simple",
+      "filePath": "src/loans/views.py",
+      "lineRange": [
+        73,
+        91
+      ]
+    },
+    {
+      "id": "step:browse-loans:fetch-loans",
+      "type": "step",
+      "name": "Fetch Loans",
+      "summary": "Lists all loans or finds one by id.",
+      "tags": [
+        "query"
+      ],
+      "complexity": "simple",
+      "filePath": "src/loans/services.py",
+      "lineRange": [
+        41,
+        66
+      ]
+    },
+    {
+      "id": "step:browse-loans:render",
+      "type": "step",
+      "name": "Render Loans",
+      "summary": "Formats loans as CSV text lines or HTML list and detail pages.",
+      "tags": [
+        "rendering"
+      ],
+      "complexity": "simple",
+      "filePath": "src/loans/views.py",
+      "lineRange": [
+        11,
+        17
+      ]
+    },
+    {
+      "id": "step:place-hold:check-required-fields",
+      "type": "step",
+      "name": "Check Required Fields",
+      "summary": "Rejects blank member or ISBN.",
+      "tags": [
+        "validation"
+      ],
+      "complexity": "simple",
+      "filePath": "src/holds/services.py",
+      "lineRange": [
+        72,
+        140
+      ]
+    },
+    {
+      "id": "step:place-hold:check-loan-state",
+      "type": "step",
+      "name": "Check Loan State",
+      "summary": "Requires the book to be on loan and not borrowed by the requesting member.",
+      "tags": [
+        "rules",
+        "cross-domain"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/holds/services.py",
+      "lineRange": [
+        72,
+        140
+      ]
+    },
+    {
+      "id": "step:place-hold:check-duplicates-and-limit",
+      "type": "step",
+      "name": "Check Duplicate and Limit",
+      "summary": "Rejects duplicate active holds and members exceeding the hold limit.",
+      "tags": [
+        "rules"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/holds/services.py",
+      "lineRange": [
+        72,
+        140
+      ]
+    },
+    {
+      "id": "step:place-hold:create-hold",
+      "type": "step",
+      "name": "Create Hold",
+      "summary": "Under an advisory lock, assigns the next sequence identity and stores the hold with a 30-day expiry.",
+      "tags": [
+        "persistence",
+        "concurrency"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/holds/repository.py",
+      "lineRange": [
+        10,
+        58
+      ]
+    },
+    {
+      "id": "step:place-hold:respond",
+      "type": "step",
+      "name": "Respond With Hold",
+      "summary": "Returns 201 with the hold line or maps the failure code to an HTTP error.",
+      "tags": [
+        "response"
+      ],
+      "complexity": "simple",
+      "filePath": "src/holds/views.py",
+      "lineRange": [
+        23,
+        36
+      ]
+    },
+    {
+      "id": "step:cancel-hold:find-hold",
+      "type": "step",
+      "name": "Find Hold",
+      "summary": "Looks up the hold, failing with not_found when absent.",
+      "tags": [
+        "lookup"
+      ],
+      "complexity": "simple",
+      "filePath": "src/holds/services.py",
+      "lineRange": [
+        72,
+        140
+      ]
+    },
+    {
+      "id": "step:cancel-hold:check-not-cancelled",
+      "type": "step",
+      "name": "Check Not Cancelled",
+      "summary": "Rejects holds that were already cancelled.",
+      "tags": [
+        "rules"
+      ],
+      "complexity": "simple",
+      "filePath": "src/holds/services.py",
+      "lineRange": [
+        72,
+        140
+      ]
+    },
+    {
+      "id": "step:cancel-hold:record-cancellation",
+      "type": "step",
+      "name": "Record Cancellation",
+      "summary": "Sets the cancellation date and returns the hold line.",
+      "tags": [
+        "persistence"
+      ],
+      "complexity": "simple",
+      "filePath": "src/holds/views.py",
+      "lineRange": [
+        40,
+        44
+      ]
+    },
+    {
+      "id": "step:calculate-late-fee:find-loan",
+      "type": "step",
+      "name": "Find Loan",
+      "summary": "Loads the loan, returning 404 if unknown.",
+      "tags": [
+        "lookup"
+      ],
+      "complexity": "simple",
+      "filePath": "src/fees/view_helpers.py",
+      "lineRange": [
+        21,
+        25
+      ]
+    },
+    {
+      "id": "step:calculate-late-fee:compute-days-late",
+      "type": "step",
+      "name": "Compute Days Late",
+      "summary": "Measures days between due date and return date (or today).",
+      "tags": [
+        "calculation"
+      ],
+      "complexity": "simple",
+      "filePath": "src/fees/services.py",
+      "lineRange": [
+        43,
+        62
+      ]
+    },
+    {
+      "id": "step:calculate-late-fee:apply-fee-rules",
+      "type": "step",
+      "name": "Apply Fee Rules",
+      "summary": "Applies the grace period, 25 cents per day rate and $10 cap.",
+      "tags": [
+        "rules",
+        "calculation"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/fees/services.py",
+      "lineRange": [
+        43,
+        62
+      ]
+    },
+    {
+      "id": "step:calculate-late-fee:display-fee",
+      "type": "step",
+      "name": "Display Fee",
+      "summary": "Formats cents as dollars and renders the fee summary.",
+      "tags": [
+        "rendering"
+      ],
+      "complexity": "simple",
+      "filePath": "src/fees/views.py",
+      "lineRange": [
+        12,
+        43
+      ]
+    },
+    {
+      "id": "step:pay-late-fee:verify-loan",
+      "type": "step",
+      "name": "Verify Loan Exists",
+      "summary": "Returns not found when the loan does not exist.",
+      "tags": [
+        "validation"
+      ],
+      "complexity": "simple",
+      "filePath": "src/fees/services.py",
+      "lineRange": [
+        43,
+        62
+      ]
+    },
+    {
+      "id": "step:pay-late-fee:charge-gateway",
+      "type": "step",
+      "name": "Charge Gateway",
+      "summary": "POSTs the charge to the external payment gateway without following redirects.",
+      "tags": [
+        "integration",
+        "security"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/fees/gateway.py",
+      "lineRange": [
+        19,
+        35
+      ]
+    },
+    {
+      "id": "step:pay-late-fee:map-result",
+      "type": "step",
+      "name": "Map Payment Result",
+      "summary": "Maps the gateway response to a body and status, using 502 when unreachable.",
+      "tags": [
+        "error-handling"
+      ],
+      "complexity": "simple",
+      "filePath": "src/fees/view_helpers.py",
+      "lineRange": [
+        11,
+        18
+      ]
+    },
+    {
+      "id": "step:pay-late-fee:render-status",
+      "type": "step",
+      "name": "Render Payment Status",
+      "summary": "Returns plain text or an htmx status fragment or full page.",
+      "tags": [
+        "response"
+      ],
+      "complexity": "simple",
+      "filePath": "src/fees/views.py",
+      "lineRange": [
+        47,
+        72
+      ]
+    },
+    {
+      "id": "step:generate-monthly-report:determine-period",
+      "type": "step",
+      "name": "Determine Previous Month",
+      "summary": "Derives the previous calendar month's start and end from the current date.",
+      "tags": [
+        "calculation"
+      ],
+      "complexity": "simple",
+      "filePath": "src/reports/services.py",
+      "lineRange": [
+        42,
+        73
+      ]
+    },
+    {
+      "id": "step:generate-monthly-report:fetch-loans",
+      "type": "step",
+      "name": "Fetch Loans Started",
+      "summary": "Queries loans lent within the period.",
+      "tags": [
+        "query"
+      ],
+      "complexity": "simple",
+      "filePath": "src/reports/repository.py",
+      "lineRange": [
+        6,
+        8
+      ]
+    },
+    {
+      "id": "step:generate-monthly-report:aggregate-members",
+      "type": "step",
+      "name": "Aggregate Per Member",
+      "summary": "Counts loans, late returns and sums late fees per member.",
+      "tags": [
+        "aggregation"
+      ],
+      "complexity": "moderate",
+      "filePath": "src/reports/services.py",
+      "lineRange": [
+        42,
+        73
+      ]
+    },
+    {
+      "id": "step:generate-monthly-report:print-csv",
+      "type": "step",
+      "name": "Print CSV",
+      "summary": "Sorts members by fees descending and writes rows to stdout.",
+      "tags": [
+        "output",
+        "csv"
+      ],
+      "complexity": "simple",
+      "filePath": "src/reports/management/commands/monthly_report.py",
+      "lineRange": [
+        10,
+        27
+      ]
+    },
+    {
+      "id": "step:view-about:negotiate-content",
+      "type": "step",
+      "name": "Negotiate Content",
+      "summary": "Returns WADL for OPTIONS, 406 if HTML is not accepted.",
+      "tags": [
+        "http"
+      ],
+      "complexity": "simple",
+      "filePath": "src/library_info/views.py",
+      "lineRange": [
+        7,
+        25
+      ]
+    },
+    {
+      "id": "step:view-about:render-page",
+      "type": "step",
+      "name": "Render About Page",
+      "summary": "Serves legacy HTML or the templated about page.",
+      "tags": [
+        "rendering"
+      ],
+      "complexity": "simple",
+      "filePath": "src/library_info/views.py",
+      "lineRange": [
+        28,
+        31
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "domain:loan-management",
+      "target": "flow:lend-book",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:loan-management",
+      "target": "flow:return-book",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:loan-management",
+      "target": "flow:browse-loans",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:hold-management",
+      "target": "flow:place-hold",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:hold-management",
+      "target": "flow:cancel-hold",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:late-fees-and-payments",
+      "target": "flow:calculate-late-fee",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:late-fees-and-payments",
+      "target": "flow:pay-late-fee",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:monthly-reporting",
+      "target": "flow:generate-monthly-report",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:library-information",
+      "target": "flow:view-about",
+      "type": "contains_flow",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:lend-book",
+      "target": "step:lend-book:validate-form",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.25
+    },
+    {
+      "source": "flow:lend-book",
+      "target": "step:lend-book:generate-loan-id",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:lend-book",
+      "target": "step:lend-book:persist-loan",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.75
+    },
+    {
+      "source": "flow:lend-book",
+      "target": "step:lend-book:respond",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:return-book",
+      "target": "step:return-book:find-loan",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:return-book",
+      "target": "step:return-book:mark-returned",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:return-book",
+      "target": "step:return-book:report-outcome",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:browse-loans",
+      "target": "step:browse-loans:fetch-loans",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:browse-loans",
+      "target": "step:browse-loans:render",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:place-hold",
+      "target": "step:place-hold:check-required-fields",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.2
+    },
+    {
+      "source": "flow:place-hold",
+      "target": "step:place-hold:check-loan-state",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.4
+    },
+    {
+      "source": "flow:place-hold",
+      "target": "step:place-hold:check-duplicates-and-limit",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:place-hold",
+      "target": "step:place-hold:create-hold",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "flow:place-hold",
+      "target": "step:place-hold:respond",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:cancel-hold",
+      "target": "step:cancel-hold:find-hold",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.3
+    },
+    {
+      "source": "flow:cancel-hold",
+      "target": "step:cancel-hold:check-not-cancelled",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "flow:cancel-hold",
+      "target": "step:cancel-hold:record-cancellation",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:calculate-late-fee",
+      "target": "step:calculate-late-fee:find-loan",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.25
+    },
+    {
+      "source": "flow:calculate-late-fee",
+      "target": "step:calculate-late-fee:compute-days-late",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:calculate-late-fee",
+      "target": "step:calculate-late-fee:apply-fee-rules",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.75
+    },
+    {
+      "source": "flow:calculate-late-fee",
+      "target": "step:calculate-late-fee:display-fee",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:pay-late-fee",
+      "target": "step:pay-late-fee:verify-loan",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.25
+    },
+    {
+      "source": "flow:pay-late-fee",
+      "target": "step:pay-late-fee:charge-gateway",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:pay-late-fee",
+      "target": "step:pay-late-fee:map-result",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.75
+    },
+    {
+      "source": "flow:pay-late-fee",
+      "target": "step:pay-late-fee:render-status",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:generate-monthly-report",
+      "target": "step:generate-monthly-report:determine-period",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.25
+    },
+    {
+      "source": "flow:generate-monthly-report",
+      "target": "step:generate-monthly-report:fetch-loans",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:generate-monthly-report",
+      "target": "step:generate-monthly-report:aggregate-members",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.75
+    },
+    {
+      "source": "flow:generate-monthly-report",
+      "target": "step:generate-monthly-report:print-csv",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "flow:view-about",
+      "target": "step:view-about:negotiate-content",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "flow:view-about",
+      "target": "step:view-about:render-page",
+      "type": "flow_step",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "domain:hold-management",
+      "target": "domain:loan-management",
+      "type": "cross_domain",
+      "direction": "forward",
+      "description": "Checks whether a book is on loan and who borrowed it before placing a hold",
+      "weight": 0.6
+    },
+    {
+      "source": "domain:late-fees-and-payments",
+      "target": "domain:loan-management",
+      "type": "cross_domain",
+      "direction": "forward",
+      "description": "Reads loan due and return dates to compute late fees",
+      "weight": 0.6
+    },
+    {
+      "source": "domain:monthly-reporting",
+      "target": "domain:loan-management",
+      "type": "cross_domain",
+      "direction": "forward",
+      "description": "Reads loans started in the previous month",
+      "weight": 0.6
+    },
+    {
+      "source": "domain:monthly-reporting",
+      "target": "domain:late-fees-and-payments",
+      "type": "cross_domain",
+      "direction": "forward",
+      "description": "Uses fee calculation to total late fees per member",
+      "weight": 0.6
+    }
+  ],
+  "layers": [],
+  "tour": []
+}
