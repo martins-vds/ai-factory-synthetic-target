@@ -1,0 +1,7 @@
+side: target
+scope: full
+target_commit: cd834906aeab4cf90783e439bffa739a10d7c510
+tree.src: d1c59e3dfa955b1a4a25fd9c6a8bd1336bd691db
+tree.templates: c09b0f1ed02368da9e3bcd5b5e7932e1fe38baf0
+understand_anything: 4e6d3299017a7432da15957874992837a315c5b4
+run: https://github.com/martins-vds/ai-factory-synthetic-target/actions/runs/50637317358
