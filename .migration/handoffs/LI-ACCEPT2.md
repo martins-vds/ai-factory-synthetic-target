@@ -1,6 +1,6 @@
 ## Handoff — afs-program-orchestrator · 2026-12-20T22:14:00Z
 
-**State:** blocked  ·  **Branch / PR:** local/LI-ACCEPT2 (draft PR to be opened)  ·  **Last commit:** e397e50268f8cb6f5a1d71f62baff97052e6ff31
+**State:** blocked  ·  **Branch / PR:** local/LI-ACCEPT2 / martins-vds/ai-factory-synthetic-target#261  ·  **Last commit before handoff:** e397e50268f8cb6f5a1d71f62baff97052e6ff31
 
 ### Done
 - Setup passed; source checks are not applicable to this role. See `.migration/evidence/runs/LI-ACCEPT2.md`.
@@ -13,6 +13,7 @@
 - [ ] Run the full spec-mutation report, list every survivor in the replacement acceptance report, and record its score.
 - [ ] Generate and review epic #64 reconciliation, including #256 as completed with the eventual PR.
 - [ ] Complete the acceptance report and return; request, but do not perform or approve, the human check.
+- [ ] Ask the human to compare legacy and target `/about` and `/about/` text and library details; HEAD on both paths, including `Content-Length` and absence of a body; and the modernized `/ui/about/` against the plan's UI decisions.
 - [ ] Validate and preflight, then update the PR.
 
 ### Decisions made

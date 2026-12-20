@@ -1,12 +1,13 @@
 role: afs-program-orchestrator
 ticket: LI-ACCEPT2
 issue: martins-vds/ai-factory-synthetic-target#256
-pr: null
+pr: martins-vds/ai-factory-synthetic-target#261
 phase: 6
 decisions: []
 dispatched: []
 awaiting_human:
   - "martins-vds/ai-factory-synthetic-target#256: resolve the acceptance execution-input mismatch."
+  - "martins-vds/ai-factory-synthetic-target#256: compare legacy and target /about and /about/ text and library details, HEAD Content-Length and no body for both paths, and /ui/about/ against the plan's UI decisions."
 next_step: "Resolve the evidence mismatch, then resume acceptance from the handoff."
 handoff: .migration/handoffs/LI-ACCEPT2.md
 acceptance:
