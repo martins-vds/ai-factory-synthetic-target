@@ -3,6 +3,8 @@ import re
 from pathlib import Path
 
 import pytest
+from django.test import RequestFactory
+from django.urls import resolve
 from playwright.sync_api import expect, sync_playwright
 
 HTTP_GOLDEN_PATH = (
@@ -39,10 +41,12 @@ def test_about_routes_reject_non_get_requests(client):
 @pytest.mark.parametrize(
     ('method', 'path', 'headers', 'exchange'),
     [
-        ('get', '/about/', {}, 'GET /about trailing slash'),
+        ('get', '/about', {}, 'GET /about response headers'),
+        ('get', '/about/', {}, 'GET /about/ response headers'),
         ('get', '/about', {'HTTP_ACCEPT': 'text/html'}, 'GET /about accepts HTML'),
         ('get', '/about', {'HTTP_ACCEPT': 'text/plain'}, 'GET /about rejects plain text'),
-        ('head', '/about', {}, 'HEAD /about'),
+        ('head', '/about', {}, 'HEAD /about response headers'),
+        ('head', '/about/', {}, 'HEAD /about/ response headers'),
     ],
 )
 def test_about_edge_responses_match_characterization(client, method, path, headers, exchange):
@@ -55,6 +59,17 @@ def test_about_edge_responses_match_characterization(client, method, path, heade
     else:
         assert 'Content-Type' not in response
     assert response.content.decode() == expected['body']
+    if 'response headers' in exchange:
+        for header in ('Content-Type', 'Content-Length'):
+            assert response[header] == expected['headers'][header]
+
+
+def test_about_head_view_returns_no_body_before_http_protocol_handling():
+    response = resolve('/about').func(RequestFactory().head('/about'))
+    expected = ABOUT_EDGE_GOLDENS['HEAD /about response headers']['response']
+
+    assert response.content.decode() == expected['body']
+    assert response['Content-Length'] == expected['headers']['Content-Length']
 
 
 def test_about_options_describes_resource(client):
