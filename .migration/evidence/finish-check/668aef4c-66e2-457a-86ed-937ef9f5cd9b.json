@@ -1,0 +1,71 @@
+[
+  {
+    "at": "2026-12-20T17:51:37Z",
+    "python": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-AUDIT2-20261220T174854/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 4203,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "LI-AUDIT2",
+    "role": "afs-auditor",
+    "changed": [
+      ".migration/evidence/runs/LI-AUDIT2.md",
+      ".migration/handoffs/LI-AUDIT2.md",
+      ".migration/returns/LI-AUDIT2.afs-auditor.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": true,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] You have uncommitted work (1 file(s), `git status` lists them): .migration/evidence/runs/LI-AUDIT2.md. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "block",
+    "why": "block 1 of 2"
+  },
+  {
+    "at": "2026-12-20T17:52:22Z",
+    "python": "/home/vinima/afs-work/martins-vds__ai-factory-synthetic-target/LI-AUDIT2-20261220T174854/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 4568,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "LI-AUDIT2",
+    "role": "afs-auditor",
+    "changed": [
+      ".migration/costs/668aef4c-66e2-457a-86ed-937ef9f5cd9b.json",
+      ".migration/evidence/runs/LI-AUDIT2.md",
+      ".migration/handoffs/LI-AUDIT2.md",
+      ".migration/returns/LI-AUDIT2.afs-auditor.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": true,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] You have uncommitted work (2 file(s), `git status` lists them): .migration/costs/668aef4c-66e2-457a-86ed-937ef9f5cd9b.json, .migration/evidence/finish-check/668aef4c-66e2-457a-86ed-937ef9f5cd9b.json. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 1,
+    "decision": "block",
+    "why": "block 2 of 2"
+  }
+]
