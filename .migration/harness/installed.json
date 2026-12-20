@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "6ad573dfd2e6f7924685ac6a7647a19011bf8983",
-  "installed_at": "2026-12-20T22:41:36Z",
+  "harness_commit": "34235c057cbba922097474777f14fc54bd41978e",
+  "installed_at": "2026-12-20T23:09:03Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -1098,7 +1098,7 @@
         ".migration/harness/tools/preserve_graph.py": "04d033c67e7fcdf56122a8016aaad99a998769d38e26dc2d9252a40dc529581f",
         ".migration/harness/tools/reconcile_epic.py": "85c9843bcb1704276ad4345220fffd883e76e5295ce1fa21780b99835a71648c",
         ".migration/harness/tools/stack_refresh.py": "6dafe2568a432d2221aa40cfa7e6d84501aea8e026ecb16c526c329c11acc71c",
-        ".migration/harness/tools/ticket_guard.py": "f7a59224c8766b3d95d8ac7f371d58fdd1f2d4c1f24b19af8c2d6fe6f702e3a1",
+        ".migration/harness/tools/ticket_guard.py": "91ed12b3d24c8b175ac2dbcd8b3450e685e023c1740f194060addc7f623d8c19",
         ".migration/harness/tools/understand.py": "1d5622fc82496dbe37ba127f6851dcd8f66d844928c075e687d4b603939a5186",
         ".migration/harness/tools/validate.py": "93fa6628a363f8134846299a9f984078cc8230b413ee60ab765c188caea3995b"
       }
