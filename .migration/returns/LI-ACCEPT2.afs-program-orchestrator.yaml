@@ -1,0 +1,26 @@
+role: afs-program-orchestrator
+ticket: LI-ACCEPT2
+issue: martins-vds/ai-factory-synthetic-target#256
+pr: null
+phase: 6
+decisions: []
+dispatched: []
+awaiting_human:
+  - "martins-vds/ai-factory-synthetic-target#256: resolve the acceptance execution-input mismatch."
+next_step: "Resolve the evidence mismatch, then resume acceptance from the handoff."
+handoff: .migration/handoffs/LI-ACCEPT2.md
+acceptance:
+  slice: library-info
+  tickets:
+    total: null
+    merged: null
+    open: null
+    blocked:
+      - "martins-vds/ai-factory-synthetic-target#256: acceptance evidence does not verify against current execution inputs"
+  report: .migration/evidence/library-info/acceptance.md
+  gates: "n/a: supplied acceptance run does not verify against current execution inputs"
+  mutation_score: null
+  coverage_gaps: null
+  human_check: requested
+  human_check_issues: []
+  quirk_tickets: []
