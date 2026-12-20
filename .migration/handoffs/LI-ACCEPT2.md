@@ -1,5 +1,5 @@
 ## Handoff — afs-program-orchestrator · 2026-12-20T20:51:31Z
-**State:** blocked · **Branch / PR:** local/LI-ACCEPT2 / pending · **Last commit:** 5573b0f1b5eec50840c0e57a886bb8388481e5dc
+**State:** blocked · **Branch / PR:** local/LI-ACCEPT2 / #257 · **Last commit:** 2c1d37b
 
 ### Done
 - Setup validation, runtime, ticket inputs and service checks passed; see `.migration/evidence/runs/LI-ACCEPT2.md`. Target history is complete; source checks were skipped for this role.
