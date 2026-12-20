@@ -1,0 +1,14 @@
+role: afs-auditor
+ticket: LI-AUDIT2
+issue: martins-vds/ai-factory-synthetic-target#243
+pr: martins-vds/ai-factory-synthetic-target#248
+scope: library-info
+report: .migration/evidence/library-info/report.md
+capabilities_checked: 1
+gaps:
+  - class: untested
+    ledger_id: about.page
+    ticket: martins-vds/ai-factory-synthetic-target#247
+graph_inconsistencies: []
+verdict: gaps-remain
+acceptance_run: .migration/evidence/acceptance-runs/50662523847-1.json
