@@ -39,21 +39,28 @@ rules:
   - id: about-html
     rule: The About page returns the recorded library information as HTML.
     source: legacy/src/main/java/lib/AboutPage.java:13-19
+    kind: interface
   - id: query-ignored
     rule: Query parameters do not change the About page.
     source: .migration/characterization/source/goldens/about-edges.json
+    kind: interface
   - id: trailing-slash
     rule: The About page is also available with a trailing slash.
     source: .migration/characterization/source/goldens/about-edges.json
+    kind: interface
   - id: accept-html
     rule: The About page accepts HTML and rejects a request accepting only plain text.
     source: legacy/src/main/java/lib/AboutPage.java:15-16
+    kind: interface
   - id: head
     rule: A HEAD request succeeds without a response body.
     source: .migration/characterization/source/goldens/about-edges.json
+    kind: interface
   - id: options
     rule: An OPTIONS request returns the recorded description of the About resource.
     source: .migration/characterization/source/goldens/about-edges.json
+    kind: interface
   - id: unsupported-method
     rule: POST, PUT, PATCH and DELETE are not allowed on the About page.
     source: .migration/characterization/source/goldens/about-edges.json
+    kind: interface

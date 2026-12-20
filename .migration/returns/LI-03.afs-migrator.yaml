@@ -16,4 +16,7 @@ ledger_updated:
   - about.page
 quirk_tickets: []
 new_tickets: []
-handoff: .migration/handoffs/LI-03.md
+rules: []
+no_rules:
+  about.page: All capability rules describe the static HTTP interface; no use case enforces a business rule.
+handoff: none
