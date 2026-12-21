@@ -19,5 +19,6 @@ acceptance:
   gates: all-green
   mutation_score: 0.925
   coverage_gaps: 0
-  human_check: requested
+  human_check: passed
+  human_check_issues: []
   quirk_tickets: []
