@@ -1,7 +1,7 @@
 role: afs-planner
 ticket: DR-09
 issue: martins-vds/ai-factory-synthetic-target#285
-pr: null
+pr: https://github.com/martins-vds/ai-factory-synthetic-target/pull/291
 plan: "n/a: runner drill; no plan change"
 slices: []
 design_tickets: []
