@@ -1,7 +1,7 @@
 role: afs-planner
 ticket: DR-08
 issue: martins-vds/ai-factory-synthetic-target#284
-pr: null
+pr: martins-vds/ai-factory-synthetic-target#287
 plan: .migration/plan
 slices: []
 design_tickets: []
