@@ -1,0 +1,20 @@
+role: afs-program-orchestrator
+ticket: LI-ACCEPT2
+issue: martins-vds/ai-factory-synthetic-target#256
+pr: null
+phase: 6
+decisions: []
+dispatched: []
+awaiting_human:
+  - "martins-vds/ai-factory-synthetic-target#256: resolve the pinned acceptance verifier incompatibility before acceptance"
+next_step: Resolve the verifier incompatibility and verify the archived acceptance run.
+handoff: .migration/handoffs/LI-ACCEPT2.md
+acceptance:
+  slice: library-info
+  tickets: null
+  report: .migration/evidence/library-info/acceptance.md
+  gates: "blocked: current verifier rejects archived acceptance evidence"
+  mutation_score: null
+  coverage_gaps: null
+  human_check: requested
+  quirk_tickets: []
