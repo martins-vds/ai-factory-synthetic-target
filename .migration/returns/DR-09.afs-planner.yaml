@@ -1,0 +1,10 @@
+role: afs-planner
+ticket: DR-09
+issue: martins-vds/ai-factory-synthetic-target#285
+pr: null
+plan: "n/a: runner drill; no plan change"
+slices: []
+design_tickets: []
+data_slices: []
+unmapped_capabilities: []
+open_questions: []
