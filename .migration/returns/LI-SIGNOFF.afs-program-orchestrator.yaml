@@ -1,10 +1,10 @@
 role: afs-program-orchestrator
 ticket: LI-SIGNOFF
 issue: martins-vds/ai-factory-synthetic-target#277
-pr: martins-vds/ai-factory-synthetic-target#278
+pr: martins-vds/ai-factory-synthetic-target#280
 phase: 6
 decisions: []
 dispatched: []
 awaiting_human:
-  - "An approving review of PR #278's exact head commit by a signoff.approvers login is required for sign-off."
+  - "An approving review of PR #280's exact head commit by a signoff.approvers login is required for sign-off."
 next_step: "Obtain the required approving review; do not close the slice without sign-off."
