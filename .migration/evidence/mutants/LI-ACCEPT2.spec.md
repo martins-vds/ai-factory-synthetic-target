@@ -2719,4 +2719,3 @@ Written by `afs-mutation` on its last run (base `all`): score 0.539, threshold 0
   -monthly_report = MonthlyReportApplication(DjangoMonthlyReportRepository(), fee_application)
   +monthly_report = None
   ```
-
