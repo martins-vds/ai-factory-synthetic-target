@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "c1a0b3ac645560f7a66f52c85dfadb3bb0c40ce5",
-  "installed_at": "2026-12-20T23:57:21Z",
+  "harness_commit": "71e7e2bfd2d2ad911f9bfacdadbf26a676509e13",
+  "installed_at": "2026-12-21T00:36:54Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -1043,7 +1043,7 @@
       "path": ".migration/harness/tools",
       "kind": "tools",
       "files": {
-        ".migration/harness/tools/afs-acceptance": "ffc3c6e8d4a180738facdc51603f473849c5120a1a8d80a8d95866894fbdc413",
+        ".migration/harness/tools/afs-acceptance": "e3f9fddb73e20f2e4a08d5626b61d9377e4c55d0c927972337d5498e5d299310",
         ".migration/harness/tools/afs-cost-hook": "a4ecc3979140148476bd6849c74a86516e3f941362d4ecd697d670e59aa213f2",
         ".migration/harness/tools/afs-costs": "2ad9042961269370605e645ea726ff684efa3cc73a4a5d4b3e17a85a734d30f0",
         ".migration/harness/tools/afs-drill": "ed8ba2f25075cf2644facf21a73fdb14bd5c8cb2df8b0df4d2d65e5f6b12186b",
@@ -1051,7 +1051,7 @@
         ".migration/harness/tools/afs-flaky": "0f5a1956a927c4c92539c8e344c305253e21c2d600fda1da9a8b88124c846251",
         ".migration/harness/tools/afs-gates": "b1e7d1f0210175732f82dd558d2ea4d422524c7ddee85e4ea636b1c8f50866c0",
         ".migration/harness/tools/afs-merge": "4dfd42c27fdca9a5ce294e45653549e7cb0ebd46ffe0c08383274236de1a5f6f",
-        ".migration/harness/tools/afs-mutation": "bf31f626fa0497d08eb6075b03c82cd26d72640550bfbc9c95a2c63a1f779e3f",
+        ".migration/harness/tools/afs-mutation": "6d4291a51e68c76968e87ce454fb0d39a139d99d396aa0dd77cc7549c146e81d",
         ".migration/harness/tools/afs-preflight": "7f2ceeb1687d5a4575711f0a141389463a4eea16c3ee118a8667d802e018021c",
         ".migration/harness/tools/afs-refactor-ticket": "3b852894f7deb780301714044d8cae0d77c83a0eecea22c83bb66074da9a4952",
         ".migration/harness/tools/afs-run": "fdfc66e5c193949190d11d5a6065c0af73ee1e5b4babca47d41cd6fd048bbea9",
@@ -1099,7 +1099,7 @@
         ".migration/harness/tools/reconcile_epic.py": "85c9843bcb1704276ad4345220fffd883e76e5295ce1fa21780b99835a71648c",
         ".migration/harness/tools/stack_refresh.py": "6dafe2568a432d2221aa40cfa7e6d84501aea8e026ecb16c526c329c11acc71c",
         ".migration/harness/tools/ticket_guard.py": "91ed12b3d24c8b175ac2dbcd8b3450e685e023c1740f194060addc7f623d8c19",
-        ".migration/harness/tools/understand.py": "1d5622fc82496dbe37ba127f6851dcd8f66d844928c075e687d4b603939a5186",
+        ".migration/harness/tools/understand.py": "c4f3b8f4f13b0ad744dcf530ed96f18105cf985a559de646348651e0a14c6510",
         ".migration/harness/tools/validate.py": "93fa6628a363f8134846299a9f984078cc8230b413ee60ab765c188caea3995b"
       }
     },
