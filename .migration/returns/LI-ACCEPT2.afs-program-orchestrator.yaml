@@ -1,0 +1,23 @@
+role: afs-program-orchestrator
+ticket: LI-ACCEPT2
+issue: martins-vds/ai-factory-synthetic-target#256
+pr: null
+phase: 6
+decisions: []
+dispatched: []
+awaiting_human:
+  - "Compare legacy and target /about and /about/: page text and library details; HEAD on both paths, including Content-Length and no body. Compare target /ui/about/ with the plan's reading-room and Tailwind/daisyUI/htmx decisions, and its library details with legacy."
+next_step: "Request human side-by-side review; do not close the slice without human sign-off."
+acceptance:
+  slice: library-info
+  tickets:
+    total: 14
+    merged: 13
+    open: 1
+    blocked: []
+  report: .migration/evidence/library-info/acceptance.md
+  gates: all-green
+  mutation_score: 0.925
+  coverage_gaps: 0
+  human_check: requested
+  quirk_tickets: []
