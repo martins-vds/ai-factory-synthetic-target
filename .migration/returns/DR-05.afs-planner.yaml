@@ -1,7 +1,7 @@
 role: afs-planner
 ticket: DR-05
 issue: martins-vds/ai-factory-synthetic-target#273
-pr: null
+pr: martins-vds/ai-factory-synthetic-target#276
 plan: "Runner drill; no plan change."
 slices: []
 design_tickets: []
