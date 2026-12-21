@@ -1,7 +1,7 @@
 role: afs-program-orchestrator
 ticket: LI-ACCEPT2
 issue: martins-vds/ai-factory-synthetic-target#256
-pr: null
+pr: martins-vds/ai-factory-synthetic-target#271
 phase: 6
 decisions: []
 dispatched: []
@@ -12,8 +12,8 @@ acceptance:
   slice: library-info
   tickets:
     total: 14
-    merged: 13
-    open: 1
+    merged: 14
+    open: 0
     blocked: []
   report: .migration/evidence/library-info/acceptance.md
   gates: all-green
