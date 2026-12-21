@@ -1,7 +1,7 @@
 role: afs-program-orchestrator
 ticket: LI-ACCEPT2
 issue: martins-vds/ai-factory-synthetic-target#256
-pr: null
+pr: martins-vds/ai-factory-synthetic-target#269
 phase: 6
 decisions: []
 dispatched: []

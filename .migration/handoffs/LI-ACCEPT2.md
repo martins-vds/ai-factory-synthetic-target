@@ -1,5 +1,5 @@
 ## Handoff — afs-program-orchestrator · 2026-12-21T00:11:00Z
-**State:** blocked  ·  **Branch / PR:** local/LI-ACCEPT2 / not yet opened  ·  **Last commit:** 30cdcbb3139a810b30998efdacee2bd51352ac90
+**State:** blocked  ·  **Branch / PR:** local/LI-ACCEPT2 / martins-vds/ai-factory-synthetic-target#269  ·  **Base commit:** 30cdcbb3139a810b30998efdacee2bd51352ac90
 
 ### Done
 - Setup passed; the target history is complete, the migration state validates, runtime and database service checks passed, and the named ticket input exists. See `.migration/evidence/runs/LI-ACCEPT2.md`.
