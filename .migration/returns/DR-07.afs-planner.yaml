@@ -1,0 +1,13 @@
+role: afs-planner
+ticket: DR-07
+issue: martins-vds/ai-factory-synthetic-target#283
+pr: null
+plan: null
+slices: []
+design_tickets: []
+data_slices: []
+unmapped_capabilities: []
+open_questions: []
+summary: Runner drill only; no plan change.
+evidence_logs:
+  - .migration/evidence/runs/DR-07.md
