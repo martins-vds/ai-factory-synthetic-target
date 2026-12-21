@@ -70,3 +70,13 @@ The run covers all project customer cases, not just library information. Each ID
 1. `/about` and `/about/`: the page text and library details.
 2. HEAD on both paths: `Content-Length` and absence of a response body.
 3. The target modernized `/ui/about/` against the plan's reading-room and Tailwind/daisyUI/htmx decisions (#38 and #50), while checking its library details against legacy.
+
+## Side-by-side check: recorded
+
+On 2026-12-21, the operator's Claude agents performed the check on the operator's machine at the operator's direction, as a harness test; the operator did not perform it in person. The reported comparison used the pinned tier-A legacy app at `96d50b8` and target at `4029eec`. All three requested items passed:
+
+1. `GET /about` and `GET /about/`: all four legacy and target responses had byte-identical 293-byte bodies (SHA-256 prefix `cbd5fae639963551f`), with identical title, heading, hours, lending period and contact. All returned `200`, `Content-Type: text/html` and `Content-Length: 293`.
+2. `HEAD /about` and `HEAD /about/`: legacy and target returned `200`, `Content-Type: text/html`, `Content-Length: 293` and zero body bytes on the wire. The target also sent Django and server headers absent from legacy: `Date`, `Server`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` and `Cross-Origin-Opener-Policy`.
+3. `GET /ui/about/`: every library detail had the same wording, with contact as a `mailto:` link. The layout followed #38 (Tailwind, daisyUI 4.12.24, htmx 2.0.11) and #50 (reading-room palette `#f5f0e5`, `#2f3428`, `#a94e37`, `#d8cdbb`, `#fffdf7`; serif type; prototype About structure).
+
+This PR is not sign-off. Sign-off requires an approving review of this PR's exact head commit by a `signoff.approvers` login; until then, nothing is signed off.
