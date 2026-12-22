@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "33748c9ab71afb517ab0303f4dfca0de34804fa0",
-  "installed_at": "2026-12-21T12:38:02Z",
+  "harness_commit": "39288169494cfbfd1da7ce066532074dac6f939e",
+  "installed_at": "2026-12-22T20:39:05Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -120,7 +120,7 @@
       "origin": "menu",
       "install": "harness",
       "files": {
-        ".github/skills/afs-bootstrap/SKILL.md": "81969764fccc0372eb2b02e16fcee9ace0abcb5799825367bab026c18a2dc545"
+        ".github/skills/afs-bootstrap/SKILL.md": "fe43a76aaba2e406b09edbdca3a663c174aab6bcf8c014542346b02e426eefed"
       }
     },
     {
@@ -791,144 +791,172 @@
     {
       "path": ".github/skills/java-docs",
       "kind": "skill",
-      "origin": "stack:java-ee-to-python-django",
+      "origin": "stack:java",
       "install": "upstream",
       "repo": "github/awesome-copilot",
       "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
       "upstream_path": "skills/java-docs",
       "files": {
         ".github/skills/java-docs/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
-        ".github/skills/java-docs/PROVENANCE.md": "fda222ee7a28bd3bf2575b376c13cf3296300b415c9feb7e9ef45b044f9c5637",
+        ".github/skills/java-docs/PROVENANCE.md": "2063f110494ec150a684f93fdce921b4d30f1a021910f3b7138686f8f1555755",
         ".github/skills/java-docs/SKILL.md": "efc6ef95b4af71c8cf1a4f127c06e9f260e314dda81ba1862f140eef09956cec"
       }
     },
     {
       "path": ".github/skills/java-junit",
       "kind": "skill",
-      "origin": "stack:java-ee-to-python-django",
+      "origin": "stack:java",
       "install": "upstream",
       "repo": "github/awesome-copilot",
       "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
       "upstream_path": "skills/java-junit",
       "files": {
         ".github/skills/java-junit/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
-        ".github/skills/java-junit/PROVENANCE.md": "62cc58fa87ac348deef23f7fd6fc1a2da3793f7d62018e6a6f4241e7af58c5cc",
+        ".github/skills/java-junit/PROVENANCE.md": "c36a411a4bc13a2a99e33560d83c3c778778dbff6f92d41ec104845c8cc64e74",
         ".github/skills/java-junit/SKILL.md": "836790283679a14b3e1c78ff2f5f596361f4b8155077355f4afa343a4355c537",
         ".github/skills/java-junit/references/assertj-and-mockito.md": "57ba321cde1b425f9a40ecf377f395d29dce922891f6c54b22f4ccb3e76b7482",
         ".github/skills/java-junit/references/build-setup.md": "97193e9a1fca184a222811c0b9051f842fc8f1502bb7caa31929dbcad868e439"
       }
     },
     {
-      "path": ".github/skills/django-patterns",
-      "kind": "skill",
-      "origin": "stack:java-ee-to-python-django",
-      "install": "upstream",
-      "repo": "affaan-m/everything-claude-code",
-      "commit": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
-      "upstream_path": "skills/django-patterns",
-      "files": {
-        ".github/skills/django-patterns/LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
-        ".github/skills/django-patterns/PROVENANCE.md": "f84708983c7d7871b556ede04fcf51b7deaf41f1271dc5eec877161f71222ce6",
-        ".github/skills/django-patterns/SKILL.md": "14abe2b635054dff872c07d4993057e614b48ac718c0431f1299931be7d69516"
-      }
-    },
-    {
-      "path": ".github/skills/django-security",
-      "kind": "skill",
-      "origin": "stack:java-ee-to-python-django",
-      "install": "upstream",
-      "repo": "affaan-m/everything-claude-code",
-      "commit": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
-      "upstream_path": "skills/django-security",
-      "files": {
-        ".github/skills/django-security/LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
-        ".github/skills/django-security/PROVENANCE.md": "6a3e5522ae3495e1a8d35aa07d092bb597bca8c661c5ee4c24722ce6fcf77dab",
-        ".github/skills/django-security/SKILL.md": "9bee68f0fd5ae193693745c1fdc99b6335d30f9b113aebe171fe3d675cf5ad8e"
-      }
-    },
-    {
-      "path": ".github/skills/django-tdd",
-      "kind": "skill",
-      "origin": "stack:java-ee-to-python-django",
-      "install": "upstream",
-      "repo": "affaan-m/everything-claude-code",
-      "commit": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
-      "upstream_path": "skills/django-tdd",
-      "files": {
-        ".github/skills/django-tdd/LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
-        ".github/skills/django-tdd/PROVENANCE.md": "7d9fa344d38e482347058d3fcf5577be595d208464b471f89824e586233c040e",
-        ".github/skills/django-tdd/SKILL.md": "20bd5378fb9b76b396916daa8781dd45eef6336e5d4b3a46edb0c3e4eefaf074"
-      }
-    },
-    {
-      "path": ".github/skills/django-verification",
-      "kind": "skill",
-      "origin": "stack:java-ee-to-python-django",
-      "install": "upstream",
-      "repo": "affaan-m/everything-claude-code",
-      "commit": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
-      "upstream_path": "skills/django-verification",
-      "files": {
-        ".github/skills/django-verification/LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
-        ".github/skills/django-verification/PROVENANCE.md": "a7a3f5b1d0d6da1a0ca6b1ad0da9ca02e1c98ce3d59fa3b5b215d3528fd00245",
-        ".github/skills/django-verification/SKILL.md": "01d2d2a8382737fefff259fe7624e1928e373a7772e220535dbea128373e81a2"
-      }
-    },
-    {
-      "path": ".github/skills/django-celery",
-      "kind": "skill",
-      "origin": "stack:java-ee-to-python-django",
-      "install": "upstream",
-      "repo": "affaan-m/everything-claude-code",
-      "commit": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
-      "upstream_path": "skills/django-celery",
-      "files": {
-        ".github/skills/django-celery/LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
-        ".github/skills/django-celery/PROVENANCE.md": "bce0cf408dde49b6e8eb9241accd4842d702586c4300d865609b7f7d16e1b83d",
-        ".github/skills/django-celery/SKILL.md": "1f9189ece910eb90a5d2cd520a9a6238ccb89a3e48629ac1ad9b55ec3eb21f88"
-      }
-    },
-    {
       "path": ".github/skills/pytest-coverage",
       "kind": "skill",
-      "origin": "stack:java-ee-to-python-django",
+      "origin": "stack:python",
       "install": "upstream",
       "repo": "github/awesome-copilot",
       "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
       "upstream_path": "skills/pytest-coverage",
       "files": {
         ".github/skills/pytest-coverage/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
-        ".github/skills/pytest-coverage/PROVENANCE.md": "81b5dd1fcca1d315d998570e5c6d2b27286ace30a80786536df19cec7f1a20f0",
+        ".github/skills/pytest-coverage/PROVENANCE.md": "378a4942b2a62744e1d97e0c2620e77ca8bcd01795557c4fecf51fffa2eccdf2",
         ".github/skills/pytest-coverage/SKILL.md": "3778add8809c5aac585ab764090f46e7cfdb009ae3fc9fb308710538627970f9"
       }
     },
     {
       "path": ".github/skills/python-performance-optimization",
       "kind": "skill",
-      "origin": "stack:java-ee-to-python-django",
+      "origin": "stack:python",
       "install": "upstream",
       "repo": "wshobson/agents",
       "commit": "7e2fb559cf4b824b27f1fec49fe88f7511066d26",
       "upstream_path": "plugins/python-development/skills/python-performance-optimization",
       "files": {
         ".github/skills/python-performance-optimization/LICENSE": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
-        ".github/skills/python-performance-optimization/PROVENANCE.md": "7044d6f30c34bbde288582280aa7908b22fdeaeb1b334c5602425b6e414232fb",
+        ".github/skills/python-performance-optimization/PROVENANCE.md": "78a289bf997d98a17ec9d1379c5daee1aaef760a8041c294e84fcfb5ccace331",
         ".github/skills/python-performance-optimization/SKILL.md": "807aa725cc2b46b4d68a11a52e5b345be0449e80b7f4b60c32bfd2c35345afb5",
         ".github/skills/python-performance-optimization/references/advanced-patterns.md": "3109ef651c7591017505aeed1d171fbf9000ee522c1b4dac35f90192974b20f0",
         ".github/skills/python-performance-optimization/references/details.md": "8643031fabcbaf555ae1b4e702f1b5159689a31a4b286280d4df2822c9731281"
       }
     },
     {
+      "path": ".github/skills/django-patterns",
+      "kind": "skill",
+      "origin": "stack:django",
+      "install": "upstream",
+      "repo": "affaan-m/everything-claude-code",
+      "commit": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
+      "upstream_path": "skills/django-patterns",
+      "files": {
+        ".github/skills/django-patterns/LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+        ".github/skills/django-patterns/PROVENANCE.md": "3030d6201ad109e41b38672891b9386cfa3e67564963796bf66a548bac5d501a",
+        ".github/skills/django-patterns/SKILL.md": "14abe2b635054dff872c07d4993057e614b48ac718c0431f1299931be7d69516"
+      }
+    },
+    {
+      "path": ".github/skills/django-security",
+      "kind": "skill",
+      "origin": "stack:django",
+      "install": "upstream",
+      "repo": "affaan-m/everything-claude-code",
+      "commit": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
+      "upstream_path": "skills/django-security",
+      "files": {
+        ".github/skills/django-security/LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+        ".github/skills/django-security/PROVENANCE.md": "6e496264041a13cc2e2a79a154d036c39e9068d602c25db2fd4c2f9b9c95675b",
+        ".github/skills/django-security/SKILL.md": "9bee68f0fd5ae193693745c1fdc99b6335d30f9b113aebe171fe3d675cf5ad8e"
+      }
+    },
+    {
+      "path": ".github/skills/django-tdd",
+      "kind": "skill",
+      "origin": "stack:django",
+      "install": "upstream",
+      "repo": "affaan-m/everything-claude-code",
+      "commit": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
+      "upstream_path": "skills/django-tdd",
+      "files": {
+        ".github/skills/django-tdd/LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+        ".github/skills/django-tdd/PROVENANCE.md": "7ef426ca5ee45d7bfd6ae8ae2ac1f10c1e0dae04a12030740820508997439ad4",
+        ".github/skills/django-tdd/SKILL.md": "20bd5378fb9b76b396916daa8781dd45eef6336e5d4b3a46edb0c3e4eefaf074"
+      }
+    },
+    {
+      "path": ".github/skills/django-verification",
+      "kind": "skill",
+      "origin": "stack:django",
+      "install": "upstream",
+      "repo": "affaan-m/everything-claude-code",
+      "commit": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
+      "upstream_path": "skills/django-verification",
+      "files": {
+        ".github/skills/django-verification/LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+        ".github/skills/django-verification/PROVENANCE.md": "76095457ad3a0d9e1d5c847021787fea678e201603365c85a755d6a02c3caee4",
+        ".github/skills/django-verification/SKILL.md": "01d2d2a8382737fefff259fe7624e1928e373a7772e220535dbea128373e81a2"
+      }
+    },
+    {
+      "path": ".github/skills/django-celery",
+      "kind": "skill",
+      "origin": "stack:django",
+      "install": "upstream",
+      "repo": "affaan-m/everything-claude-code",
+      "commit": "b38be6a7f6350964d59328b52f0624e1d1d552d1",
+      "upstream_path": "skills/django-celery",
+      "files": {
+        ".github/skills/django-celery/LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+        ".github/skills/django-celery/PROVENANCE.md": "76b3f6d4e667b900a31df15143810d173269748ccef0b4c30e8edd112e96d6fd",
+        ".github/skills/django-celery/SKILL.md": "1f9189ece910eb90a5d2cd520a9a6238ccb89a3e48629ac1ad9b55ec3eb21f88"
+      }
+    },
+    {
+      "path": ".github/skills/postgresql-code-review",
+      "kind": "skill",
+      "origin": "stack:postgresql",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/postgresql-code-review",
+      "files": {
+        ".github/skills/postgresql-code-review/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/postgresql-code-review/PROVENANCE.md": "a78ec15c584f1bbfd71c598af278f5835f69976563760f70fa39144d85d21747",
+        ".github/skills/postgresql-code-review/SKILL.md": "5c2f68120440692ae4b030b17e2a3553c1204d63ee871d6d994c6925b1f874cb"
+      }
+    },
+    {
+      "path": ".github/skills/postgresql-optimization",
+      "kind": "skill",
+      "origin": "stack:postgresql",
+      "install": "upstream",
+      "repo": "github/awesome-copilot",
+      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
+      "upstream_path": "skills/postgresql-optimization",
+      "files": {
+        ".github/skills/postgresql-optimization/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+        ".github/skills/postgresql-optimization/PROVENANCE.md": "681e559545ad3583e48a32f2434cbb2276b096efecab09c67ee254ba5b2e5986",
+        ".github/skills/postgresql-optimization/SKILL.md": "9b511a7d706302761a7700cd6b87df9793650fa7f7f3299fe33243fc339e3c9f"
+      }
+    },
+    {
       "path": ".github/skills/reviewing-oracle-to-postgres-migration",
       "kind": "skill",
-      "origin": "stack:java-ee-to-python-django",
+      "origin": "stack:oracle-to-postgres",
       "install": "upstream",
       "repo": "github/awesome-copilot",
       "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
       "upstream_path": "skills/reviewing-oracle-to-postgres-migration",
       "files": {
         ".github/skills/reviewing-oracle-to-postgres-migration/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
-        ".github/skills/reviewing-oracle-to-postgres-migration/PROVENANCE.md": "744957ab6e6425b627da77cfcc683b55fa066681f8c374ac1f11961aff91efd6",
+        ".github/skills/reviewing-oracle-to-postgres-migration/PROVENANCE.md": "c1e3cc886a98417075db4cdb537c4bb83c9b4f8ccb8f3566ac1b5be43b87e465",
         ".github/skills/reviewing-oracle-to-postgres-migration/SKILL.md": "54a4c6b3a31797c3fb9bd2c3fa684bbc5e80751d37585bd20784f9b75af2dbae",
         ".github/skills/reviewing-oracle-to-postgres-migration/references/REFERENCE.md": "8f632e3967e09420d8c4330f4a7f0f92cb0e336d47cf045ce4ccbedc7c1f4a18",
         ".github/skills/reviewing-oracle-to-postgres-migration/references/empty-strings-handling.md": "3a9dd47efaf90423c91a7413948697082c28f3b30ca16677205628e46734702f",
@@ -950,72 +978,44 @@
     {
       "path": ".github/skills/migrating-oracle-to-postgres-stored-procedures",
       "kind": "skill",
-      "origin": "stack:java-ee-to-python-django",
+      "origin": "stack:oracle-to-postgres",
       "install": "upstream",
       "repo": "github/awesome-copilot",
       "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
       "upstream_path": "skills/migrating-oracle-to-postgres-stored-procedures",
       "files": {
         ".github/skills/migrating-oracle-to-postgres-stored-procedures/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
-        ".github/skills/migrating-oracle-to-postgres-stored-procedures/PROVENANCE.md": "834b03d59b9b1ece69ef8a841ed87bdcfae8ce2a46ca18cdc88992e7c3a8bd1f",
+        ".github/skills/migrating-oracle-to-postgres-stored-procedures/PROVENANCE.md": "8228d36451d231c4c1de6b717755307eb6edb6ff7fdfa09ea72fbb0272d94611",
         ".github/skills/migrating-oracle-to-postgres-stored-procedures/SKILL.md": "9e4b7233a4ec43e0581d5511ce07a3d6607cdfb8a36b22f884e72c7b7e69f1a5"
       }
     },
     {
       "path": ".github/skills/planning-oracle-to-postgres-migration-integration-testing",
       "kind": "skill",
-      "origin": "stack:java-ee-to-python-django",
+      "origin": "stack:oracle-to-postgres",
       "install": "upstream",
       "repo": "github/awesome-copilot",
       "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
       "upstream_path": "skills/planning-oracle-to-postgres-migration-integration-testing",
       "files": {
         ".github/skills/planning-oracle-to-postgres-migration-integration-testing/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
-        ".github/skills/planning-oracle-to-postgres-migration-integration-testing/PROVENANCE.md": "b968672abf3868183b606dea0241c82daa5045008c0c201b4b872ed8cf8687e5",
+        ".github/skills/planning-oracle-to-postgres-migration-integration-testing/PROVENANCE.md": "a2c01fb03db6a4708b247d144d3547f599857890f2d01ed8b2ebbe664d476f01",
         ".github/skills/planning-oracle-to-postgres-migration-integration-testing/SKILL.md": "9462c7d627ab958a8c55b7b972b3e187dea779c000350453b6ad04d2260c7696"
       }
     },
     {
       "path": ".github/skills/creating-oracle-to-postgres-migration-bug-report",
       "kind": "skill",
-      "origin": "stack:java-ee-to-python-django",
+      "origin": "stack:oracle-to-postgres",
       "install": "upstream",
       "repo": "github/awesome-copilot",
       "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
       "upstream_path": "skills/creating-oracle-to-postgres-migration-bug-report",
       "files": {
         ".github/skills/creating-oracle-to-postgres-migration-bug-report/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
-        ".github/skills/creating-oracle-to-postgres-migration-bug-report/PROVENANCE.md": "0447788b0990a86a825a8e5f998df50eade5edb2d65471fdfe7a89fccf157793",
+        ".github/skills/creating-oracle-to-postgres-migration-bug-report/PROVENANCE.md": "0a84ff7507c58ee567b83e8a3c323e7f42876f57f422dd194f4c4fbf9b6ca7e8",
         ".github/skills/creating-oracle-to-postgres-migration-bug-report/SKILL.md": "993ffe2426a60038b6917068d52a8784eda3aa90d9894e3e840b3c7f289cbb41",
         ".github/skills/creating-oracle-to-postgres-migration-bug-report/references/BUG-REPORT-TEMPLATE.md": "ea743a9f4e256a3a982521f3910c446096c55e0bf809707e8ba21259f7032fc8"
-      }
-    },
-    {
-      "path": ".github/skills/postgresql-code-review",
-      "kind": "skill",
-      "origin": "stack:java-ee-to-python-django",
-      "install": "upstream",
-      "repo": "github/awesome-copilot",
-      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
-      "upstream_path": "skills/postgresql-code-review",
-      "files": {
-        ".github/skills/postgresql-code-review/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
-        ".github/skills/postgresql-code-review/PROVENANCE.md": "10c1b5135a28cd8caeca452731350ea89bd9a50cecedbd689b52ca65292f677d",
-        ".github/skills/postgresql-code-review/SKILL.md": "5c2f68120440692ae4b030b17e2a3553c1204d63ee871d6d994c6925b1f874cb"
-      }
-    },
-    {
-      "path": ".github/skills/postgresql-optimization",
-      "kind": "skill",
-      "origin": "stack:java-ee-to-python-django",
-      "install": "upstream",
-      "repo": "github/awesome-copilot",
-      "commit": "5269f7ea2d6c3a9bfda5ed878b6726cf509121fd",
-      "upstream_path": "skills/postgresql-optimization",
-      "files": {
-        ".github/skills/postgresql-optimization/LICENSE": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
-        ".github/skills/postgresql-optimization/PROVENANCE.md": "281c05aa1efe569f817e8313ab118f321c77d75cd076b14a87468242a50c40fd",
-        ".github/skills/postgresql-optimization/SKILL.md": "9b511a7d706302761a7700cd6b87df9793650fa7f7f3299fe33243fc339e3c9f"
       }
     },
     {
