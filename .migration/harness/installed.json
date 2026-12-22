@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "39288169494cfbfd1da7ce066532074dac6f939e",
-  "installed_at": "2026-12-22T20:39:05Z",
+  "harness_commit": "2680c34bf8e80496df058dd881348ace1e19418d",
+  "installed_at": "2026-12-22T23:53:40Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -42,7 +42,7 @@
       "path": ".github/agents/afs-program-orchestrator.agent.md",
       "kind": "agent",
       "files": {
-        ".github/agents/afs-program-orchestrator.agent.md": "435e3b65b66af33fcd3ae58efb9bdcd73c5e0ae013e8d4b7fcd683f03a9ac77a"
+        ".github/agents/afs-program-orchestrator.agent.md": "53d49155960e8f647920e3810d74b60116f9a867263a91690947c50e7748135d"
       }
     },
     {
@@ -120,7 +120,16 @@
       "origin": "menu",
       "install": "harness",
       "files": {
-        ".github/skills/afs-bootstrap/SKILL.md": "fe43a76aaba2e406b09edbdca3a663c174aab6bcf8c014542346b02e426eefed"
+        ".github/skills/afs-bootstrap/SKILL.md": "4a3de3587644fefbd18c1142f6d8e6f629371c371d8ed21bab7117c23d049b6d"
+      }
+    },
+    {
+      "path": ".github/skills/afs-stack-onboarding",
+      "kind": "skill",
+      "origin": "menu",
+      "install": "harness",
+      "files": {
+        ".github/skills/afs-stack-onboarding/SKILL.md": "8a5747c514295021b1cc0ccfe0366b0ddee9d0eaaab4ea402185780ad8a3a02c"
       }
     },
     {
@@ -1051,16 +1060,16 @@
         ".migration/harness/tools/afs-flaky": "0f5a1956a927c4c92539c8e344c305253e21c2d600fda1da9a8b88124c846251",
         ".migration/harness/tools/afs-gates": "b1e7d1f0210175732f82dd558d2ea4d422524c7ddee85e4ea636b1c8f50866c0",
         ".migration/harness/tools/afs-merge": "4dfd42c27fdca9a5ce294e45653549e7cb0ebd46ffe0c08383274236de1a5f6f",
-        ".migration/harness/tools/afs-mutation": "6d4291a51e68c76968e87ce454fb0d39a139d99d396aa0dd77cc7549c146e81d",
+        ".migration/harness/tools/afs-mutation": "dd9287ce53fbd87c4bd57ce3a3ba3ae20c9b73311919d703cca007789c472c47",
         ".migration/harness/tools/afs-preflight": "7f2ceeb1687d5a4575711f0a141389463a4eea16c3ee118a8667d802e018021c",
         ".migration/harness/tools/afs-refactor-ticket": "3b852894f7deb780301714044d8cae0d77c83a0eecea22c83bb66074da9a4952",
         ".migration/harness/tools/afs-run": "fdfc66e5c193949190d11d5a6065c0af73ee1e5b4babca47d41cd6fd048bbea9",
         ".migration/harness/tools/afs-services": "be035fced875606e0136fb95b3fa1e84496342bfa0538b4671cefd7c2941658c",
-        ".migration/harness/tools/afs-session-setup": "86e50a0171bb7500a60de6e9868eee425bd941aa9edcac9fb6e19ac061767ab4",
+        ".migration/harness/tools/afs-session-setup": "fe92f064de90ebeb4218ac10f42d6005a8f5f095c5c5a781862f24c2809eeb2a",
         ".migration/harness/tools/afs-source-copy": "957e9acb198e788f0bd29131011cfc33f0711c02856057ecc71603b2f7f99938",
         ".migration/harness/tools/afs-spec": "215fa518cb259a18b0730d1d7066113d66fae94a65a0bfb39947ff117c7b1693",
         ".migration/harness/tools/afs-test-health": "cf57249cfe79ad5926c05352a4319dce2f8a32fc5d6f214258f9e07bdad2649e",
-        ".migration/harness/tools/afs-understand": "1ffe2c6f35396b2d1f5184299eb23dca0cad373b338342bd5bbf0d51f588b858",
+        ".migration/harness/tools/afs-understand": "0853997b4438b1d11b90b4096905f5d178e3918c034721241ef9d24579368020",
         ".migration/harness/tools/afs-worker": "c990dbe36e1f86fc798ead9f1e43d83065d47831fb8499de1edc546358f371d2",
         ".migration/harness/tools/afs_sockets.py": "d9f8a91654e9cb3634e07f435451466a6489322ece837a2113f574f6a5182044",
         ".migration/harness/tools/afs_spec_django.py": "8f322ef1a17ebe68a85dad257f1b6f081a5a2a3482ab3325641340ab479388c7",
@@ -1073,12 +1082,12 @@
         ".migration/harness/tools/check_graph_fresh.py": "2e1e08815f7685c3b726046be2c050b84be025aff26f7ea64fcf20b01b7d33a5",
         ".migration/harness/tools/check_inputs.py": "259980ead972d51fa2dbc8946e6079a5391e461f0060be4ee056747fecf77540",
         ".migration/harness/tools/check_installed.py": "6f95e854ed5513ab5e7c0596898a9ae27f77a7413ba525faf8152e372bfe6c42",
-        ".migration/harness/tools/check_layers.py": "347b5af292d8b8abf69bf7d7bf134a6837b2f5d304cc3a4a6192c1ca0c9373d0",
+        ".migration/harness/tools/check_layers.py": "d32bebb2a541cc0e833ed98d214721cc40b6174b0eb6f11f3d1e88b36e9e615b",
         ".migration/harness/tools/check_plan.py": "f6ab7b2ec290f601787ae898fe225688c72b1580660c384cf5a399c15720c2b7",
         ".migration/harness/tools/check_pr_hygiene.py": "57523ecf1a2a86157d15b31129bd5636ac2f01b20070146c049740f767be4a9b",
         ".migration/harness/tools/check_recordings.py": "580fd546d2907e7186c3bd19eea35b21f9af3491c5b6c4a03d02c88fc113c53e",
         ".migration/harness/tools/check_return_contract.py": "43b523d5f74c42fcc2ed42d6fc7de0c1f42f7ce77c286d4ba2b5f23e3013f3e7",
-        ".migration/harness/tools/check_runtime.py": "e8c176c22d0ae05459004e033505f23f68e3f1ac875e47745aefd353dd17b62b",
+        ".migration/harness/tools/check_runtime.py": "d65135688efeb308f97dd4a14ee9fc681d477ea4b110d62e1e9020a2afe71513",
         ".migration/harness/tools/check_signoff.py": "56300288e119c384a1b47a7bb021ed76f3c13039d1376c614d0f66235130f55a",
         ".migration/harness/tools/check_slice_returns.py": "008236856d6aa2501fbc07f16bbab5e3b672338cb10f296076c18b8f455a360a",
         ".migration/harness/tools/check_stack_base.py": "8b7430f4241b0409581d82cca1ccc3505d1e998bff0b8d09ffe3ccb6bf92b66d",
@@ -1089,15 +1098,18 @@
         ".migration/harness/tools/data_reconcile.py": "71b7dda59b5a173834d81a5c0bfe525df6ec7d818217bf2b4921cf508f34c97d",
         ".migration/harness/tools/data_snapshot.py": "604805726b8b8d88c7bab543490b921e4e56fe5d69b86ad71af88c96318bfda2",
         ".migration/harness/tools/drills.json": "65443aa85a0ee87aa529e2fe83fe67b5256da87e985f055f00f1180e69271f0e",
-        ".migration/harness/tools/enrich_graph.py": "225e9c07ccf3af16795f6fe680fdc03c14c6be251dba5008762b0fb90cb96238",
+        ".migration/harness/tools/enrich_graph.py": "ffaa17546d250d9570a095581b7d52f5544eb60ac6c4dedcfe7460c421fe350b",
         ".migration/harness/tools/extract_slice.py": "80199267a5a100fd40b2ffd383aa4977bb3a2c9ad75641ecfac66442013a3f98",
         ".migration/harness/tools/fog_rewalk.py": "338a300383b107bd3942f94989a90d9b4bd9a137c639c9b7fb4ce1d92f6ba596",
-        ".migration/harness/tools/graph_gate.py": "9db9eb68bbc496bc91b608a071048e15eee060dd48320448d41e6f914f62f0ee",
+        ".migration/harness/tools/graph_gate.py": "7c685b679e00e2905274fbb33f37e41c0f3e6223e8179af2b60e4cbd16e3510e",
+        ".migration/harness/tools/graph_rules.py": "3b8ea0445559c6b430ab0238cc5d9a54d3b17b3e506c6ca24dd25d54b7139489",
         ".migration/harness/tools/harness_coverage.py": "85d89cdb78fda259af762bb8b59ad60aa3ec9f1a7ba5fffead8e7e27e67b2d8e",
         ".migration/harness/tools/java/JdbcSnapshot.java": "7b234d7904fd49627577668d817dc1e03070874dca3d647acba10906ca8cd845",
         ".migration/harness/tools/locks/graphify.lock": "b35f4b6582c646f729a61a872aed163322e44847c2320afec965416f1d4aa21a",
         ".migration/harness/tools/preserve_graph.py": "04d033c67e7fcdf56122a8016aaad99a998769d38e26dc2d9252a40dc529581f",
         ".migration/harness/tools/reconcile_epic.py": "85c9843bcb1704276ad4345220fffd883e76e5295ce1fa21780b99835a71648c",
+        ".migration/harness/tools/stack_gaps.py": "684e3c76249b71348159d0138c307ef0a99d89d3a20ec42a139caeef6da4594a",
+        ".migration/harness/tools/stack_packs.py": "f0a506d59c03e450e2f1bf0526ff60cd8229f317b4c88664dc30f8cfd1b58083",
         ".migration/harness/tools/stack_refresh.py": "6dafe2568a432d2221aa40cfa7e6d84501aea8e026ecb16c526c329c11acc71c",
         ".migration/harness/tools/ticket_guard.py": "02230ed17760e2099e3bc6b84eb3894e16d050378bdabcc10b66399d8920facc",
         ".migration/harness/tools/understand.py": "c4f3b8f4f13b0ad744dcf530ed96f18105cf985a559de646348651e0a14c6510",
@@ -1108,14 +1120,14 @@
       "path": ".migration/harness/session-setup.json",
       "kind": "pins",
       "files": {
-        ".migration/harness/session-setup.json": "33d4c727df0dc4b7ef7cef5e1d499e2342d10809182d7504107fc80c115f7c0e"
+        ".migration/harness/session-setup.json": "db5df98c260710350a148be9679117484cd3ddc1f9871811ff684e15bad92422"
       }
     },
     {
       "path": ".migration/harness/schemas",
       "kind": "schemas",
       "files": {
-        ".migration/harness/schemas/capabilities.schema.json": "0bfa043af69da8ccb6f7146b3d3e80c55c7c7e6c79b83baa04e4406fbc5461c5",
+        ".migration/harness/schemas/capabilities.schema.json": "efe9321f5cc5183b31ac9c153be3398f19f77d94cf9ea6cfb1e9d771047e5923",
         ".migration/harness/schemas/ledger-entry.schema.json": "a7db1d30bc9cd2bfb805318a88b73cd43296ae1d0ae56604ba17bbdf99c474f6",
         ".migration/harness/schemas/plan-tickets.schema.json": "3b7b8259a0c7900120767349d536ff70c5179a0a171fadb4bf7b85fde1155e67",
         ".migration/harness/schemas/profile.schema.json": "e048ce229821cc1eb16b44cdf94818ad6b9e36c36bb616613bb655c971e4df6a",
