@@ -1,4 +1,4 @@
-Django==5.2.19
+Django==5.2.20
 coverage==7.17.2
 lizard==1.25.1
 mutmut==2.5.1
