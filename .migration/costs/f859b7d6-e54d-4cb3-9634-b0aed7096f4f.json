@@ -1,0 +1,358 @@
+{
+  "activity": [
+    {
+      "at": "2026-12-21T07:56:49.901Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-21T07:56:51.703Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-21T07:56:55.407Z",
+      "detail": "rtk git rev-parse --is-shallow-repository && rtk git status --short --branch && rtk --version",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-21T07:56:55.408Z",
+      "detail": "rtk bypass python .migration/harness/tools/check_runtime.py",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-21T07:56:55.409Z",
+      "detail": "rtk bypass python .migration/harness/tools/check_inputs.py --help",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-21T07:56:59.992Z",
+      "detail": "rtk bypass python .migration/harness/tools/validate.py .migration",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-21T07:56:59.993Z",
+      "detail": "rtk bypass python .migration/harness/tools/check_inputs.py --ignore .migration/evidence/runs/DR-10.md --ignore .migratio\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-21T07:56:59.994Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket DR-10 --name setup-probe -- true",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-21T07:57:08.973Z",
+      "detail": "/home/vinima/actions-runner/_work/_temp/afs-work/martins-vds__ai-factory-synthetic-target/DR-10-20261221T075626/.migrati\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-21T07:57:11.646Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket DR-10 --name wait -- sleep 600",
+      "tool": "bash"
+    }
+  ],
+  "activity_truncated": 0,
+  "agent": "afs-planner",
+  "branch": "local/DR-10",
+  "diagnostics": {
+    "data_keys": {
+      "abort": [
+        "reason"
+      ],
+      "assistant.message": [
+        "apiCallId",
+        "content",
+        "encryptedContent",
+        "interactionId",
+        "messageId",
+        "model",
+        "originatingMessageId",
+        "phase",
+        "providerId",
+        "reasoningBlocks",
+        "reasoningOpaque",
+        "reasoningText",
+        "rte",
+        "serverTools",
+        "toolRequests",
+        "turnId"
+      ],
+      "assistant.turn_end": [
+        "turnId"
+      ],
+      "assistant.turn_start": [
+        "interactionId",
+        "turnId"
+      ],
+      "hook.end": [
+        "hookInvocationId",
+        "hookType",
+        "success"
+      ],
+      "hook.start": [
+        "hookInvocationId",
+        "hookType",
+        "input"
+      ],
+      "session.auto_mode_resolved": [
+        "availableModels",
+        "candidateModels",
+        "categoryScores",
+        "chosenModel",
+        "endToEndLatencyMs",
+        "fallback",
+        "hasImage",
+        "routingMethod",
+        "selectionReason"
+      ],
+      "session.info": [
+        "infoType",
+        "message"
+      ],
+      "session.model_change": [
+        "contextTier",
+        "newModel",
+        "previousModel",
+        "reasoningEffort",
+        "source"
+      ],
+      "session.shutdown": [
+        "accountingSnapshot",
+        "agentMetrics",
+        "codeChanges",
+        "conversationTokens",
+        "currentModel",
+        "currentTokens",
+        "eventsFileSizeBytes",
+        "modelMetrics",
+        "providerModelMetrics",
+        "sessionStartTime",
+        "shutdownType",
+        "systemTokens",
+        "tokenDetails",
+        "toolDefinitionsTokens",
+        "totalApiDurationMs",
+        "totalNanoAiu",
+        "totalPremiumRequests",
+        "usageAccountingWatermarks"
+      ],
+      "session.start": [
+        "alreadyInUse",
+        "autoTier",
+        "autoTierManaged",
+        "context",
+        "contextTier",
+        "copilotVersion",
+        "producer",
+        "remoteSteerable",
+        "selectedModel",
+        "sessionId",
+        "startTime",
+        "version"
+      ],
+      "session.usage_checkpoint": [
+        "accountingSnapshot",
+        "modelCacheState",
+        "promptCacheBreakState",
+        "providerModelMetrics",
+        "totalNanoAiu",
+        "totalPremiumRequests",
+        "usageAccountingWatermarks"
+      ],
+      "session.usage_record": [
+        "usage"
+      ],
+      "skill.context_delivered_ref": [
+        "contentId",
+        "interactionId",
+        "prefix",
+        "source",
+        "suffix"
+      ],
+      "skill.invoked": [
+        "allowedTools",
+        "content",
+        "description",
+        "invokedAtTurn",
+        "model",
+        "name",
+        "path",
+        "pluginName",
+        "pluginVersion",
+        "source",
+        "trigger"
+      ],
+      "subagent.selected": [
+        "agentDisplayName",
+        "agentName",
+        "tools"
+      ],
+      "system.message": [
+        "content",
+        "interactionId",
+        "metadata",
+        "role"
+      ],
+      "tool.execution_complete": [
+        "interactionId",
+        "model",
+        "result",
+        "rte",
+        "shellExecution",
+        "success",
+        "toolCallId",
+        "toolTelemetry",
+        "turnId"
+      ],
+      "tool.execution_start": [
+        "arguments",
+        "model",
+        "shellToolInfo",
+        "toolCallId",
+        "toolName",
+        "toolTitle",
+        "turnId"
+      ],
+      "user.message": [
+        "content",
+        "delivery",
+        "interactionId",
+        "messageId",
+        "parentAgentTaskId",
+        "supportedNativeDocumentMimeTypes",
+        "transformedContent",
+        "turnId"
+      ]
+    },
+    "event_types": {
+      "abort": 1,
+      "assistant.message": 6,
+      "assistant.turn_end": 6,
+      "assistant.turn_start": 6,
+      "hook.end": 7,
+      "hook.start": 7,
+      "session.auto_mode_resolved": 1,
+      "session.info": 1,
+      "session.model_change": 1,
+      "session.shutdown": 1,
+      "session.start": 1,
+      "session.usage_checkpoint": 1,
+      "session.usage_record": 6,
+      "skill.context_delivered_ref": 2,
+      "skill.invoked": 2,
+      "subagent.selected": 1,
+      "system.message": 1,
+      "tool.execution_complete": 9,
+      "tool.execution_start": 10,
+      "user.message": 1
+    },
+    "events": 71,
+    "usage_fields": [
+      "accountingSnapshot",
+      "agentMetrics",
+      "codeChanges",
+      "conversationTokens",
+      "currentModel",
+      "currentTokens",
+      "eventsFileSizeBytes",
+      "modelMetrics",
+      "providerModelMetrics",
+      "sessionStartTime",
+      "shutdownType",
+      "systemTokens",
+      "tokenDetails",
+      "toolDefinitionsTokens",
+      "totalApiDurationMs",
+      "totalNanoAiu",
+      "totalPremiumRequests",
+      "usage",
+      "usageAccountingWatermarks"
+    ]
+  },
+  "ended_at": "2026-12-21T07:59:15.934+00:00",
+  "event": "stopped",
+  "harness_tools": [
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-run"
+    },
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "check_inputs.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "check_plan.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "check_runtime.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "validate.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-cost-hook"
+    }
+  ],
+  "log": "session-state/f859b7d6-e54d-4cb3-9634-b0aed7096f4f/events.jsonl",
+  "models": {
+    "gpt-6.1-terra": {
+      "cache_read": 124501,
+      "cache_write": 26994,
+      "input": 151513,
+      "output": 811,
+      "reasoning": 243,
+      "requests": 6
+    }
+  },
+  "prompt_head": null,
+  "recorded_at": "2026-12-21T07:59:15+00:00",
+  "schema": "afs-cost/1",
+  "session_id": "f859b7d6-e54d-4cb3-9634-b0aed7096f4f",
+  "shutdown_wait_s": 0.0,
+  "skills_invoked": [
+    {
+      "count": 1,
+      "skill": "afs-migration-contract"
+    },
+    {
+      "count": 1,
+      "skill": "afs-setup-check"
+    }
+  ],
+  "started_at": "2026-12-21T07:56:44.067Z",
+  "stopped_at": "2026-12-21T07:59:15.934+00:00",
+  "surface": "coding-agent",
+  "tool_counts": {
+    "bash": 7,
+    "skill": 2,
+    "view": 1
+  },
+  "totalApiDurationMs": 19668,
+  "totalPremiumRequests": 1,
+  "usage_checkpoint": {
+    "credits": 3.9636,
+    "nano_aiu": 3963649500,
+    "premium_requests": 1,
+    "source": "session.usage_checkpoint (undocumented)",
+    "verified": false
+  },
+  "usage_records": {
+    "credits": 3.9636,
+    "nano_aiu": 3963649500,
+    "records": 6,
+    "source": "session.usage_record (undocumented)",
+    "status": [
+      "complete"
+    ],
+    "verified": false
+  },
+  "usage_source": "session.shutdown.modelMetrics"
+}
