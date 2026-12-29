@@ -1,0 +1,500 @@
+{
+  "activity": [
+    {
+      "at": "2026-12-21T02:11:50.862Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-21T02:11:51.985Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-21T02:11:53.936Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-21T02:11:57.554Z",
+      "detail": "rtk bypass git rev-parse --is-shallow-repository && rtk git status -sb && rtk bypass git branch --show-current && rtk by\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-21T02:11:57.554Z",
+      "detail": "rtk bypass python .migration/harness/tools/check_runtime.py && rtk bypass python .migration/harness/tools/check_inputs.p\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-21T02:11:57.554Z",
+      "detail": "/home/vinima/actions-runner/_work/_temp/afs-work/martins-vds__ai-factory-synthetic-target/DR-05-20261221T021122/.migrati\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-21T02:12:01.714Z",
+      "detail": "rtk bypass python .migration/harness/tools/validate.py .migration",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-21T02:12:01.714Z",
+      "detail": "rtk bypass python .migration/harness/tools/check_inputs.py --text 'Run `python .migration/harness/tools/afs-preflight` t\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-21T02:12:01.714Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket DR-05 --name setup-probe -- true",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-21T02:12:10.486Z",
+      "detail": "rtk bypass .migration/harness/tools/afs-run --ticket DR-05 --name preflight -- python .migration/harness/tools/afs-prefl\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-21T02:12:10.486Z",
+      "detail": "rtk bypass python .migration/harness/tools/check_inputs.py --text 'Run `.migration/harness/tools/afs-preflight`. Create \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-21T02:12:10.486Z",
+      "detail": "rtk bypass gh issue view 273 --json title,body,url,state",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-21T02:12:22.171Z",
+      "detail": ".migration/returns/*afs-planner.yaml",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-21T02:12:22.172Z",
+      "detail": "/home/vinima/actions-runner/_work/_temp/afs-work/martins-vds__ai-factory-synthetic-target/DR-05-20261221T021122/.migrati\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-21T02:12:22.172Z",
+      "detail": "/home/vinima/actions-runner/_work/_temp/afs-work/martins-vds__ai-factory-synthetic-target/DR-05-20261221T021122/.migrati\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-21T02:12:22.172Z",
+      "detail": "rtk git status -sb && rtk bypass gh pr list --head local/DR-05 --base main --state all --json number,url,state",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-21T02:12:26.389Z",
+      "detail": "/home/vinima/actions-runner/_work/_temp/afs-work/martins-vds__ai-factory-synthetic-target/DR-05-20261221T021122/.migrati\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-21T02:12:26.389Z",
+      "detail": "/home/vinima/actions-runner/_work/_temp/afs-work/martins-vds__ai-factory-synthetic-target/DR-05-20261221T021122/.migrati\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-21T02:12:26.389Z",
+      "detail": "afs-planner|unmapped_capabilities|open_questions|\"pr\"|\"plan\"",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-21T02:12:29.345Z",
+      "detail": "/home/vinima/actions-runner/_work/_temp/afs-work/martins-vds__ai-factory-synthetic-target/DR-05-20261221T021122/.migrati\u2026",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-21T02:12:32.042Z",
+      "detail": "\\bplan\\b|\\bpr\\b|evidence_logs",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-21T02:12:36.411Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-21T02:12:39.476Z",
+      "detail": "rtk git add .migration/evidence/runs/DR-05.md .migration/returns/DR-05.afs-planner.yaml && rtk git commit -m 'Record DR-\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-21T02:12:43.971Z",
+      "detail": "rtk bypass gh pr create --base main --head local/DR-05 --title 'DR-05: self-hosted runner drill' --body 'Runner drill fo\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-21T02:12:48.244Z",
+      "detail": "rtk bypass gh auth status",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-21T02:12:48.244Z",
+      "detail": "rtk bypass gh pr list --head local/DR-05 --base main --state all --json number,url,state && rtk git status -sb",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-21T02:12:52.326Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-21T02:12:55.369Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-21T02:12:56.801Z",
+      "detail": "rtk bypass python .migration/harness/tools/validate.py .migration",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-21T02:13:03.236Z",
+      "detail": "rtk git add .migration/returns/DR-05.afs-planner.yaml && rtk git commit -m 'Record DR-05 pull request permission blocker\u2026",
+      "tool": "bash"
+    }
+  ],
+  "activity_truncated": 0,
+  "agent": "afs-planner",
+  "branch": "local/DR-05",
+  "diagnostics": {
+    "data_keys": {
+      "assistant.message": [
+        "apiCallId",
+        "chunkCount",
+        "chunkIndex",
+        "content",
+        "interactionId",
+        "messageId",
+        "model",
+        "originatingMessageId",
+        "outputTokens",
+        "phase",
+        "providerId",
+        "reasoningBlocks",
+        "reasoningOpaque",
+        "reasoningText",
+        "rte",
+        "serverTools",
+        "toolRequests",
+        "turnId"
+      ],
+      "assistant.turn_end": [
+        "turnId"
+      ],
+      "assistant.turn_start": [
+        "agentMode",
+        "interactionId",
+        "turnId"
+      ],
+      "hook.end": [
+        "hookInvocationId",
+        "hookType",
+        "success"
+      ],
+      "hook.start": [
+        "hookInvocationId",
+        "hookType",
+        "input"
+      ],
+      "instruction.update": [
+        "authority",
+        "boundary",
+        "content",
+        "fallback",
+        "lifetime",
+        "name"
+      ],
+      "session.auto_mode_resolved": [
+        "autoTier",
+        "availableModels",
+        "candidateModels",
+        "categoryScores",
+        "chosenModel",
+        "endToEndLatencyMs",
+        "fallback",
+        "hasImage",
+        "routingMethod",
+        "selectionReason"
+      ],
+      "session.context_changed": [
+        "branch",
+        "cwd",
+        "gitRoot",
+        "headCommit",
+        "hostType",
+        "repository",
+        "repositoryHost"
+      ],
+      "session.info": [
+        "infoType",
+        "message"
+      ],
+      "session.model_change": [
+        "contextTier",
+        "managedModelControls",
+        "newModel",
+        "previousModel",
+        "providerRouting",
+        "reasoningEffort",
+        "source"
+      ],
+      "session.permission_grants_recorded": [
+        "urlsRevoked"
+      ],
+      "session.shutdown": [
+        "accountingSnapshot",
+        "agentInvocationCounts",
+        "agentMetrics",
+        "codeChanges",
+        "conversationTokens",
+        "currentModel",
+        "currentTokens",
+        "eventsFileSizeBytes",
+        "modelMetrics",
+        "providerModelMetrics",
+        "sessionStartTime",
+        "shutdownType",
+        "systemTokens",
+        "tokenDetails",
+        "toolDefinitionsTokens",
+        "totalApiDurationMs",
+        "totalNanoAiu",
+        "totalPremiumRequests",
+        "usageAccountingWatermarks"
+      ],
+      "session.start": [
+        "alreadyInUse",
+        "autoTier",
+        "context",
+        "contextTier",
+        "copilotVersion",
+        "managedModelControls",
+        "producer",
+        "providerRouting",
+        "remoteSteerable",
+        "selectedModel",
+        "sessionId",
+        "startTime",
+        "version"
+      ],
+      "session.tool_baseline": [
+        "model",
+        "surface",
+        "tools"
+      ],
+      "session.usage_checkpoint": [
+        "modelCacheState",
+        "promptCacheBreakState",
+        "totalNanoAiu",
+        "totalPremiumRequests"
+      ],
+      "session.usage_record": [
+        "apiCallIdFromUsageId",
+        "usage"
+      ],
+      "skill.context_delivered_ref": [
+        "contentId",
+        "interactionId",
+        "prefix",
+        "source",
+        "suffix"
+      ],
+      "skill.invoked": [
+        "allowedTools",
+        "content",
+        "description",
+        "invokedAtTurn",
+        "model",
+        "name",
+        "path",
+        "source",
+        "trigger"
+      ],
+      "subagent.selected": [
+        "agentDisplayName",
+        "agentName",
+        "tools"
+      ],
+      "system.message": [
+        "content",
+        "interactionId",
+        "metadata",
+        "role"
+      ],
+      "tool.execution_complete": [
+        "fileEdits",
+        "interactionId",
+        "model",
+        "result",
+        "rte",
+        "sandboxEnforcement",
+        "shellExecution",
+        "success",
+        "toolCallId",
+        "toolTelemetry",
+        "turnId"
+      ],
+      "tool.execution_start": [
+        "arguments",
+        "model",
+        "shellToolInfo",
+        "toolCallId",
+        "toolName",
+        "toolTitle",
+        "turnId"
+      ],
+      "user.message": [
+        "content",
+        "delivery",
+        "hasSubmittedTask",
+        "interactionId",
+        "messageId",
+        "parentAgentTaskId",
+        "responsesReasoning",
+        "supportedNativeDocumentMimeTypes",
+        "transformedContent",
+        "turnId"
+      ]
+    },
+    "event_types": {
+      "assistant.message": 23,
+      "assistant.turn_end": 19,
+      "assistant.turn_start": 19,
+      "hook.end": 20,
+      "hook.start": 20,
+      "instruction.update": 2,
+      "session.auto_mode_resolved": 1,
+      "session.context_changed": 1,
+      "session.info": 1,
+      "session.model_change": 1,
+      "session.permission_grants_recorded": 1,
+      "session.shutdown": 1,
+      "session.start": 1,
+      "session.tool_baseline": 1,
+      "session.usage_checkpoint": 1,
+      "session.usage_record": 19,
+      "skill.context_delivered_ref": 4,
+      "skill.invoked": 4,
+      "subagent.selected": 1,
+      "system.message": 1,
+      "tool.execution_complete": 30,
+      "tool.execution_start": 30,
+      "user.message": 1
+    },
+    "events": 202,
+    "usage_fields": [
+      "accountingSnapshot",
+      "agentInvocationCounts",
+      "agentMetrics",
+      "apiCallIdFromUsageId",
+      "codeChanges",
+      "conversationTokens",
+      "currentModel",
+      "currentTokens",
+      "eventsFileSizeBytes",
+      "modelMetrics",
+      "providerModelMetrics",
+      "sessionStartTime",
+      "shutdownType",
+      "systemTokens",
+      "tokenDetails",
+      "toolDefinitionsTokens",
+      "totalApiDurationMs",
+      "totalNanoAiu",
+      "totalPremiumRequests",
+      "usage",
+      "usageAccountingWatermarks"
+    ]
+  },
+  "ended_at": "2026-12-21T02:33:01.197+00:00",
+  "event": "stopped",
+  "harness_tools": [
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "afs-run"
+    },
+    {
+      "count": 3,
+      "exit": 0,
+      "tool": "check_inputs.py"
+    },
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "check_plan.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "check_runtime.py"
+    },
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "validate.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-cost-hook"
+    }
+  ],
+  "log": "session-state/e0237b13-2242-4f7f-8c08-ca30ad386663/events.jsonl",
+  "models": {
+    "gpt-6.1-terra": {
+      "cache_read": 568653,
+      "cache_write": 35952,
+      "input": 604662,
+      "output": 2942,
+      "reasoning": 716,
+      "requests": 19
+    }
+  },
+  "prompt_head": null,
+  "recorded_at": "2026-12-21T02:33:01+00:00",
+  "schema": "afs-cost/1",
+  "session_id": "e0237b13-2242-4f7f-8c08-ca30ad386663",
+  "shutdown_wait_s": 0.0,
+  "skills_invoked": [
+    {
+      "count": 1,
+      "skill": "afs-evidence"
+    },
+    {
+      "count": 1,
+      "skill": "afs-handoff"
+    },
+    {
+      "count": 1,
+      "skill": "afs-migration-contract"
+    },
+    {
+      "count": 1,
+      "skill": "afs-setup-check"
+    }
+  ],
+  "started_at": "2026-12-21T02:11:45.972Z",
+  "stopped_at": "2026-12-21T02:33:01.197+00:00",
+  "surface": "coding-agent",
+  "tool_counts": {
+    "apply_patch": 2,
+    "bash": 15,
+    "glob": 1,
+    "rg": 2,
+    "skill": 4,
+    "view": 6
+  },
+  "totalApiDurationMs": 53556,
+  "totalPremiumRequests": 1,
+  "usage_checkpoint": {
+    "credits": 6.1698,
+    "nano_aiu": 6169775500,
+    "premium_requests": 1,
+    "source": "session.usage_checkpoint (undocumented)",
+    "verified": false
+  },
+  "usage_records": {
+    "credits": 6.1698,
+    "nano_aiu": 6169775500,
+    "records": 19,
+    "source": "session.usage_record (undocumented)",
+    "status": [
+      "complete"
+    ],
+    "verified": false
+  },
+  "usage_source": "session.shutdown.modelMetrics"
+}
