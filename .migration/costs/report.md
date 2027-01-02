@@ -18,12 +18,20 @@ per-ticket credits are **estimates**: a day's agent credits shared by output tok
 | 2026-11-23 | 4 | 0 | n/a | n/a | n/a |
 | 2026-11-24 | 7 | 0 | n/a | n/a | n/a |
 | 2026-11-25 | 2 | 0 | n/a | n/a | n/a |
-| 2026-12-20 | 11 | 152,623 | n/a | n/a | n/a |
+| 2026-12-20 | 13 | 172,440 | n/a | n/a | n/a |
+| 2026-12-21 | 11 | 59,089 | n/a | n/a | n/a |
 
 ## By ticket (estimated)
 
 | Ticket | Sessions | Output tokens | Est. credits | Est. USD |
 |---|---:|---:|---:|---:|
+| DR-04 | 1 | 1,040 | 0 | $0.00 |
+| DR-05 | 2 | 6,237 | 0 | $0.00 |
+| DR-06 | 1 | 2,895 | 0 | $0.00 |
+| DR-07 | 1 | 2,371 | 0 | $0.00 |
+| DR-08 | 1 | 2,794 | 0 | $0.00 |
+| DR-09 | 1 | 3,126 | 0 | $0.00 |
+| DR-10 | 1 | 811 | 0 | $0.00 |
 | HM-01 | 1 | 0 | 0 | $0.00 |
 | HM-02 | 1 | 0 | 0 | $0.00 |
 | HM-03 | 1 | 0 | 0 | $0.00 |
@@ -54,7 +62,7 @@ per-ticket credits are **estimates**: a day's agent credits shared by output tok
 | SY-08 | 1 | 0 | 0 | $0.00 |
 | SY-09 | 1 | 0 | 0 | $0.00 |
 | TD-20261122 | 1 | 0 | 0 | $0.00 |
-| unattributed | 18 | 402,082 | 0 | $0.00 |
+| unattributed | 23 | 461,714 | 0 | $0.00 |
 
-- Sessions recorded: 56 (56 with output tokens only); billed days: 0.
+- Sessions recorded: 69 (58 with output tokens only); billed days: 0.
 - Totals on billed days: 0 credits ($0.00), agent SKU 0, Actions 0 min.
